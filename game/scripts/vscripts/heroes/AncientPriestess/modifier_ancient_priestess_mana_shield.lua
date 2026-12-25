@@ -15,13 +15,8 @@ end
 function modifier_ancient_priestess_mana_shield:GetBlockDamage(attack_damage)
 	local parent = self:GetParent()
 
-	if self:GetCaster():HasScepter() then
-		self.absorption_percent = self:GetAbility():GetSpecialValueFor("absorption_percent_scepter")
-		self.damage_per_mana = self:GetAbility():GetSpecialValueFor("damage_per_mana_scepter")
-	else
-		self.absorption_percent = self:GetAbility():GetSpecialValueFor("absorption_percent")
-		self.damage_per_mana = self:GetAbility():GetSpecialValueFor("damage_per_mana")
-	end
+	self.absorption_percent = self:GetAbility():GetSpecialValueFor("absorption_percent")
+	self.damage_per_mana = self:GetAbility():GetSpecialValueFor("damage_per_mana")
 	
 	local damage_abs = attack_damage * self.absorption_percent * 0.01
 

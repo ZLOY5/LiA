@@ -1,13 +1,5 @@
 wanderer_ghosts = class({})
 
-function wanderer_ghosts:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function wanderer_ghosts:OnSpellStart()
 	self.target_point = self:GetCursorPosition()
 	self.duration = self:GetSpecialValueFor("duration")

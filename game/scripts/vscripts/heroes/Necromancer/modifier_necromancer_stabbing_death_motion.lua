@@ -28,11 +28,7 @@ end
 
 function modifier_necromancer_stabbing_death_motion:OnCreated( kv )
 	if IsServer() then
-		if self:GetCaster():HasScepter() then
-			self.damage = self:GetAbility():GetSpecialValueFor( "damage_scepter" )
-		else
-			self.damage = self:GetAbility():GetSpecialValueFor( "damage" )
-		end
+		self.damage = self:GetAbility():GetSpecialValueFor( "damage" )
 
 		self.bDamageApplied = false
 		self.bTargetTeleported = false

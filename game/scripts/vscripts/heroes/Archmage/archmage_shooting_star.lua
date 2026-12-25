@@ -9,14 +9,6 @@ function archmage_shooting_star:GetCastAnimation()
 	return ACT_DOTA_CAST_ABILITY_4
 end
 
-function archmage_shooting_star:GetCooldown(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "cooldown_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetCooldown( self, iLevel ) 
-end
-
 function archmage_shooting_star:OnUpgrade()
 	local modifier = self:GetCaster():FindModifierByName("modifier_archmage_shooting_star_stacks")
 	local stacks = modifier:GetStackCount()
@@ -32,15 +24,8 @@ end
 
 function archmage_shooting_star:GetManaCost(level)
 	local caster = self:GetCaster()
-	local defManaCost
-	local manacost_per_charge
-	if caster:HasScepter() then
-		manacost_per_charge = self:GetSpecialValueFor("manacost_per_charge_scepter")
-		defManaCost =  self:GetSpecialValueFor("initial_manacost_scepter")
-	else
-		defManaCost =  self.BaseClass.GetManaCost( self, level )
-		manacost_per_charge = self:GetSpecialValueFor("manacost_per_charge")
-	end
+	local defManaCost = self.BaseClass.GetManaCost( self, level )
+	local manacost_per_charge = self:GetSpecialValueFor("manacost_per_charge")
 	local charge_limit = self:GetSpecialValueFor("charge_limit")
 	local netTable = CustomNetTables:GetTableValue("custom_modifier_state",tostring(caster:GetEntityIndex()).."shootingStar")
 
@@ -63,13 +48,8 @@ function archmage_shooting_star:OnSpellStart()
 	local damagePerCharge
 	local damageInit
 	local caster = self:GetCaster()
-	if caster:HasScepter() then
-		damagePerCharge = self:GetSpecialValueFor("damage_per_charge_scepter") 
-		damageInit = self:GetSpecialValueFor("initial_damage_scepter") 
-	else
-		damagePerCharge = self:GetSpecialValueFor("damage_per_charge") 
-		damageInit = self:GetSpecialValueFor("initial_damage") 
-	end
+	damagePerCharge = self:GetSpecialValueFor("damage_per_charge")
+	damageInit = self:GetSpecialValueFor("initial_damage")
 	
 	local charge_limit = self:GetSpecialValueFor("charge_limit") 
 	local charge_duration = self:GetSpecialValueFor("charge_duration")

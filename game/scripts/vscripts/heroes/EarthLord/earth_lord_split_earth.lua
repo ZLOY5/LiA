@@ -1,24 +1,8 @@
 earth_lord_split_earth = class({})
 LinkLuaModifier("modifier_earth_lord_split_earth_thinker","heroes/EarthLord/modifier_earth_lord_split_earth_thinker.lua",LUA_MODIFIER_MOTION_NONE)
 
-function earth_lord_split_earth:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel ) 
-end
-
 function earth_lord_split_earth:GetAOERadius()
 	return self:GetSpecialValueFor( "radius" )
-end
-
-function earth_lord_split_earth:GetCooldown(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "cooldown_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetCooldown( self, iLevel ) 
 end
 
 function earth_lord_split_earth:OnSpellStart()

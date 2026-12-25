@@ -11,19 +11,11 @@ end
 function modifier_witch_doctor_frost_armor_buff:OnCreated(kv)
 	self.slow_duration = self:GetAbility():GetSpecialValueFor( "slow_duration" )
 
-	if self:GetCaster():HasScepter() then
-		self.armor_bonus = self:GetAbility():GetSpecialValueFor( "armor_bonus_scepter" )
-	else
-		self.armor_bonus = self:GetAbility():GetSpecialValueFor( "armor_bonus" )
-	end
+	self.armor_bonus = self:GetAbility():GetSpecialValueFor( "armor_bonus" )
 end
 
 function modifier_witch_doctor_frost_armor_buff:OnRefresh(kv)
-	if self:GetCaster():HasScepter() then
-		self.armor_bonus = self:GetAbility():GetSpecialValueFor( "armor_bonus_scepter" )
-	else
-		self.armor_bonus = self:GetAbility():GetSpecialValueFor( "armor_bonus" )
-	end
+	self.armor_bonus = self:GetAbility():GetSpecialValueFor( "armor_bonus" )
 end
 
 function modifier_witch_doctor_frost_armor_buff:DeclareFunctions()

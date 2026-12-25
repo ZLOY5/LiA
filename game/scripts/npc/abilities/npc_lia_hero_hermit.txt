@@ -12,36 +12,32 @@
 
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"AbilityCooldown"				"20 19 18"
-		"AbilityManaCost"				"100 125 150"
 
 		"HasScepterUpgrade"			"1"
 
 		"AbilityValues"
 		{
-			"hit_points"				"300 550 800"
-			"hit_points_scepter"
+			"AbilityManaCost"
 			{
-				"value"					"550 800 1450"
-				"RequiresScepter"		"1"
+				"value"					"100 125 150"
+				"special_bonus_scepter"	"+50 +75 +100"
 			}
-			"damage"					"15 30 60"
-			"damage_scepter"
+			"hit_points"
 			{
-				"value"					"30 60 120"
-				"RequiresScepter"		"1"
+				"value"					"300 550 800"
+				"special_bonus_scepter"	"+250 +250 +650"
 			}
-			"unit_count"				"2"
-			"unit_count_scepter"
+			"damage"
 			{
-				"value"					"3"
-				"RequiresScepter"		"1"
+				"value"					"15 30 60"
+				"special_bonus_scepter"	"+15 +30 +60"
+			}
+			"unit_count"
+			{
+				"value"					"2"
+				"special_bonus_scepter"	"+1"
 			}
 			"duration"					"60"
-			"manacost_scepter"
-			{
-				"value"					"150 200 250"
-				"RequiresScepter"		"1"
-			}
 			"spawn_radius"				"200"
 		}
 
@@ -117,7 +113,6 @@
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
 		"AbilityCastRange"				"475"
 
-		"AbilityManaCost"				"15 30 40"
 
 		"HasScepterUpgrade"				"1"
 
@@ -130,34 +125,30 @@
 		
 		"AbilityValues"
 		{
-			"damage"					"20 40 60"
-			"damage_scepter"
+			"AbilityManaCost"
 			{
-				"value"					"50 100 150"
-				"RequiresScepter"		"1"
+				"value"					"15 30 40"
+				"special_bonus_scepter"	"+30 +30 +35"
 			}
-			"duration"					"3"
-			"duration_scepter"
+			"damage"
 			{
-				"value"					"4"
-				"RequiresScepter"		"1"
+				"value"					"20 40 60"
+				"special_bonus_scepter"	"+30 +60 +90"
 			}
-			"movespeed_slow_pct"		"-10 -20 -30"
-			"movespeed_slow_pct_scepter"
+			"duration"
+			{
+				"value"					"3"
+				"special_bonus_scepter"	"+1"
+			}
+			"movespeed_slow_pct"
+			{
+				"value"					"-10 -20 -30"
+				"special_bonus_scepter"	"-10"
+			}
+			"attack_slow"
 			{
 				"value"					"-20 -30 -40"
-				"RequiresScepter"		"1"
-			}
-			"attack_slow"				"-20 -30 -40"
-			"attack_slow_scepter"
-			{
-				"value"					"-40 -50 -60"
-				"RequiresScepter"		"1"
-			}
-			"manacost_scepter"
-			{
-				"value"					"45 60 75"
-				"RequiresScepter"		"1"
+				"special_bonus_scepter"	"-20"
 			}
 		}
 	}

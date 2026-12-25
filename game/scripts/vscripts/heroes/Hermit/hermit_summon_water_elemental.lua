@@ -1,13 +1,5 @@
 hermit_summon_water_elemental = class({})
 
-function hermit_summon_water_elemental:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function hermit_summon_water_elemental:OnSpellStart()
 	self.duration = self:GetSpecialValueFor("duration")
 	self.unit_count = self:GetSpecialValueFor("unit_count")
@@ -16,10 +8,8 @@ function hermit_summon_water_elemental:OnSpellStart()
 	self.caster = self:GetCaster()
 	if self.caster:HasScepter() then
 		self.water_elemental = {"npc_water_elemental_2", "npc_water_elemental_3", "npc_water_elemental_4"}
-		self.unit_count = self:GetSpecialValueFor("unit_count_scepter")
 	else
 		self.water_elemental = {"npc_water_elemental_1", "npc_water_elemental_2", "npc_water_elemental_3"}
-		self.unit_count = self:GetSpecialValueFor("unit_count")
 	end
 
 	if not self.caster.summoned_water_elementals then

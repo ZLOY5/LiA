@@ -19,11 +19,7 @@ end
 if IsServer() then
 
 	function modifier_frost_lord_ice_thinker:OnCreated(kv)
-		if self:GetCaster():HasScepter() then
-			self.damage = self:GetAbility():GetSpecialValueFor( "damage_scepter" )
-		else
-			self.damage = self:GetAbility():GetSpecialValueFor( "damage" )
-		end
+		self.damage = self:GetAbility():GetSpecialValueFor( "damage" )
 
 		self.movement_slow_repcentage = self:GetAbility():GetSpecialValueFor( "movement_slow_repcentage" )
 		self.slow_duration = self:GetAbility():GetSpecialValueFor( "slow_duration" )

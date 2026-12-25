@@ -9,7 +9,7 @@ function modifier_paladin_blizzard_thinker:OnIntervalThink()
 	local ability = self:GetAbility()
 	local caster = self:GetCaster()
 
-	local damage = ability:GetSpecialValueFor(caster:HasScepter() and "wave_damage_scepter" or "wave_damage")
+	local damage = ability:GetSpecialValueFor("wave_damage")
 	local stun_duration = ability:GetSpecialValueFor("stun")
 	local radius = ability:GetSpecialValueFor("radius")
 

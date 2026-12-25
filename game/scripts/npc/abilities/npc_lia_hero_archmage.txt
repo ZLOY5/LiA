@@ -23,11 +23,9 @@
     
     // Time   
     //-------------------------------------------------------------------------------------------------------------
-    "AbilityCooldown"       "4"       
 
     // Cost
     //-------------------------------------------------------------------------------------------------------------
-    "AbilityManaCost"       "50 75 100"
 
     "HasScepterUpgrade"     "1"
 
@@ -42,40 +40,41 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
 		{
-			"initial_damage"					"100 150 200"
-			"initial_damage_scepter"
+			"AbilityManaCost"
 			{
-				"value"							"150 200 250"
-				"RequiresScepter"				"1"
+				"value"					"50 75 100"
+				"special_bonus_scepter"	"+50 +75 +100"
 			}
-			"damage_per_charge"					"20 30 40"
-			"damage_per_charge_scepter"
+			"AbilityCooldown"
 			{
-				"value"							"30 40 50"
-				"RequiresScepter"				"1"
+				"value"					"4"
+				"special_bonus_scepter"	"-1.5"
 			}
-			"manacost_per_charge"				"10 15 20"
-			"manacost_per_charge_scepter"
+			"initial_damage"
 			{
-				"value"							"20 25 30"
-				"RequiresScepter"				"1"
+				"value"							"100 150 200"
+				"special_bonus_scepter"			"+50"
+			}
+			"damage_per_charge"
+			{
+				"value"							"20 30 40"
+				"special_bonus_scepter"			"+10"
+			}
+			"manacost_per_charge"
+			{
+				"value"							"10 15 20"
+				"special_bonus_scepter"			"+10"
 			}
 			"charge_duration"					"35.0"
 			"charge_limit"						"4 6 8"
 			"starfall_delay"					"0.57"
-			"initial_manacost"					"50 100 150"
-			"initial_manacost_scepter"
+			"initial_manacost"
 			{
-				"value"							"100 150 200"
-				"RequiresScepter"				"1"
+				"value"							"50 75 100"
+				"special_bonus_scepter"			"+50 +75 +100"
 			}
 			"half_damage_radius"				"125"
 			"anomaly_radius"					"450"
-			"cooldown_scepter"
-			{
-				"value"							"2.5"
-				"RequiresScepter"				"1"
-			}
 		}
   }
 
@@ -206,7 +205,6 @@
     "AbilityCastRange"        "700"
     "AbilityCastPoint"        "0.3"
     "AbilityCooldown"         "60"
-    "AbilityManaCost"         "250 300 350"
     "AoERadius"               "450"
 
     "HasScepterUpgrade"     "1"
@@ -219,18 +217,17 @@
 
     "AbilityValues"
 		{
-			"duration"					"6 8 10"
-			"duration_scepter"
+			"AbilityManaCost"
 			{
-				"value"					"8 10 12"
-				"RequiresScepter"		"1"
+				"value"					"250 300 350"
+				"special_bonus_scepter"	"+50"
+			}
+			"duration"
+			{
+				"value"					"6 8 10"
+				"special_bonus_scepter"	"+2"
 			}
 			"radius"					"450"
-			"manacost_scepter"
-			{
-				"value"					"300 350 400"
-				"RequiresScepter"		"1"
-			}
 		} 
   }
 

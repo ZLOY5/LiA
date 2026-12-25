@@ -11,7 +11,6 @@
 
         "AbilityCastRange"        "700"
         "AbilityCastPoint"        "0.4"
-        "AbilityCooldown"         "18 17 16"
         "AbilityManaCost"         "150 175 200"
 
         "AoERadius"               "150 175 200"
@@ -29,12 +28,12 @@
 
         "AbilityValues"
 		{
-			"radius"					"150 175 200"
-			"cooldown_scepter"
+			"AbilityCooldown"
 			{
-				"value"					"11 10 9"
-				"RequiresScepter"		"1"
+				"value"					"18 17 16"
+				"special_bonus_scepter"	"-7"
 			}
+			"radius"					"150 175 200"
 		}
     }   
 
@@ -58,7 +57,6 @@
         //-------------------------------------------------------------------------------------------------------------
     
         "AbilityCastPoint"        "0.3"
-        "AbilityCooldown"         "13 11 9"
         "AbilityManaCost"         "150 200 250"
 
         "HasScepterUpgrade"     "1"
@@ -70,13 +68,13 @@
 
         "AbilityValues"
 		{
+			"AbilityCooldown"
+			{
+				"value"					"13 11 9"
+				"special_bonus_scepter"	"-5 -4 -3"
+			}
 			"damage_radius"				"300"
 			"damage"					"50 100 150"
-			"cooldown_scepter"
-			{
-				"value"					"8 7 6"
-				"RequiresScepter"		"1"
-			}
 			"time"						"5"
 		}    
     }

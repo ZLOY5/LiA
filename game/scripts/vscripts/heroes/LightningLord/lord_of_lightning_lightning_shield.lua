@@ -1,15 +1,6 @@
 lord_of_lightning_lightning_shield = class({})
 LinkLuaModifier("modifier_lord_of_lightning_lightning_shield", "heroes/LightningLord/modifier_lord_of_lightning_lightning_shield.lua", LUA_MODIFIER_MOTION_NONE)
 
-function lord_of_lightning_lightning_shield:GetManaCost(iLevel)
-	--print("Level",iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel ) 
-end
-
 function lord_of_lightning_lightning_shield:OnSpellStart()
 	local caster = self:GetCaster()
 	local target = self:GetCursorTarget()

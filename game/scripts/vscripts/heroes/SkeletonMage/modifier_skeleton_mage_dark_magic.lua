@@ -26,11 +26,7 @@ function modifier_skeleton_mage_dark_magic:OnTakeDamage(params)
 			return 0
 		end
 
-		if self:GetParent():HasScepter() then 
-			self.damage_return = self:GetAbility():GetSpecialValueFor("damage_return_scepter")
-		else 
-			self.damage_return = self:GetAbility():GetSpecialValueFor("damage_return")
-		end
+		self.damage_return = self:GetAbility():GetSpecialValueFor("damage_return")
 
 		ApplyDamage(
 		{

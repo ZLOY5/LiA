@@ -10,11 +10,7 @@ end
 
 function modifier_frost_lord_frost_breath_debuff:OnCreated(kv)
 	if IsServer() then
-		if self:GetCaster():HasScepter() then
-			self.damage_per_second = self:GetAbility():GetSpecialValueFor( "damage_per_second_scepter" )
-		else
-			self.damage_per_second = self:GetAbility():GetSpecialValueFor( "damage_per_second" )
-		end
+		self.damage_per_second = self:GetAbility():GetSpecialValueFor( "damage_per_second" )
 
 		self:StartIntervalThink( 1 )
 	end

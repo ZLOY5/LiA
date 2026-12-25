@@ -1,14 +1,6 @@
 necromancer_stabbing_death = class({})
 LinkLuaModifier("modifier_necromancer_stabbing_death_motion", "heroes/Necromancer/modifier_necromancer_stabbing_death_motion.lua", LUA_MODIFIER_MOTION_VERTICAL)
 
-function necromancer_stabbing_death:GetManaCost( iLevel )
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function necromancer_stabbing_death:OnSpellStart()
 	if IsServer() then
 		local vPos = nil

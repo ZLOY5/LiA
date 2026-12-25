@@ -1,31 +1,14 @@
 lord_of_lightning_chain_lightning = class({})
 
-function lord_of_lightning_chain_lightning:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel ) 
-end
-
-function lord_of_lightning_chain_lightning:GetCooldown(iLevel)
-	--print("Level",iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "cooldown_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetCooldown( self, iLevel ) 
-end
-
 function lord_of_lightning_chain_lightning:OnSpellStart()
 	local caster = self:GetCaster()
 	local hero = caster
 	local target = self:GetCursorTarget()
 	
 	
-	local damage = self:GetSpecialValueFor(caster:HasScepter() and "lightning_damage_scepter" or "lightning_damage")
-	local bounces = self:GetSpecialValueFor(caster:HasScepter() and "lightning_bounces_scepter" or "lightning_bounces")
-	local decay = self:GetSpecialValueFor(caster:HasScepter() and "lightning_decay_scepter" or "lightning_decay") * 0.01
+	local damage = self:GetSpecialValueFor("lightning_damage")
+	local bounces = self:GetSpecialValueFor("lightning_bounces")
+	local decay = self:GetSpecialValueFor("lightning_decay") * 0.01
 	
 	local bounce_range = self:GetSpecialValueFor("bounce_range")
 	local time_between_bounces = self:GetSpecialValueFor("time_between_bounces")

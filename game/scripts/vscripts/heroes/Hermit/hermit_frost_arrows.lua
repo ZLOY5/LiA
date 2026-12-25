@@ -7,14 +7,6 @@ function hermit_frost_arrows:GetIntrinsicModifierName()
 	return "modifier_hermit_frost_arrows"
 end
 
-function hermit_frost_arrows:GetManaCost( hTarget )
-	if self:GetCaster():HasScepter() then
-		return self:GetSpecialValueFor( "manacost_scepter" )
-	end
-
-	return self.BaseClass.GetManaCost( self, hTarget )
-end
-
 ---@class modifier_hermit_frost_arrows:CDOTA_Modifier_Lua
 modifier_hermit_frost_arrows = class({})
 
@@ -47,13 +39,8 @@ end
 function modifier_hermit_frost_arrows:OnOrbImpact(event)
 	local target = event.target
 
-	if self:GetCaster():HasScepter() then
-		self.damage = self.ability:GetSpecialValueFor( "damage_scepter" )
-		self.duration = self.ability:GetSpecialValueFor("duration_scepter")
-	else
-		self.damage = self.ability:GetSpecialValueFor( "damage" )
-		self.duration = self.ability:GetSpecialValueFor("duration")
-	end
+	self.damage = self.ability:GetSpecialValueFor( "damage" )
+	self.duration = self.ability:GetSpecialValueFor("duration")
 
 	target:EmitSound("Hero_DrowRanger.FrostArrows")
 
@@ -84,13 +71,8 @@ end
 
 function modifier_hermit_frost_arrows_debuff:OnCreated()
 	self.ability = self:GetAbility()
-	if self:GetCaster():HasScepter() then
-		self.movespeed_slow_pct = self.ability:GetSpecialValueFor( "movespeed_slow_pct_scepter" )
-		self.attack_slow = self.ability:GetSpecialValueFor("attack_slow_scepter")
-	else
-		self.movespeed_slow_pct = self.ability:GetSpecialValueFor( "movespeed_slow_pct" )
-		self.attack_slow = self.ability:GetSpecialValueFor("attack_slow")
-	end
+	self.movespeed_slow_pct = self.ability:GetSpecialValueFor( "movespeed_slow_pct" )
+	self.attack_slow = self.ability:GetSpecialValueFor("attack_slow")
 end
 
 function modifier_hermit_frost_arrows_debuff:GetModifierMoveSpeedBonus_Percentage()

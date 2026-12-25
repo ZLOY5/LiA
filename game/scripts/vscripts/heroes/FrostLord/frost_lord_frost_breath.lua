@@ -1,15 +1,6 @@
 frost_lord_frost_breath = class({})
 LinkLuaModifier("modifier_frost_lord_frost_breath_debuff","heroes/FrostLord/modifier_frost_lord_frost_breath_debuff.lua",LUA_MODIFIER_MOTION_NONE)
 
-function frost_lord_frost_breath:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel ) 
-end
-
-
 function frost_lord_frost_breath:OnSpellStart()
 	self.speed = self:GetSpecialValueFor( "speed" )
 	self.projectile_distance = self:GetSpecialValueFor( "projectile_distance" )
@@ -48,13 +39,8 @@ end
 
 function frost_lord_frost_breath:OnProjectileHit( hTarget, vLocation )
 	if hTarget ~= nil and ( not hTarget:IsMagicImmune() ) and ( not hTarget:IsInvulnerable() ) then
-		if self:GetCaster():HasScepter() then
-			self.damage = self:GetSpecialValueFor( "damage_scepter" )
-			self.duration = self:GetSpecialValueFor( "duration_scepter" )
-		else
-			self.damage = self:GetSpecialValueFor( "damage" )
-			self.duration = self:GetSpecialValueFor( "duration" )
-		end
+		self.damage = self:GetSpecialValueFor( "damage" )
+		self.duration = self:GetSpecialValueFor( "duration" )
 
 		local damage = {
 			victim = hTarget,

@@ -14,8 +14,6 @@
 
 		"AbilityCastRange"				"700"
 		//"AbilityCastPoint"				"0.2"
-		"AbilityCooldown"				"10.0 9.0 8.0"
-		"AbilityManaCost"				"100 175 200"
 
 		"MaxLevel"               "3"
 		"RequiredLevel"          "1"
@@ -31,36 +29,29 @@
 
 		"AbilityValues"
 		{
-			"lightning_damage"				"85 135 200"
-			"lightning_bounces"				"8 9 10"
-			"lightning_bounces_scepter"
+			"AbilityManaCost"
 			{
-				"value"						"12 13 14"
-				"RequiresScepter"			"1"
+				"value"					"100 175 200"
+				"special_bonus_scepter"	"+50 +50 +100"
+			}
+			"AbilityCooldown"
+			{
+				"value"					"10.0 9.0 8.0"
+				"special_bonus_scepter"	"-1"
+			}
+			"lightning_damage"				"85 135 200"
+			"lightning_bounces"
+			{
+				"value"						"8 9 10"
+				"special_bonus_scepter"		"+4"
 			}
 			"bounce_range"					"500"
-			"lightning_decay"				"-10 -10 -10"
-			"lightning_decay_scepter"
+			"lightning_decay"
 			{
-				"value"						"-15 -15 -15"
-				"RequiresScepter"			"1"
+				"value"						"-10 -10 -10"
+				"special_bonus_scepter"		"-5"
 			}
 			"time_between_bounces"			"0.2"
-			"lightning_damage_scepter"
-			{
-				"value"						"85 135 200"
-				"RequiresScepter"			"1"
-			}
-			"cooldown_scepter"
-			{
-				"value"						"9 8 7"
-				"RequiresScepter"			"1"
-			}
-			"manacost_scepter"
-			{
-				"value"						"150 225 300"
-				"RequiresScepter"			"1"
-			}
 		}
 	}
 
@@ -85,7 +76,6 @@
 		"AbilityCastRange"			"600"
 		"AbilityCastPoint"			"0"
 		"AbilityCooldown"			"16 14 12"
-		"AbilityManaCost"			"120 180 240"
 			
 		"AOERadius"					"200"
 
@@ -100,20 +90,19 @@
 
 		"AbilityValues"
 		{
-			"damage_per_second"				"20 40 80"
-			"damage_per_second_scepter"
+			"AbilityManaCost"
 			{
-				"value"						"40 70 100"
-				"RequiresScepter"			"1"
+				"value"					"120 180 240"
+				"special_bonus_scepter"	"+80 +60 +40"
+			}
+			"damage_per_second"
+			{
+				"value"						"20 40 80"
+				"special_bonus_scepter"		"+20 +30 +20"
 			}
 			"think_interval"				"0.33"
 			"radius"						"200"
 			"duration"						"8"
-			"manacost_scepter"
-			{
-				"value"						"200 240 280"
-				"RequiresScepter"			"1"
-			}
 		}
 	}
 

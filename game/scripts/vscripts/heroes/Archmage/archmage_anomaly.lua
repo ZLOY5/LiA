@@ -7,21 +7,9 @@ function archmage_anomaly:GetAOERadius()
 	return self:GetSpecialValueFor( "radius" )
 end
 
-function archmage_anomaly:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function archmage_anomaly:OnSpellStart()
 	local caster = self:GetCaster()
-	if caster:HasScepter() then
-		self.duration = self:GetSpecialValueFor( "duration_scepter" )
-	else
-		self.duration = self:GetSpecialValueFor( "duration" )
-	end
+	self.duration = self:GetSpecialValueFor( "duration" )
 	CreateModifierThinker(
 		caster,
 		self,

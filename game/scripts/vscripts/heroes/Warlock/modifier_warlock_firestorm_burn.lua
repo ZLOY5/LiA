@@ -11,11 +11,7 @@ end
 function modifier_warlock_firestorm_burn:OnCreated(kv)
 	self.burn_interval = self:GetAbility():GetSpecialValueFor("burn_interval")
 	
-	if self:GetCaster():HasScepter() then
-		self.burn_damage = self:GetAbility():GetSpecialValueFor( "burn_damage_scepter" )
-	else
-		self.burn_damage = self:GetAbility():GetSpecialValueFor( "burn_damage" )
-	end
+	self.burn_damage = self:GetAbility():GetSpecialValueFor( "burn_damage" )
 
 	if IsServer() then
 		self:StartIntervalThink(self.burn_interval)

@@ -12,13 +12,8 @@ function modifier_warlock_firestorm_channel:OnCreated(kv)
 	self.wave_interval = self:GetAbility():GetSpecialValueFor("wave_interval")
 	self.burn_duration = self:GetAbility():GetSpecialValueFor("burn_duration")
 	
-	if self:GetCaster():HasScepter() then
-		self.wave_damage = self:GetAbility():GetSpecialValueFor( "wave_damage_scepter" )
-		self.radius = self:GetAbility():GetSpecialValueFor( "radius_scepter" )
-	else
-		self.wave_damage = self:GetAbility():GetSpecialValueFor( "wave_damage" )
-		self.radius = self:GetAbility():GetSpecialValueFor( "radius" )
-	end
+	self.wave_damage = self:GetAbility():GetSpecialValueFor( "wave_damage" )
+	self.radius = self:GetAbility():GetSpecialValueFor( "radius" )
 
 	self.target_point = self:GetAbility().target_point
 

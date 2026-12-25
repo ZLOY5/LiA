@@ -4,8 +4,8 @@ LinkLuaModifier("modifier_guardian_spirit",  "heroes/KeeperOfTheGrove/modifier_g
 function keeper_of_the_grove_guardian_spirit:OnSpellStart()
 	local caster = self:GetCaster()
     local playerID = caster:GetPlayerID()
-	local duration = self:GetSpecialValueFor( caster:HasScepter() and "lifetime_scepter" or "lifetime" )
-    local bonusStats = self:GetSpecialValueFor( caster:HasScepter() and "bonus_stats_scepter" or "bonus_stats" )
+	local duration = self:GetSpecialValueFor( "lifetime" )
+    local bonusStats = self:GetSpecialValueFor( "bonus_stats" )
 
 	local fv = caster:GetForwardVector()
     local origin = caster:GetAbsOrigin()

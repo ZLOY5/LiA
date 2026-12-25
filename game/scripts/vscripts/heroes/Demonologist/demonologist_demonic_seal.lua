@@ -1,14 +1,6 @@
 demonologist_demonic_seal = class({})
 LinkLuaModifier("modifier_demonologist_demonic_seal_debuff", "heroes/Demonologist/modifier_demonologist_demonic_seal_debuff.lua", LUA_MODIFIER_MOTION_NONE)
 
-function demonologist_demonic_seal:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel ) 
-end
-
 function demonologist_demonic_seal:GetAOERadius()
 	return self:GetSpecialValueFor( "radius" )
 end

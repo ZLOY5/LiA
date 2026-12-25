@@ -12,11 +12,7 @@ if IsServer() then
 
 	function modifier_earth_lord_earth_burn_thinker:OnCreated(kv)
 		local caster = self:GetCaster()
-		if caster:HasScepter() then
-			self.damage_per_second = self:GetAbility():GetSpecialValueFor( "damage_per_second_scepter" )
-		else
-			self.damage_per_second = self:GetAbility():GetSpecialValueFor( "damage_per_second" )
-		end
+		self.damage_per_second = self:GetAbility():GetSpecialValueFor( "damage_per_second" )
 
 		self.radius = self:GetAbility():GetSpecialValueFor("radius")
 

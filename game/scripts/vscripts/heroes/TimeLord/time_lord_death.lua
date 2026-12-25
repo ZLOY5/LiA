@@ -1,13 +1,5 @@
 time_lord_death = class({})
 
-function time_lord_death:GetCooldown(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "cooldown_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetCooldown( self, iLevel ) 
-end
-
 function time_lord_death:GetAOERadius()
 	return self:GetSpecialValueFor( "radius" )
 end

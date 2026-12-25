@@ -1,13 +1,5 @@
 warlock_storm = class({})
 
-function warlock_storm:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function warlock_storm:GetAOERadius()
 	return self:GetSpecialValueFor( "radius" )
 end
@@ -16,11 +8,7 @@ function warlock_storm:OnSpellStart()
 	self.radius = self:GetSpecialValueFor( "radius" )
 	self.target = self:GetCursorPosition()
 
-	if self:GetCaster():HasScepter() then
-		self.damage = self:GetSpecialValueFor( "damage_scepter" )
-	else
-		self.damage = self:GetSpecialValueFor( "damage" )
-	end
+	self.damage = self:GetSpecialValueFor( "damage" )
 
 	local targets = FindUnitsInRadius(self:GetCaster():GetTeamNumber(),
 										self.target,

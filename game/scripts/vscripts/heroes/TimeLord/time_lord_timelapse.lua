@@ -6,14 +6,6 @@ function time_lord_timelapse:GetIntrinsicModifierName()
 	return "modifier_time_lord_timelapse"
 end
 
-function time_lord_timelapse:GetCooldown(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "cooldown_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetCooldown( self, iLevel ) 
-end
-
 function time_lord_timelapse:OnSpellStart()
 	local caster = self:GetCaster()
 

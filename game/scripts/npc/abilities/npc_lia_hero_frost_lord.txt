@@ -20,7 +20,6 @@
 		"AbilityCastRange"      "650 700 750"
 		"AbilityCastPoint"      "0.3"
 		"AbilityCooldown"       "14"
-		"AbilityManaCost"       "90 110 130"
 
 		"HasScepterUpgrade"		"1"
 
@@ -32,32 +31,29 @@
 
 		"AbilityValues"
 		{
-			"damage"						"70 140 210"
-			"damage_scepter"
+			"AbilityManaCost"
 			{
-				"value"						"225 300 375"
-				"RequiresScepter"			"1"
+				"value"					"90 110 130"
+				"special_bonus_scepter"	"+40 +50 +60"
 			}
-			"damage_per_second"				"9 18 36"
-			"damage_per_second_scepter"
+			"damage"
 			{
-				"value"						"15 30 45"
-				"RequiresScepter"			"1"
+				"value"						"70 140 210"
+				"special_bonus_scepter"		"+155 +160 +165"
+			}
+			"damage_per_second"
+			{
+				"value"						"9 18 36"
+				"special_bonus_scepter"		"+6 +12 +9"
 			}
 			"start_width"					"150"
 			"end_width"						"150"
 			"projectile_distance"			"650 700 750"
 			"speed"							"950"
-			"duration"						"4 5 6"
-			"duration_scepter"
+			"duration"
 			{
-				"value"						"6 7 8"
-				"RequiresScepter"			"1"
-			}
-			"manacost_scepter"
-			{
-				"value"						"130 160 190"
-				"RequiresScepter"			"1"
+				"value"						"4 5 6"
+				"special_bonus_scepter"		"+2"
 			}
 		}
 	}	
@@ -230,7 +226,6 @@
 
 		"AbilityCooldown"       "140"
 
-		"AbilityManaCost"       "225 275 325" 
 
 		"HasScepterUpgrade"		"1"
 
@@ -243,27 +238,25 @@
 
 		"AbilityValues"
 		{
-			"damage"					"100 250 400"
-			"damage_scepter"
+			"AbilityManaCost"
 			{
-				"value"					"175 325 475"
-				"RequiresScepter"		"1"
+				"value"					"225 275 325"
+				"special_bonus_scepter"	"+100"
 			}
-			"duration"					"3 4 5"
-			"duration_scepter"
+			"damage"
 			{
-				"value"					"4 5 6"
-				"RequiresScepter"		"1"
+				"value"					"100 250 400"
+				"special_bonus_scepter"	"+75"
+			}
+			"duration"
+			{
+				"value"					"3 4 5"
+				"special_bonus_scepter"	"+1"
 			}
 			"movement_slow"				"-50"
 			"slow_duration"				"4"
 			"radius"					"500"
 			"damage_radius"				"190"
-			"manacost_scepter"
-			{
-				"value"					"325 375 425"
-				"RequiresScepter"		"1"
-			}
 		}
 	}
 }

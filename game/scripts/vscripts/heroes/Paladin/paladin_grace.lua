@@ -1,14 +1,6 @@
 paladin_grace = class ({})
 
 
-function paladin_grace:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function paladin_grace:GetAOERadius()
 	self.radius = self:GetSpecialValueFor( "radius" )
 	return self.radius
@@ -18,11 +10,7 @@ function paladin_grace:OnSpellStart()
 	if IsServer() then
 		local caster = self:GetCaster()
 
-		if caster:HasScepter() then
-			self.primary_target_heal = self:GetSpecialValueFor( "primary_target_heal_scepter" )
-		else
-			self.primary_target_heal = self:GetSpecialValueFor( "primary_target_heal" )
-		end
+		self.primary_target_heal = self:GetSpecialValueFor( "primary_target_heal" )
 
 		self.radius = self:GetSpecialValueFor( "radius" )
 		self.nearby_allies_heal = self:GetSpecialValueFor( "nearby_allies_heal" )

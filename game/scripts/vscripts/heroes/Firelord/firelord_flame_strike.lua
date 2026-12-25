@@ -6,14 +6,6 @@ function firelord_flame_strike:GetAOERadius()
 	return self:GetSpecialValueFor("radius")
 end
 
-function firelord_flame_strike:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function firelord_flame_strike:OnSpellStart()
 	local caster = self:GetCaster()
 

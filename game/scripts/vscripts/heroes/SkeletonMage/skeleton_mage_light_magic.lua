@@ -1,28 +1,13 @@
 skeleton_mage_light_magic = class({})
 
-function skeleton_mage_light_magic:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetSpecialValueFor( "manacost_scepter" )
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel ) 
-end
-
 function skeleton_mage_light_magic:OnSpellStart()
 	local caster = self:GetCaster()
 	self.radius = self:GetSpecialValueFor( "radius" )
 
-	if self:GetCaster():HasScepter() then
-		self.damage_constant = self:GetSpecialValueFor( "damage_constant_scepter" )
-		self.damage_percentage = self:GetSpecialValueFor( "damage_percentage_scepter" )
-		self.heal_constant = self:GetSpecialValueFor( "heal_constant_scepter" )
-		self.heal_percentage = self:GetSpecialValueFor( "heal_percentage_scepter" )
-	else
-		self.damage_constant = self:GetSpecialValueFor( "damage_constant" )
-		self.damage_percentage = self:GetSpecialValueFor( "damage_percentage" )
-		self.heal_constant = self:GetSpecialValueFor( "heal_constant" )
-		self.heal_percentage = self:GetSpecialValueFor( "heal_percentage" )
-	end
+	self.damage_constant = self:GetSpecialValueFor( "damage_constant" )
+	self.damage_percentage = self:GetSpecialValueFor( "damage_percentage" )
+	self.heal_constant = self:GetSpecialValueFor( "heal_constant" )
+	self.heal_percentage = self:GetSpecialValueFor( "heal_percentage" )
 
 	local targets = FindUnitsInRadius(caster:GetTeamNumber(),
 										self:GetCaster():GetAbsOrigin(),

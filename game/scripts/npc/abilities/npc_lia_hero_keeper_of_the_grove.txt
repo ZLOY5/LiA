@@ -192,17 +192,15 @@
 
 		"AbilityValues"
 		{
-			"bonus_stats"				"15 30 45"
-			"bonus_stats_scepter"
+			"bonus_stats"
 			{
-				"value"					"25 50 75"
-				"RequiresScepter"		"1"
+				"value"					"15 30 45"
+				"special_bonus_scepter"	"+10 +20 +30"
 			}
-			"lifetime"					"10 15 20"
-			"lifetime_scepter"
+			"lifetime"
 			{
-				"value"					"15 20 25"
-				"RequiresScepter"		"1"
+				"value"					"10 15 20"
+				"special_bonus_scepter"	"+5"
 			}
 		}
 
@@ -223,7 +221,6 @@
 
 		"AbilityCastRange"				"650"
 		"AbilityCastPoint"				"0.3"
-		"AbilityCooldown"				"220"
 		"AoERadius"						"350"
 		"AbilityManaCost"				"200 250 300"
 
@@ -244,20 +241,19 @@
 
 		"AbilityValues"
 		{
-			"damage_per_second"				"60 90 120"
-			"damage_per_second_scepter"
+			"AbilityCooldown"
 			{
-				"value"						"90 120 150"
-				"RequiresScepter"			"1"
+				"value"					"220"
+				"special_bonus_scepter"	"-60"
+			}
+			"damage_per_second"
+			{
+				"value"						"60 90 120"
+				"special_bonus_scepter"		"+30"
 			}
 			"duration"						"10"
 			"hero_duration"					"5"
 			"radius"						"350"
-			"cooldown_scepter"
-			{
-				"value"						"160"
-				"RequiresScepter"			"1"
-			}
 		}
 	}	
 

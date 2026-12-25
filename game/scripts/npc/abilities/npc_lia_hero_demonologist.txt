@@ -14,7 +14,6 @@
       "AbilityCastRange"        "700"
       "AbilityCastPoint"        "0.3"
       "AbilityCooldown"         "16 15 14"
-      "AbilityManaCost"         "100 125 150"
 
       "AoERadius"               "150 175 200"
 
@@ -32,26 +31,24 @@
 
       "AbilityValues"
 		{
-			"initial_damage"				"10 20 30"
-			"initial_damage_scepter"
+			"AbilityManaCost"
 			{
-				"value"						"20 40 60"
-				"RequiresScepter"			"1"
+				"value"					"100 125 150"
+				"special_bonus_scepter"	"+25 +50 +75"
 			}
-			"additional_damage"				"6"
-			"additional_damage_scepter"
+			"initial_damage"
 			{
-				"value"						"12"
-				"RequiresScepter"			"1"
+				"value"						"10 20 30"
+				"special_bonus_scepter"		"+10 +20 +30"
+			}
+			"additional_damage"
+			{
+				"value"						"6"
+				"special_bonus_scepter"		"+6"
 			}
 			"initial_duration"				"2"
 			"additional_duration"			"0.5"
 			"radius"						"175"
-			"manacost_scepter"
-			{
-				"value"						"125 175 225"
-				"RequiresScepter"			"1"
-			}
 		}
   }  
 
@@ -238,7 +235,6 @@
     "AbilityCastPoint"              "0.3"
     "AbilityCooldown"               "130 110 90"
 
-    "AbilityManaCost"               "200 250 300"
     "AoERadius"                     "245"
 
     "AbilityType"            "DOTA_ABILITY_TYPE_ULTIMATE"
@@ -256,23 +252,22 @@
 
     "AbilityValues"
 		{
-			"unit_count"								"4 6 8"
-			"boss_count"								"0"
-			"boss_count_scepter"
+			"AbilityManaCost"
 			{
-				"value"									"1"
-				"RequiresScepter"						"1"
+				"value"					"200 250 300"
+				"special_bonus_scepter"	"+50"
+			}
+			"unit_count"								"4 6 8"
+			"boss_count"
+			{
+				"value"									"0"
+				"special_bonus_scepter"					"+1"
 			}
 			"intelligence_for_unit"						"40"
 			"delay"										"1.5"
 			"max_health_loss_percent_per_second"		"2"
 			"health_loss_interval"						"0.25"
 			"spawn_radius"								"245"
-			"manacost_scepter"
-			{
-				"value"									"250 300 350"
-				"RequiresScepter"						"1"
-			}
 		}
   }  
 }

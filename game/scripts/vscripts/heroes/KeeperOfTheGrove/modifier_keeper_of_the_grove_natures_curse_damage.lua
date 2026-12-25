@@ -9,11 +9,7 @@ function modifier_keeper_of_the_grove_natures_curse_damage:IsPurgable()
 end
 
 function modifier_keeper_of_the_grove_natures_curse_damage:OnCreated(kv)	
-	if self:GetCaster():HasScepter() then
-		self.damage_per_second = self:GetAbility():GetSpecialValueFor( "damage_per_second_scepter" )
-	else
-		self.damage_per_second = self:GetAbility():GetSpecialValueFor( "damage_per_second" )
-	end
+	self.damage_per_second = self:GetAbility():GetSpecialValueFor( "damage_per_second" )
 
 	if IsServer() then
 		self:StartIntervalThink(1)

@@ -1,13 +1,5 @@
 necromancer_walking_corpses = class({})
 
-function necromancer_walking_corpses:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function necromancer_walking_corpses:OnSpellStart()
 	self.target_point = self:GetCursorPosition()
 	self.duration = self:GetSpecialValueFor("duration")

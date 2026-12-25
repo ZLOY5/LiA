@@ -1,13 +1,5 @@
 vowen_from_blood_steal_blood = class({})
 
-function vowen_from_blood_steal_blood:GetManaCost( iLevel )
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function vowen_from_blood_steal_blood:OnSpellStart()
 	self.jumps = 0 
 	self.targets_table = {} 
@@ -16,13 +8,8 @@ function vowen_from_blood_steal_blood:OnSpellStart()
 	self.bounce_range = self:GetSpecialValueFor( "bounce_range" )
 	self.heal_per_target = self:GetSpecialValueFor( "heal_per_target" )
 
-	if self:GetCaster():HasScepter() then
-		self.damage = self:GetSpecialValueFor( "damage_scepter" )
-		self.bounces = self:GetSpecialValueFor( "bounces_scepter" )
-	else
-		self.damage = self:GetSpecialValueFor( "damage" )
-		self.bounces = self:GetSpecialValueFor( "bounces" )
-	end
+	self.damage = self:GetSpecialValueFor( "damage" )
+	self.bounces = self:GetSpecialValueFor( "bounces" )
 
 	local info = {
 			EffectName = "particles/custom/bloodwoven/bloodwoven_bloodworm_projectile.vpcf",

@@ -18,7 +18,6 @@
 		"AbilityCastRange"				"550"
 		"AbilityCastPoint"				"0.4"
 		"AbilityCooldown"				"15 14 13"
-		"AbilityManaCost"				"100 175 250"
 
 		"HasScepterUpgrade"			"1"
 
@@ -30,22 +29,21 @@
 
 		"AbilityValues"
 		{
-			"damage"					"100 200 300"
-			"damage_scepter"
+			"AbilityManaCost"
 			{
-				"value"					"300 400 500"
-				"RequiresScepter"		"1"
+				"value"					"100 175 250"
+				"special_bonus_scepter"	"+100 +125 +150"
+			}
+			"damage"
+			{
+				"value"					"100 200 300"
+				"special_bonus_scepter"	"+200"
 			}
 			"stun_duration"				"2 3 4"
 			"width"						"125"
 			"length"					"550"
 			"speed"						"1833"
 			"flight_duration"			"0.5"
-			"manacost_scepter"
-			{
-				"value"					"200 300 400"
-				"RequiresScepter"		"1"
-			}
 		}
 	}
 
@@ -65,7 +63,6 @@
 		"HasScepterUpgrade"			"1"
 
 		"AbilityCooldown"               "25"
-		"AbilityManaCost"               "100 200 300"
 		"AbilityCastPoint"              "0.3"
 		"AbilityCastRange"				"300"
 
@@ -76,25 +73,23 @@
 
 		"AbilityValues"
 		{
-			"skeleton_health"				"275 650 1250"
-			"skeleton_health_scepter"
+			"AbilityManaCost"
 			{
-				"value"						"650 1250 1500"
-				"RequiresScepter"			"1"
+				"value"					"100 200 300"
+				"special_bonus_scepter"	"+50 +100 +150"
 			}
-			"skeleton_damage"				"15 25 50"
-			"skeleton_damage_scepter"
+			"skeleton_health"
 			{
-				"value"						"25 50 100"
-				"RequiresScepter"			"1"
+				"value"						"275 650 1250"
+				"special_bonus_scepter"		"+375 +600 +250"
+			}
+			"skeleton_damage"
+			{
+				"value"						"15 25 50"
+				"special_bonus_scepter"		"+10 +25 +50"
 			}
 			"skeleton_count"				"2 3 4"
 			"duration"						"60"
-			"manacost_scepter"
-			{
-				"value"						"150 300 450"
-				"RequiresScepter"			"1"
-			}
 		}
 	}
 

@@ -39,11 +39,7 @@ function modifier_demonologist_ritual_of_summoning_thinker:OnDestroy()
 		local additional_creeps = caster:GetIntellect(false) / ability:GetSpecialValueFor("intelligence_for_unit")
 		local boss_count = 0
 
-		if caster:HasScepter() then
-			boss_count = ability:GetSpecialValueFor( "boss_count_scepter" )
-		else
-			boss_count = ability:GetSpecialValueFor( "boss_count" )
-		end
+		boss_count = ability:GetSpecialValueFor( "boss_count" )
 
 		self.demonologistUltimateCreepCount = math.floor(default_creeps + additional_creeps)
 		self.demonologistUltimateBossCount = boss_count

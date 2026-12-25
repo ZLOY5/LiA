@@ -23,7 +23,6 @@
 
     "AbilityCooldown"       "16"
 
-    "AbilityManaCost"       "100 150 200"  
 
     "HasScepterUpgrade"   "1"
 
@@ -35,19 +34,18 @@
 
     "AbilityValues"
 		{
-			"damage_per_second"				"40 80 120"
-			"damage_per_second_scepter"
+			"AbilityManaCost"
 			{
-				"value"						"100 140 180"
-				"RequiresScepter"			"1"
+				"value"					"100 150 200"
+				"special_bonus_scepter"	"+0 +50 +100"
+			}
+			"damage_per_second"
+			{
+				"value"						"40 80 120"
+				"special_bonus_scepter"		"+60"
 			}
 			"duration"						"4"
 			"radius"						"150 175 200"
-			"manacost_scepter"
-			{
-				"value"						"100 200 300"
-				"RequiresScepter"			"1"
-			}
 		}
   }
 
@@ -72,9 +70,7 @@
     "AbilityCastRange"        "700"
     "AbilityCastPoint"        "0.3"
 
-    "AbilityCooldown"       "18"
 
-    "AbilityManaCost"       "150 200 250"
 
     "HasScepterUpgrade"   "1"
 
@@ -86,19 +82,19 @@
 
     "AbilityValues"
 		{
+			"AbilityManaCost"
+			{
+				"value"					"150 200 250"
+				"special_bonus_scepter"	"+0 +50 +100"
+			}
+			"AbilityCooldown"
+			{
+				"value"					"18"
+				"special_bonus_scepter"	"-5"
+			}
 			"damage"					"100 200 300"
 			"stun_duration"				"1 2 3"
 			"radius"					"175 200 225"
-			"cooldown_scepter"
-			{
-				"value"					"15 14 13"
-				"RequiresScepter"		"1"
-			}
-			"manacost_scepter"
-			{
-				"value"					"150 250 350"
-				"RequiresScepter"		"1"
-			}
 		}
   }
 

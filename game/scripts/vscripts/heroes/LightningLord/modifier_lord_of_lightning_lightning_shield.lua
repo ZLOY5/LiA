@@ -19,7 +19,7 @@ function modifier_lord_of_lightning_lightning_shield:OnCreated(kv)
 		self.tick = self:GetAbility():GetSpecialValueFor("think_interval")
 		self.radius = self:GetAbility():GetSpecialValueFor("radius")
 
-		local special = self:GetCaster():HasScepter() and "damage_per_second_scepter" or "damage_per_second"
+		local special = "damage_per_second"
 		self.damage = self:GetAbility():GetSpecialValueFor(special) * self.tick
 
 		self:StartIntervalThink(self.tick)

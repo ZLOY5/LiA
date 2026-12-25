@@ -37,13 +37,8 @@ end
 
 
 function modifier_archmage_shooting_star_stacks:OnTooltip(params)
-	if self:GetParent():HasScepter() then
-		damagePerCharge = self:GetAbility():GetSpecialValueFor("damage_per_charge_scepter") 
-		damageInit = self:GetAbility():GetSpecialValueFor("initial_damage_scepter") 
-	else
-		damagePerCharge = self:GetAbility():GetSpecialValueFor("damage_per_charge") 
-		damageInit = self:GetAbility():GetSpecialValueFor("initial_damage") 
-	end
+	damagePerCharge = self:GetAbility():GetSpecialValueFor("damage_per_charge")
+	damageInit = self:GetAbility():GetSpecialValueFor("initial_damage")
 	return self:GetStackCount() * damagePerCharge + damageInit
 end
 

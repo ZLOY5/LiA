@@ -38,11 +38,7 @@ end
 
 function witch_doctor_negative_energy:OnProjectileHit( hTarget, vLocation )
 	if hTarget ~= nil and ( not hTarget:IsMagicImmune() ) and ( not hTarget:IsInvulnerable() ) then
-		if self:GetCaster():HasScepter() then
-			self.damage = self:GetSpecialValueFor( "damage_scepter" )
-		else
-			self.damage = self:GetSpecialValueFor( "damage" )
-		end
+		self.damage = self:GetSpecialValueFor( "damage" )
 
 		local damage = {
 			victim = hTarget,

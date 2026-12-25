@@ -1,13 +1,5 @@
 firelord_fire_serpent = class({})
 
-function firelord_fire_serpent:GetManaCost(iLevel)
-	if self:GetCaster():HasScepter() then
-		return self:GetLevelSpecialValueFor( "manacost_scepter" , iLevel)
-	end
-
-	return self.BaseClass.GetManaCost( self, iLevel )  
-end
-
 function firelord_fire_serpent:OnSpellStart()
 	self.target_point = self:GetCursorPosition()
 	self.duration = self:GetSpecialValueFor("duration")

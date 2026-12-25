@@ -22,7 +22,7 @@ if IsServer() then
 		local caster = self:GetCaster()
 		local ability = self:GetAbility()
 
-		local damage = ability:GetSpecialValueFor(caster:HasScepter() and "first_strike_dps_scepter" or "first_strike_dps")
+		local damage = ability:GetSpecialValueFor("first_strike_dps")
 		local burning_duration = ability:GetSpecialValueFor("burn_duration")
 		local firstStrikeDuration = ability:GetSpecialValueFor("first_strike_duration")
 		local radius = ability:GetSpecialValueFor("radius")

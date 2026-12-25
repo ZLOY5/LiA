@@ -118,7 +118,6 @@
 
 		"AbilityCooldown" "18"
 		"AbilityCastRange"	"500"
-		"AbilityManaCost" "80 120 160"
 
 		"MaxLevel"               "3"
 		"RequiredLevel"          "2"
@@ -135,36 +134,32 @@
 	
 		"AbilityValues"
 		{
-			"damage_constant"				"60 150 0"
-			"damage_constant_scepter"
+			"AbilityManaCost"
 			{
-				"value"						"150 300 0"
-				"RequiresScepter"			"1"
+				"value"					"80 120 160"
+				"special_bonus_scepter"	"+0 +40 +80"
 			}
-			"damage_percentage"				"0 0 20"
-			"damage_percentage_scepter"
+			"damage_constant"
+			{
+				"value"						"60 150 0"
+				"special_bonus_scepter"		"+90 +150 +0"
+			}
+			"damage_percentage"
+			{
+				"value"						"0 0 20"
+				"special_bonus_scepter"		"+0 +0 +5"
+			}
+			"heal_constant"
+			{
+				"value"						"100 300 0"
+				"special_bonus_scepter"		"+200 +200 +0"
+			}
+			"heal_percentage"
 			{
 				"value"						"0 0 25"
-				"RequiresScepter"			"1"
-			}
-			"heal_constant"					"100 300 0"
-			"heal_constant_scepter"
-			{
-				"value"						"300 500 0"
-				"RequiresScepter"			"1"
-			}
-			"heal_percentage"				"0 0 25"
-			"heal_percentage_scepter"
-			{
-				"value"						"0 0 35"
-				"RequiresScepter"			"1"
+				"special_bonus_scepter"		"+0 +0 +10"
 			}
 			"radius"						"500"
-			"manacost_scepter"
-			{
-				"value"						"80 160 240"
-				"RequiresScepter"			"1"
-			}
 		} 
 	}
 
@@ -186,8 +181,11 @@
 	
 		"AbilityValues"
 		{
-			"damage_return"				"30 40 50"
-			"damage_return_scepter"		"50 60 70"
+			"damage_return"
+			{
+				"value"					"30 40 50"
+				"special_bonus_scepter"	"+20"
+			}
 			"cooldown"					"1.5"
 		} 
 	}

@@ -10,13 +10,8 @@ end
 
 function modifier_demonologist_demonic_seal_debuff:OnCreated(kv)
 	if IsServer() then
-		if self:GetCaster():HasScepter() then
-			self.initial_damage = self:GetAbility():GetSpecialValueFor( "initial_damage_scepter" )
-			self.additional_damage = self:GetAbility():GetSpecialValueFor( "additional_damage_scepter" )
-		else
-			self.initial_damage = self:GetAbility():GetSpecialValueFor( "initial_damage" )
-			self.additional_damage = self:GetAbility():GetSpecialValueFor( "additional_damage" )
-		end
+		self.initial_damage = self:GetAbility():GetSpecialValueFor( "initial_damage" )
+		self.additional_damage = self:GetAbility():GetSpecialValueFor( "additional_damage" )
 
 		self.damage_multiplier = 1
 
