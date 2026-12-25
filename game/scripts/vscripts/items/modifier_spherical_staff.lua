@@ -34,7 +34,7 @@ function modifier_spherical_staff:GetModifierBonusStats_Intellect()
 end
 
 function modifier_spherical_staff:GetModifierScepter()
-	return true
+	return 1
 end
 
 
