@@ -78,7 +78,7 @@ function LiA:InitGameMode()
 	GameRules:SetPreGameTime(0)
     GameRules:SetShowcaseTime(0)
     GameRules:SetPostGameTime(120)
-    GameRules:SetStrategyTime(0)
+    GameRules:SetStrategyTime(10)
 	--
 	GameRules:SetGoldTickTime(0)
 	GameRules:SetGoldPerTick(0)
@@ -151,6 +151,7 @@ function LiA:InitGameMode()
     ListenToGameEvent('dota_player_gained_level', Dynamic_Wrap(LiA, 'OnPlayerLevelUp'), self)
     ListenToGameEvent('dota_player_learned_ability', Dynamic_Wrap(LiA, 'OnPlayerLearnedAbility'), self)
     ListenToGameEvent('npc_spawned', Dynamic_Wrap(LiA, 'OnNPCSpawned'), self)
+    ListenToGameEvent('entity_killed', Dynamic_Wrap(LiA, 'OnEntityKilled'), self)
 	GameMode:SetDamageFilter( Dynamic_Wrap( LiA, "FilterDamage" ), self )
     GameMode:SetHealingFilter( Dynamic_Wrap( LiA, "FilterHealing" ), self )
 	
@@ -235,6 +236,15 @@ function LiA:OnDisconnect(event)
     end
 end
 
+-- DisableWearables сломан со стороны Доты, поэтому убираем предметы базового героя сами
+local function StripWearables(unit)
+    for _, child in pairs(unit:GetChildren()) do
+        if child:GetClassname() == "dota_item_wearable" then
+            UTIL_Remove(child)
+        end
+    end
+end
+
 function LiA:OnNPCSpawned( event )
     local spawnedUnit = EntIndexToHScript( event.entindex )
     if spawnedUnit:IsHero() then
@@ -244,15 +254,39 @@ function LiA:OnNPCSpawned( event )
             local golemModel = "models/items/warlock/golem/ti9_cache_warlock_tribal_warlock_golem/ti9_cache_warlock_tribal_golem_alt.vmdl"
             Timers:CreateTimer(0, function()
                 if spawnedUnit:IsNull() then return end
-                spawnedUnit:SetModel("models/heroes/wisp/wisp.vmdl")
                 spawnedUnit:SetOriginalModel(golemModel)
                 spawnedUnit:SetModel(golemModel)
+            end)
+
+            -- Предметы могут появиться не сразу после спавна, поэтому проверяем несколько раз
+            local stripsLeft = 5
+            Timers:CreateTimer(0, function()
+                if spawnedUnit:IsNull() then return end
+                StripWearables(spawnedUnit)
+                stripsLeft = stripsLeft - 1
+                if stripsLeft > 0 then return 0.5 end
             end)
         end
    end
 
     if self.GameMode == LIA_MODE_SURVIVAL then
         Survival:OnNPCSpawned(event)
+    end
+end
+
+function LiA:OnEntityKilled(event)
+    local killed = EntIndexToHScript(event.entindex_killed or -1)
+
+    -- Базовый герой голема (Ио) при смерти прячет свою модель, поэтому возвращаем её, чтобы тело осталось лежать
+    if killed and killed:GetUnitName() == "npc_dota_hero_wisp" and killed:IsRealHero() then
+        local checksLeft = 15
+        Timers:CreateTimer(0, function()
+            -- hidden ставит Survival:HideHero, такого героя показывать нельзя
+            if killed:IsNull() or killed:IsAlive() or killed.hidden then return end
+            killed:RemoveNoDraw()
+            checksLeft = checksLeft - 1
+            if checksLeft > 0 then return 0.1 end
+        end)
     end
 end
 

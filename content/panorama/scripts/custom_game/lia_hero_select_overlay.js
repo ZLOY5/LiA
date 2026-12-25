@@ -96,12 +96,61 @@ function UpdatePlayer(playerId) {
 	}
 }
 
+// Герои, у которых стандартное превью после пика показывает следы базового героя.
+// Вместо него ставим свою сцену с обычным юнитом: на него предметы героя не надеваются.
+var PREVIEW_UNITS = {
+	npc_dota_hero_wisp: "npc_lia_golem_preview",
+};
+var PREVIEW_PANEL_ID = "LiaHeroPreview";
+
+function FindStrategyScreen() {
+	var panel = $.GetContextPanel();
+	while (panel.GetParent()) panel = panel.GetParent();
+	return panel.FindChildTraverse("StrategyScreen");
+}
+
+function UpdateHeroPreview() {
+	var strategyScreen = FindStrategyScreen();
+	if (!strategyScreen) return;
+
+	var playerInfo = Game.GetLocalPlayerInfo();
+	var unit = playerInfo ? PREVIEW_UNITS[playerInfo.player_selected_hero] : undefined;
+	var preview = strategyScreen.FindChildTraverse(PREVIEW_PANEL_ID);
+
+	if (unit && !preview) {
+		preview = $.CreatePanel("DOTAScenePanel", strategyScreen, PREVIEW_PANEL_ID, {
+			// translateY опускает фигуру с пьедесталом, чтобы голова не закрывала имя и способности
+			style: "width:46.5%;height:90%;margin-top:-40px;transform:translateY(135px);",
+			unit: unit,
+			drawbackground: true,
+			particleonly: "false",
+			antialias: "true",
+			hittest: "false",
+		});
+		// Под остальными элементами экрана, как стандартное превью
+		var firstChild = strategyScreen.GetChild(0);
+		if (firstChild && firstChild !== preview) strategyScreen.MoveChildBefore(preview, firstChild);
+	} else if (!unit && preview) {
+		preview.DeleteAsync(0);
+	} else if (!unit) {
+		return;
+	}
+
+	["HeroModel", "HeroModelLoadout"].forEach(function (id) {
+		var stockPreview = strategyScreen.FindChildTraverse(id);
+		if (stockPreview) stockPreview.style.visibility = unit ? "collapse" : null;
+	});
+}
+
 (function () {
 	var container = $("#HeroSelectPlayersContainer");
 	var playersContainer = $.CreatePanel("Panel", container, "PlayersContainer");
 
 	OnUpdateHeroSelection();
+	UpdateHeroPreview();
 
+	GameEvents.Subscribe("dota_player_hero_selection_dirty", UpdateHeroPreview);
+	GameEvents.Subscribe("dota_player_update_hero_selection", UpdateHeroPreview);
 	GameEvents.Subscribe("dota_player_hero_selection_dirty", OnUpdateHeroSelection);
 	GameEvents.Subscribe("dota_player_update_hero_selection", OnUpdateHeroSelection);
 	GameEvents.Subscribe("player_fullyjoined", OnUpdateHeroSelection);

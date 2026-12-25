@@ -76,6 +76,7 @@ function Precache( context )
 		PrecacheResource("particle", "particles/units/heroes/hero_brewmaster/brewmaster_drunken_haze_debuff.vpcf", context)
 		PrecacheResource("particle", "particles/units/heroes/hero_kunkka/kunkka_spell_tidebringer.vpcf", context)	
 		--Голем
+		PrecacheUnitByNameAsync("npc_lia_golem_preview", function(...) end)
 		PrecacheResource("particle", "particles/units/heroes/hero_brewmaster/brewmaster_fire_immolation_child.vpcf", context)			
 		PrecacheResource("particle", "particles/units/heroes/hero_techies/techies_land_mine_explode.vpcf", context)		
 		--Butcher
