@@ -119,15 +119,15 @@ function LiA:InitGameMode()
     GameRules:SetTimeOfDay(0.5)
     GameMode:SetDaynightCycleDisabled(true)
 
-    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_STRENGTH_DAMAGE,1.5)
-    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_AGILITY_DAMAGE,1.5)
-    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_INTELLIGENCE_DAMAGE,1.5)
+    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_STRENGTH_DAMAGE,HERO_STATS_ATTACK_BONUS)
+    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_AGILITY_DAMAGE,HERO_STATS_ATTACK_BONUS)
+    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_INTELLIGENCE_DAMAGE,HERO_STATS_ATTACK_BONUS)
 
-    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_STRENGTH_HP,8)
+    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_STRENGTH_HP,HERO_STATS_HEALTH_BONUS)
     GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_STRENGTH_HP_REGEN,0.003)
     GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_AGILITY_ARMOR,1/6)
     GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_AGILITY_ATTACK_SPEED,1)
-    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_INTELLIGENCE_MANA,12)
+    GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_INTELLIGENCE_MANA,HERO_STATS_MANA_BONUS)
     GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_INTELLIGENCE_MANA_REGEN,0.015)
     GameMode:SetInnateMeleeDamageBlockAmount(0)
 	GameMode:SetInnateMeleeDamageBlockPercent(0)
@@ -162,17 +162,41 @@ function LiA:InitGameMode()
 	CustomGameEventManager:RegisterListener("disable_help_toggle", Dynamic_Wrap(LiA, "DisableHelpToggle"))
 	
     CustomGameEventManager:RegisterListener("lia_random_hero", Dynamic_Wrap(LiA, "RandomHero"))
+    CustomGameEventManager:RegisterListener("lia_pick_spot", Dynamic_Wrap(LiA, "PickSpot"))
 
     trigger_shop = Entities:FindByClassname(nil, "trigger_shop") --находим триггер отвечающий за работу магазина
     
 	GameRules.UnitKV = LoadKeyValues("scripts/npc/npc_units_custom.txt")
 	MergeTables(GameRules.UnitKV, LoadKeyValues("scripts/npc/npc_heroes_custom.txt")) --Load HeroKV into UnitKV
 
+	self:SendHeroStartStats()
+
 	GameRules.Damage = LoadKeyValues("scripts/kv/damage_table.kv")
 
 	Upgrades:Init() 
 end
 
+
+-- Здоровье, мана и урон героев на 1 уровне для карточки в выборе героя (hero_card_stats.js):
+-- сама Дота считает их там по своим бонусам за атрибуты
+function LiA:SendHeroStartStats()
+    local primaryStat = {
+        DOTA_ATTRIBUTE_STRENGTH = "AttributeBaseStrength",
+        DOTA_ATTRIBUTE_AGILITY = "AttributeBaseAgility",
+        DOTA_ATTRIBUTE_INTELLECT = "AttributeBaseIntelligence",
+    }
+
+    for name, kv in pairs(GameRules.UnitKV) do
+        if type(kv) == "table" and string.find(name, "^npc_dota_hero_") and kv.StatusHealth and kv.AttributeBaseStrength then
+            local primary = kv[primaryStat[kv.AttributePrimary]] or 0
+            CustomNetTables:SetTableValue("hero_start_stats", name, {
+                health = kv.StatusHealth + kv.AttributeBaseStrength * HERO_STATS_HEALTH_BONUS,
+                mana = kv.StatusMana + kv.AttributeBaseIntelligence * HERO_STATS_MANA_BONUS,
+                damage = math.floor((kv.AttackDamageMin + kv.AttackDamageMax) / 2 + primary * HERO_STATS_ATTACK_BONUS),
+            })
+        end
+    end
+end
 
 function LiA:OnGameStateChange()  
     if GameRules:State_Get() == DOTA_GAMERULES_STATE_HERO_SELECTION then
@@ -405,6 +429,16 @@ end
 
 function EnableShop()
     trigger_shop:Enable()
+end
+
+-- Спот, к которому игрок собирается идти, показывается союзникам на карте в выборе героя (pick_map.js).
+-- Это только метка, на старт игры она не влияет
+function LiA:PickSpot(event)
+    if GameRules:State_Get() >= DOTA_GAMERULES_STATE_PRE_GAME then return end
+
+    if event.spot == "top" or event.spot == "left" or event.spot == "" then
+        CustomNetTables:SetTableValue("pick_spots", tostring(event.PlayerID), {spot = event.spot})
+    end
 end
 
 function LiA:RandomHero(event)

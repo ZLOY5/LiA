@@ -52,8 +52,6 @@ function hidePanel(parent, id) {
 	$.Schedule(0.1, updatePreGame);
 
 	dotaHud.FindChildTraverse("PreGame").FindChildTraverse("HeaderCenter").style.marginLeft = "1150px";
-	var healthMana = dotaHud.FindChildTraverse("PreGame").FindChildrenWithClassTraverse("SectionHealthMana")[0];
-	if (healthMana) healthMana.style.marginTop = "366px";
 	hidePanel(dotaHud.FindChildTraverse("PreGame"), "TeamPurchasesStrategyControl");
 
 	var onUpdateHeroSelection = function (data) {
@@ -108,6 +106,7 @@ function hidePanel(parent, id) {
 var aghsStatus = null;
 var aghsTooltip = null;
 var abilityTooltip = null;
+var heroCardTooltip = null;
 
 function findTooltip(cached, id) {
 	if (cached && cached.IsValid()) return cached;
@@ -123,11 +122,11 @@ function setStaffIcon(icon, hasStaff) {
 	icon.style.brightness = "1"; // Dota brightens its own darker icon
 }
 
-// Hero ability row before the game: no talent tree, the staff only for intelligence heroes.
+// Hero ability row before the game: no talent tree and innate ability, the staff only for intelligence heroes.
 function fixPreviewAbilities(row, isInt) {
 	if (!row) return;
 	for (var panel of row.Children()) {
-		if (panel.BHasClass("StatBranch")) panel.style.visibility = "collapse";
+		if (panel.BHasClass("StatBranch") || panel.BHasClass("InnateAbility")) panel.style.visibility = "collapse";
 		if (panel.BHasClass("ScepterDetails")) {
 			panel.style.visibility = isInt ? "visible" : "collapse";
 			setStaffIcon(panel, false);
@@ -143,6 +142,85 @@ function isInspectedHeroInt(heroInspect) {
 	return heroInspect.BHasClass("InspectHeroIntelligence");
 }
 
+function hidePanelsWithClass(parent, className) {
+	if (!parent) return;
+	for (var panel of parent.FindChildrenWithClassTraverse(className)) panel.style.visibility = "collapse";
+}
+
+// Dota reuses these panels, so a hidden one must be given back when the reason is gone
+function setPanelHidden(panel, hidden) {
+	if (hidden) panel.style.visibility = "collapse";
+	else if (panel.liaHidden) panel.ClearPropertyFromCode("visibility");
+	panel.liaHidden = hidden;
+}
+
+// LiA has no universal heroes. Without the fourth column the other three get 1/4 more width,
+// so everything is scaled up by the same amount and there are still 6 heroes in a row.
+// Only for sorting by attributes: other sortings have their own layout.
+function fixHeroGrid(preGame) {
+	var heroGrid = preGame.FindChildTraverse("HeroGrid");
+	var categories = heroGrid ? heroGrid.FindChildTraverse("GridCategories") : null;
+	if (!categories) return;
+
+	var byAttributes = heroGrid.BHasClass("ConfigType_Preset") && heroGrid.BHasClass("ConfigPreset_Attributes");
+	categories.style.uiScale = byAttributes ? "125%" : "100%";
+
+	for (var category of categories.Children()) {
+		var isUniversal = byAttributes && category.BHasClass("BalanceIcon");
+		setPanelHidden(category, isUniversal);
+	}
+
+	for (var card of heroGrid.FindChildrenWithClassTraverse("HeroCard")) {
+		setPanelHidden(card, card.BHasClass("Unavailable")); // Dota heroes that are not in LiA
+		hidePanel(card, "HeroBadgeStatus");
+		hidePanel(card, "OverworldTokens");
+	}
+	hidePanel(heroGrid, "StickersCategory");
+
+	// Enlarged card on hover: hero level and event tokens
+	heroCardTooltip = findTooltip(heroCardTooltip, "HeroCardTooltip");
+	hidePanel(heroCardTooltip, "HeroBadge");
+	hidePanel(heroCardTooltip, "OverworldTokenContainer");
+	var heroName = heroCardTooltip ? heroCardTooltip.FindChildTraverse("HeroName") : null;
+	if (heroName) heroName.style.paddingBottom = "2px"; // Dota adds space for the tokens
+
+	// Role Assistant sorts by Dota lanes: remove it from the list of sortings and leave it
+	// if Dota remembered it from another game. The event selects the first preset, Attributes
+	hidePanel(heroGrid, "RolesOverlay");
+	var contextMenus = dotaHud.FindChildTraverse("ContextMenuManager");
+	var presets = contextMenus ? contextMenus.FindChildTraverse("PresetConfigs") : null;
+	hidePanelsWithClass(presets, "DotaPlusContainer");
+	if (heroGrid.BHasClass("ConfigPreset_Roles")) $.DispatchEvent("DOTAHeroGridSelectDefaultConfig");
+}
+
+// Hero card on the right: whole square ability icons, health and mana under them
+function fixHeroInspect(heroInspect) {
+	var abilities = heroInspect.FindChildTraverse("HeroAbilities");
+	if (abilities) {
+		abilities.style.height = "81px";
+		for (var icon of abilities.Children()) icon.style.maxWidth = "81px";
+	}
+	var healthMana = heroInspect.FindChildrenWithClassTraverse("SectionHealthMana")[0];
+	if (healthMana) healthMana.style.marginTop = "386px";
+	var description = heroInspect.FindChildTraverse("HeroSimpleDescription");
+	if (description) description.style.marginTop = "440px";
+	hidePanelsWithClass(description, "SimilarHeroes");
+}
+
+// Screen after the pick: no hero level with relics, wards and Friends and Foes
+function fixStrategyScreen(preGame) {
+	hidePanel(preGame, "StrategyHeroBadge");
+	hidePanel(preGame, "StrategyHeroRelicsThumbnail");
+	hidePanel(preGame, "StrategyHeroRelicsThumbnailTooltips");
+	hidePanel(preGame, "HeroRelicsContainer");
+	hidePanel(preGame, "DesiredWardPlacementStrategyControl");
+
+	// The map block takes the place of Friends and Foes
+	hidePanel(preGame, "StrategyFriendsAndFoes");
+	var strategyMap = preGame.FindChildTraverse("StrategyMap");
+	if (strategyMap) strategyMap.style.marginRight = "0px";
+}
+
 function updatePreGame() {
 	if (!Game.GameStateIsBefore(DOTA_GameState.DOTA_GAMERULES_STATE_PRE_GAME)) return;
 	$.Schedule(0.1, updatePreGame);
@@ -151,14 +229,21 @@ function updatePreGame() {
 	if (!preGame) return;
 
 	var heroInspect = preGame.FindChildTraverse("HeroInspect");
-	if (heroInspect)
+	if (heroInspect) {
 		fixPreviewAbilities(heroInspect.FindChildTraverse("HeroAbilities"), isInspectedHeroInt(heroInspect));
+		fixHeroInspect(heroInspect);
+	}
 
 	// Screen after the pick. The second row is invisible and only catches the mouse, it must match the first
 	var playerInfo = Game.GetLocalPlayerInfo();
 	var isInt = !!playerInfo && !!INT_HEROES[playerInfo.player_selected_hero];
 	fixPreviewAbilities(preGame.FindChildTraverse("SelectedHeroAbilities"), isInt);
 	fixPreviewAbilities(preGame.FindChildTraverse("SelectedHeroAbilitiesHitTargets"), isInt);
+
+	fixStrategyScreen(preGame);
+	fixHeroGrid(preGame);
+	hidePanel(preGame, "FriendsAndFoes");
+	hidePanel(dotaHud, "HelpTipsManager"); // yellow dots with Dota tips, e.g. next to the sorting
 }
 
 // Runs often so that the icon follows the selected unit and the shard block does not flash in the tooltip.
