@@ -60,7 +60,7 @@ function Stats.MatchResult(win)
 	local url = "/api/matches/end"
 	local data = {}
 	data.version = Stats.version
-	data.matchid = tostring(GameRules:GetMatchID())
+	data.matchid = tostring(GameRules:Script_GetMatchID())
 	data.win = win
 	data.wave = Survival.nRoundNum
 	data.duration = GameRules:GetGameTime()
@@ -118,6 +118,12 @@ function Stats.SendData(url, data, callback, rep)
     local req = CreateHTTPRequestScriptVM("POST", Stats.host..url)
     local encoded = json.encode(data)
     print("[Stats] URL", url, "payload:", encoded)
+
+    if not req then
+        print("[Stats] HTTP requests are unavailable, data was not sent")
+        return
+    end
+
     req:SetHTTPRequestHeaderValue("X-GAME-SERVER-KEY", GetDedicatedServerKeyV2(Stats.version))
     req:SetHTTPRequestRawPostBody("application/json", encoded)
     req:Send(function(res)
