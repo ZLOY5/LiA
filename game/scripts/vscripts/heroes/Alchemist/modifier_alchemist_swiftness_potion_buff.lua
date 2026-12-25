@@ -26,11 +26,7 @@ function modifier_alchemist_swiftness_potion_buff:GetEffectAttachType()
 end
 
 function modifier_alchemist_swiftness_potion_buff:OnCreated(kv)
-	if self:GetCaster():HasScepter() then
-		self.bonus_attack_speed = self:GetAbility():GetSpecialValueFor("bonus_attack_speed_scepter")
-	else
-		self.bonus_attack_speed = self:GetAbility():GetSpecialValueFor("bonus_attack_speed")
-	end
+	self.bonus_attack_speed = self:GetAbility():GetSpecialValueFor("bonus_attack_speed")
 end
 
 

@@ -104,7 +104,7 @@ function modifier_alchemist_side_effect_thinker:SideEffectExplosion()
 												false)
 
 		for k,v in pairs (targets) do
-			ApplyDamage({ victim = v, attacker = self.caster, damage = self.fBaseStrengthDamage, damage_type = DAMAGE_TYPE_PURE, ability = self:GetAbility() })
+			ApplyDamage({ victim = v, attacker = self.caster, damage = self.fBonusIntelligenceDamage, damage_type = DAMAGE_TYPE_PURE, ability = self:GetAbility() })
 				v:AddNewModifier( self.caster, self:GetAbility(), "modifier_stunned", {duration = self.stun_duration} )
 				v:AddNewModifier( self.caster, self:GetAbility(), "modifier_alchemist_side_effect_burn", {duration = self.burn_duration, damage_per_second = self.fBaseStrengthDamage } )
 		end 

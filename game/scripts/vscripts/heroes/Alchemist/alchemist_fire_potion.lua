@@ -8,15 +8,9 @@ function alchemist_fire_potion:OnSpellStart()
 	self.self_damage = self:GetSpecialValueFor( "self_damage" )
 	self.caster = self:GetCaster()
 	
-	if self.caster:HasScepter() then
-		self.wave_count = self:GetSpecialValueFor( "wave_count_scepter" )
-		self.delay_between_waves = self:GetSpecialValueFor( "delay_between_waves_scepters" )
-		self.potion_count = 2
-	else
-		self.wave_count = self:GetSpecialValueFor( "wave_count" )
-		self.delay_between_waves = self:GetSpecialValueFor( "delay_between_waves" )
-		self.potion_count = 1
-	end
+	self.wave_count = self:GetSpecialValueFor( "wave_count" )
+	self.delay_between_waves = self:GetSpecialValueFor( "delay_between_waves" )
+	self.potion_count = self.caster:HasScepter() and 2 or 1
 
 	
 

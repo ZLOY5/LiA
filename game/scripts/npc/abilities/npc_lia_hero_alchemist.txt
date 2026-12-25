@@ -19,7 +19,6 @@
 		"AbilityCastRange"      "500"
 		"AbilityCastPoint"      "0.0"
 		"AbilityCooldown"       "8"
-		"AbilityManaCost"       "70 90 110"
 
 		"HasScepterUpgrade"		"1"
 
@@ -31,29 +30,27 @@
 
 		"AbilityValues"
 		{
+			"AbilityManaCost"
+			{
+				"value"							"70 90 110"
+				"special_bonus_scepter"			"+35 +45 +55"
+			}
 			"damage"							"30 60 120"
 			"self_damage"						"30 60 120"
-			"wave_count"						"2"
-			"wave_count_scepter"
+			"wave_count"
 			{
-				"value"							"4"
-				"RequiresScepter"				"1"
+				"value"							"2"
+				"special_bonus_scepter"			"+2"
 			}
-			"delay_between_waves"				"0.2"
-			"delay_between_waves_scepters"
+			"delay_between_waves"
 			{
-				"value"							"0.1"
-				"RequiresScepter"				"1"
+				"value"							"0.2"
+				"special_bonus_scepter"			"-0.1"
 			}
 			"projectile_distance"				"500"
 			"start_width"						"100"
 			"end_width"							"300"
 			"speed"								"1100"
-			"manacost_scepter"
-			{
-				"value"							"140 180 220"
-				"RequiresScepter"				"1"
-			}
 		}
 	}
 
@@ -76,7 +73,6 @@
 		"AbilityCastRange"      "450"
 		"AbilityCastPoint"      "0.0"
 		"AbilityCooldown"       "8"
-		"AbilityManaCost"       "50 70 90"
 
 		"HasScepterUpgrade"		"1"
 
@@ -89,12 +85,16 @@
 
 		"AbilityValues"
 		{
-			"damage"							"75 150 300"
-			"bonus_attack_speed"				"30 50 70"
-			"bonus_attack_speed_scepter"
+			"AbilityManaCost"
 			{
-				"value"							"60 100 140"
-				"RequiresScepter"				"1"
+				"value"							"50 70 90"
+				"special_bonus_scepter"			"+25 +35 +45"
+			}
+			"damage"							"75 150 300"
+			"bonus_attack_speed"
+			{
+				"value"							"30 50 70"
+				"special_bonus_scepter"			"+30 +50 +70"
 			}
 			"duration"							"7"
 			"hit_width"							"120"
@@ -102,11 +102,6 @@
 			"speed"								"850"
 			"enemy_knockback_distance"			"250"
 			"enemy_knockback_speed"				"500"
-			"manacost_scepter"
-			{
-				"value"							"100 140 180"
-				"RequiresScepter"				"1"
-			}
 		}
 	}
 
