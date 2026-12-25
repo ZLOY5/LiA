@@ -206,6 +206,22 @@ function updateAghsStatus() {
 	if (upgrade) setStaffIcon(upgrade.FindChildTraverse("AghsStatusScepterIcon"), upgrade.BHasClass("HeroHasScepter"));
 }
 
+// Quickbuy without the teleport scroll and the buyback gold lock. The rest takes their place on the right
+function fixQuickBuy() {
+	var quickBuy = dotaHud.FindChildTraverse("quickbuy");
+	if (!quickBuy) return;
+
+	hidePanel(quickBuy, "StickyItemSlotContainer");
+	hidePanel(quickBuy, "BuybackProtection");
+
+	var panels = [
+		quickBuy.FindChildTraverse("Hint"),
+		quickBuy.FindChildTraverse("SuggestItems"),
+		quickBuy.FindChildrenWithClassTraverse("QuickBuyActionsContainer")[0], // the clear button
+	];
+	for (var panel of panels) if (panel) panel.style.marginRight = "8px";
+}
+
 function ValvePlzFix() {
 	var iconFixer = function () {
 		$.Schedule(1, iconFixer);
@@ -217,6 +233,17 @@ function ValvePlzFix() {
 		hidePanel(dotaHud, "DOTAStatBranch");
 
 		hidePanel(dotaHud, "inventory_neutral_slot_container");
+		hidePanel(dotaHud, "inventory_neutral_craft_holder"); // madstone counter
+		hidePanel(dotaHud, "RoshanTimerContainer");
+		hidePanel(dotaHud, "TormentorTimerContainer");
+		fixQuickBuy();
+
+		// Dota tips on the pause screen, the pause label itself stays
+		var pausedInfo = dotaHud.FindChildTraverse("PausedInfo");
+		hidePanel(pausedInfo, "TipContainer");
+		hidePanel(pausedInfo, "PrevTip");
+		hidePanel(pausedInfo, "NextTip");
+
 		dotaHud.FindChildTraverse("right_flare").style.marginBottom = "-55px";
 		dotaHud.FindChildTraverse("inventory_tpscroll_slot").style.boxShadow = "none";
 
