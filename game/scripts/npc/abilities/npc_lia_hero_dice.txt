@@ -151,7 +151,6 @@
 				"Aura_Radius"   	"%radius"
 				"Aura_Teams"    	"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
 				"Aura_Types"    	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC" 
-				"Aura_Flags"		"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ALLIES" 
 			}
 
 			"modifier_dice_endurance_aura_buff"
@@ -167,7 +166,8 @@
 
 	"dice_steelstorm"
 	{
-		"BaseClass"             		"ability_datadriven"
+		"BaseClass"             		"ability_lua"
+		"ScriptFile"					"heroes/Dice/dice_steelstorm.lua"
 		"AbilityTextureName"			"axe_counter_helix"
 		"AbilityType"            "DOTA_ABILITY_TYPE_ULTIMATE"	
 		"MaxLevel"               "3"
@@ -199,83 +199,5 @@
 			"steelstorm_radius"				"300"
 			"duration"						"6.0 8.0 10.0"
 		}
-
-		"OnSpellStart"
-		{
-			"ApplyModifier"
-			{
-				"ModifierName"	"modifier_steelstorm"
-				"Target"
-				{
-					"Center"  	"CASTER"
-					"Flags"     "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-				"Duration"		"%duration"
-			}	
-		}
-
-		"Modifiers"
-		{
-			"modifier_steelstorm"
-			{	
-				"OverrideAnimation"     	"ACT_DOTA_CAST_ABILITY_5"
-				"States"
-				{
-					"MODIFIER_STATE_MAGIC_IMMUNE"		"MODIFIER_STATE_VALUE_ENABLED"
-					"MODIFIER_STATE_SILENCED"			"MODIFIER_STATE_VALUE_ENABLED"
-					"MODIFIER_STATE_DISARMED"			"MODIFIER_STATE_VALUE_ENABLED"
-				}
-				"OnCreated"
-				{
-					"AttachEffect"
-					{
-						"EffectName"        "particles/units/heroes/hero_juggernaut/juggernaut_blade_fury.vpcf"
-						"EffectAttachType"  "follow_origin"
-						"Target"
-						{
-							"Center"  	"CASTER"
-							"Flags"     "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-						}
-						"ControlPoints"
-						{
-							"05"	"%steelstorm_radius 0 0"
-						}					
-					}
-					"FireSound"
-					{
-						"EffectName"	"Hero_Juggernaut.BladeFuryStart"
-						"Target"
-						{
-							"Center"  	"CASTER"
-							"Flags"     "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-						}
-					}			
-				}
-				
-				"ThinkInterval"  "%steelstorm_damage_tick"
-				"OnIntervalThink"
-				{
-					"RunScript"
-					{
-						"ScriptFile" "heroes\Dice\Steelstorm.lua"
-						"Function"		"Damage"
-					}	
-
-				}
-				"OnDestroy"
-				{
-					"FireSound"
-					{
-						"EffectName"	"Hero_Juggernaut.BladeFuryStop"
-						"Target" 		"CASTER"
-					}
-					"RunScript"
-					{
-						"ScriptFile"	"heroes/Dice/bladestorm.lua"
-						"Function"		"BladeFuryStop"
-					}
-				}
-			}
-		}	
 	}
 }
