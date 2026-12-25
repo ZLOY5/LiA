@@ -224,12 +224,12 @@ function CreateIllusion(target,caster,origin,duration,outgoing_damage,incoming_d
 
 	if target:HasModifier("modifier_metamorphosis") then
 		local meta_ability = illusion:FindAbilityByName("pirate_metamorphosis")
-		meta_ability:ApplyDataDrivenModifier(illusion, illusion, "modifier_metamorphosis", nil)
+		illusion:AddNewModifier(illusion, meta_ability, "modifier_metamorphosis", {duration = meta_ability:GetSpecialValueFor("duration")})
 	end
 
 	if target:HasModifier("modifier_vampire_transformation") then
 		local meta_ability = illusion:FindAbilityByName("vampire_transformation")
-		meta_ability:ApplyDataDrivenModifier(illusion, illusion, "modifier_vampire_transformation", nil)
+		illusion:AddNewModifier(illusion, meta_ability, "modifier_vampire_transformation", {duration = meta_ability:GetSpecialValueFor("duration")})
 	end
 
 	-- Set the unit as an illusion
@@ -297,12 +297,12 @@ function CreateIllusion_CustomModifier(target,caster,origin,duration,outgoing_da
 
 	if target:HasModifier("modifier_metamorphosis") then
 		local meta_ability = illusion:FindAbilityByName("pirate_metamorphosis")
-		meta_ability:ApplyDataDrivenModifier(illusion, illusion, "modifier_metamorphosis", nil)
+		illusion:AddNewModifier(illusion, meta_ability, "modifier_metamorphosis", {duration = meta_ability:GetSpecialValueFor("duration")})
 	end
 
 	if target:HasModifier("modifier_vampire_transformation") then
 		local meta_ability = illusion:FindAbilityByName("vampire_transformation")
-		meta_ability:ApplyDataDrivenModifier(illusion, illusion, "modifier_vampire_transformation", nil)
+		illusion:AddNewModifier(illusion, meta_ability, "modifier_vampire_transformation", {duration = meta_ability:GetSpecialValueFor("duration")})
 	end
 
 	-- Set the unit as an illusion

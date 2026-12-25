@@ -192,7 +192,8 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"				"ability_datadriven"
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"heroes/Vampire/vampire_transformation.lua"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 		"AbilityTextureName"			"custom/vampire_transformation"
 		
@@ -235,114 +236,13 @@
 		"precache"
 		{
 			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_visage.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_terrorblade.vsndevts"
 			"particle"  "particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis.vpcf"
 			"particle"	"particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis_transform.vpcf"
 			"particle"	"particles/units/heroes/hero_visage/visage_familiar_base_attack.vpcf"
+			"particle"	"particles/units/heroes/hero_visage/visage_ambient.vpcf"
 			"particle"	"particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis_ambient.vpcf"
 			"model"		"models/heroes/visage/visage_familiar.vmdl"
-		}
-
-		"OnSpellStart"
-		{
-			"FireSound"
-			{
-				"EffectName"		"Hero_Terrorblade.Metamorphosis"
-				"Target"			"CASTER"
-			}
-			"ApplyModifier"
-			{
-				"ModifierName"		"modifier_vampire_transformation"
-				"Target"
-				{
-					"Center"  	"CASTER"
-					"Flags"     "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-			}
-			"RunScript"
-			{
-				"ScriptFile"	"heroes/Vampire/Transformation.lua"
-				"Function"		"InitialDamage"
-				"Target"
-				{
-					"Center"  	"CASTER"
-					"Radius" 	"%init_dmg_aoe"
-					"Teams" 	"DOTA_UNIT_TARGET_TEAM_ENEMY"
-					"Types" 	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-					"Flags"     "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-			}
-		}
-
-		"Modifiers"
-		{
-			"modifier_vampire_transformation"
-			{
-				"Duration"	"%duration"
-				"Attributes"		"MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"		
-				"EffectName" 		"particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis.vpcf"
-				"EffectAttachType"  "follow_origin"
-
-				"AllowsIllusionDuplicate"	"1"
-
-				"OnCreated"
-				{
-					"RunScript"
-					{
-						"ScriptFile"			"heroes/Vampire/Transformation.lua"
-						"model"					"models/heroes/visage/visage_familiar.vmdl"
-						"projectile_model"		"particles/units/heroes/hero_visage/visage_familiar_base_attack.vpcf"
-						"Function"				"ModelSwapStart"
-						"Function"				"HideWearables"
-					}
-
-					"AttachEffect"
-					{
-						"EffectName" 		"particles/units/heroes/hero_visage/visage_ambient.vpcf"
-						"EffectAttachType"	"follow_origin"
-						"Target"			"TARGET"
-					}
-				}
-
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_ATTACK_RANGE_BONUS"			"%bonus_range"
-					"MODIFIER_PROPERTY_HEALTH_BONUS" 	"%bonus_health"
-					"MODIFIER_PROPERTY_BASE_ATTACK_TIME_CONSTANT" 	"%base_attack_time"		
-					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"%bonus_movement_speed"
-				}
-				
-				"Orb"
-				{
-					"Priority"			"DOTA_ORB_PRIORITY_ABILITY"
-				}
-				
-				"OnOrbImpact"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"heroes/Vampire/Transformation.lua"
-						"Function"		"DamageAndHeal"
-						"Target"
-						{
-							"Center"	"TARGET"
-							"Radius"	"%aoe_dmg_radius"
-							"Teams"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
-							"Types"		"DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO"
-							"Flags" 	"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
-						}
-					}
-				}
-				
-				"OnDestroy"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"heroes/Vampire/Transformation.lua"
-						"Function"		"ModelSwapEnd"
-						"Function"		"ShowWearables"
-					}
-				}
-			}
 		}
 	}
 }

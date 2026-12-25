@@ -169,7 +169,8 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"				"ability_datadriven"
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"heroes/Pirate/pirate_metamorphosis.lua"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"AbilityTextureName"			"terrorblade_metamorphosis"
 		
@@ -210,102 +211,6 @@
 			"particle"	"particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis_base_attack.vpcf"
 			"particle"	"particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis_ambient.vpcf"
 			"model"		"models/heroes/terrorblade/demon.vmdl"
-		}
-
-		"OnSpellStart"
-		{
-			"FireSound"
-			{
-				"EffectName"		"Hero_Terrorblade.Metamorphosis"
-				"Target"
-				{
-					"Center"  	"CASTER"
-					"Flags"     "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-			}
-			"FireEffect"
-			{
-				"EffectName"		"particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis_transform.vpcf"
-				"EffectAttachType"	"follow_origin"
-				"Target"
-				{
-					"Center"  	"CASTER"
-					"Flags"     "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-			}
-			"ApplyModifier"
-			{
-				"ModifierName"		"modifier_metamorphosis"
-				"Target"
-				{
-					"Center"  	"CASTER"
-					"Flags"     "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-			}
-		}
-
-		"Modifiers"
-		{
-			"modifier_metamorphosis"
-			{
-				"Duration"	"%duration"
-				
-				"EffectName" 		"particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis.vpcf"
-				"EffectAttachType"  "follow_origin"
-
-				"AllowsIllusionDuplicate"	"1"
-
-				"OnCreated"
-				{
-					"RunScript"
-					{
-						"ScriptFile"			"heroes/Pirate/Metamorphosis.lua"
-						"model"					"models/heroes/terrorblade/demon.vmdl"
-						"projectile_model"		"particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis_base_attack.vpcf"
-						"Function"				"ModelSwapStart"
-						"Function"				"HideWearables"
-					}
-
-					"AttachEffect"
-					{
-						"EffectName" 		"particles/units/heroes/hero_terrorblade/terrorblade_metamorphosis_ambient.vpcf"
-						"EffectAttachType"	"follow_origin"
-						"Target"
-						{
-							"Center"  	"TARGET"
-							"Flags"     "DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-						}
-					}
-				}
-
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_ATTACK_RANGE_BONUS"			"%bonus_range"
-					"MODIFIER_PROPERTY_HEALTH_BONUS" 	"%bonus_health"
-					"MODIFIER_PROPERTY_BASE_ATTACK_TIME_CONSTANT" 	"%base_attack_time"				
-				}
-				
-				"OnAttackLanded"
-				{
-
-					"RunScript"
-					{
-						"ScriptFile"	"heroes/Pirate/Metamorphosis.lua"
-						"Function"		"CauseDamage"
-						"attack_damage" "%attack_damage"
-					}
-				}
-				
-				"OnDestroy"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"heroes/Pirate/Metamorphosis.lua"
-						"Function"		"ModelSwapEnd"
-						"Function"		"ShowWearables"
-					}
-				}
-			}
 		}
 	}
 }
