@@ -2,6 +2,35 @@
 
 var dotaHud = $.GetContextPanel().GetParent().GetParent().GetParent().GetParent().GetParent().GetParent();
 
+// LiA intelligence heroes. Only they have Spherical Staff upgrades, so only they keep the Aghanim icon.
+// Update the list when AttributePrimary changes in scripts/npc/heroes.
+var INT_HEROES = {
+	npc_dota_hero_alchemist: true, // alchemist
+	npc_dota_hero_mirana: true, // ancient_priestess
+	npc_dota_hero_keeper_of_the_light: true, // archmage
+	npc_dota_hero_shadow_demon: true, // demonologist
+	npc_dota_hero_warlock: true, // earth_lord
+	npc_dota_hero_invoker: true, // firelord
+	npc_dota_hero_lich: true, // frost_lord
+	npc_dota_hero_bane: true, // hermit
+	npc_dota_hero_leshrac: true, // keeper_of_the_grove
+	npc_dota_hero_disruptor: true, // lord_of_lightning
+	npc_dota_hero_abyssal_underlord: true, // necromancer
+	npc_dota_hero_chen: true, // paladin
+	npc_dota_hero_pugna: true, // skeleton_mage
+	npc_dota_hero_spirit_breaker: true, // time_lord
+	npc_dota_hero_nevermore: true, // vowen_from_blood
+	npc_dota_hero_silencer: true, // wanderer
+	npc_dota_hero_lion: true, // warlock
+	npc_dota_hero_shadow_shaman: true, // witch_doctor
+};
+
+// Valve renames and removes HUD panels in patches: a missing one must not stop the rest of the script.
+function hidePanel(parent, id) {
+	var panel = parent ? parent.FindChildTraverse(id) : null;
+	if (panel) panel.style.visibility = "collapse";
+}
+
 (function () {
 	/*var func  = function() {
 		$.Schedule(0.03,func)
@@ -10,20 +39,22 @@ var dotaHud = $.GetContextPanel().GetParent().GetParent().GetParent().GetParent(
 	}
 	func()*/
 
-	dotaHud.FindChildTraverse("GameInfoButton").style.visibility = "collapse";
+	hidePanel(dotaHud, "GameInfoButton");
 
-	dotaHud.FindChildTraverse("CourierControls").style.visibility = "collapse";
-	dotaHud.FindChildTraverse("CommonItems").style.visibility = "collapse";
+	hidePanel(dotaHud, "CourierControls");
+	hidePanel(dotaHud, "CommonItems");
 
-	dotaHud.FindChildTraverse("GlyphScanContainer").style.visibility = "collapse";
-	dotaHud.FindChildTraverse("quickstats").style.visibility = "collapse";
+	hidePanel(dotaHud, "GlyphScanContainer");
+	hidePanel(dotaHud, "quickstats");
+
+	$.Schedule(1, ValvePlzFix);
+	$.Schedule(1, updateAghsStatus);
+	$.Schedule(0.1, updatePreGame);
 
 	dotaHud.FindChildTraverse("PreGame").FindChildTraverse("HeaderCenter").style.marginLeft = "1150px";
-	dotaHud.FindChildTraverse("PreGame").FindChildrenWithClassTraverse("SectionHealthMana")[0].style.marginTop = "366px";
-	dotaHud.FindChildTraverse("PreGame").FindChildTraverse("TeamPurchasesStrategyControl").style.visibility =
-		"collapse";
-	dotaHud.FindChildTraverse("PreGame").FindChildTraverse("HeroPortraitContainer").FindChildrenWithClassTraverse("HeroFacetOuter")[0].style.visibility =
-		"collapse";
+	var healthMana = dotaHud.FindChildTraverse("PreGame").FindChildrenWithClassTraverse("SectionHealthMana")[0];
+	if (healthMana) healthMana.style.marginTop = "366px";
+	hidePanel(dotaHud.FindChildTraverse("PreGame"), "TeamPurchasesStrategyControl");
 
 	var onUpdateHeroSelection = function (data) {
 		//$.Msg(data)
@@ -72,31 +103,122 @@ var dotaHud = $.GetContextPanel().GetParent().GetParent().GetParent().GetParent(
 	reRandomHeroButton.SetPanelEvent("onactivate", function () {
 		GameEvents.SendCustomGameEventToServer("lia_random_hero", {});
 	});
-
-	$.Schedule(1, ValvePlzFix);
 })();
+
+var aghsStatus = null;
+var aghsTooltip = null;
+var abilityTooltip = null;
+
+function findTooltip(cached, id) {
+	if (cached && cached.IsValid()) return cached;
+	var tooltips = dotaHud.FindChildTraverse("Tooltips");
+	return tooltips ? tooltips.FindChildTraverse(id) : null;
+}
+
+// Spherical Staff icon instead of the Aghanim one. The images are compiled through precache.css.
+function setStaffIcon(icon, hasStaff) {
+	if (!icon) return;
+	icon.style.backgroundImage =
+		"url('file://{images}/custom_game/spherical_staff_" + (hasStaff ? "on" : "off") + ".png')";
+	icon.style.brightness = "1"; // Dota brightens its own darker icon
+}
+
+// Hero ability row before the game: no talent tree, the staff only for intelligence heroes.
+function fixPreviewAbilities(row, isInt) {
+	if (!row) return;
+	for (var panel of row.Children()) {
+		if (panel.BHasClass("StatBranch")) panel.style.visibility = "collapse";
+		if (panel.BHasClass("ScepterDetails")) {
+			panel.style.visibility = isInt ? "visible" : "collapse";
+			setStaffIcon(panel, false);
+		}
+	}
+}
+
+// The hero shown on the pick screen may be just clicked, not picked yet, so take it from the panel itself.
+function isInspectedHeroInt(heroInspect) {
+	var movie = heroInspect.FindChildTraverse("HeroMovie");
+	var name = movie ? movie.heroname : "";
+	if (name) return !!INT_HEROES["npc_dota_hero_" + name.replace("npc_dota_hero_", "")];
+	return heroInspect.BHasClass("InspectHeroIntelligence");
+}
+
+function updatePreGame() {
+	if (!Game.GameStateIsBefore(DOTA_GameState.DOTA_GAMERULES_STATE_PRE_GAME)) return;
+	$.Schedule(0.1, updatePreGame);
+
+	var preGame = dotaHud.FindChildTraverse("PreGame");
+	if (!preGame) return;
+
+	var heroInspect = preGame.FindChildTraverse("HeroInspect");
+	if (heroInspect)
+		fixPreviewAbilities(heroInspect.FindChildTraverse("HeroAbilities"), isInspectedHeroInt(heroInspect));
+
+	// Screen after the pick. The second row is invisible and only catches the mouse, it must match the first
+	var playerInfo = Game.GetLocalPlayerInfo();
+	var isInt = !!playerInfo && !!INT_HEROES[playerInfo.player_selected_hero];
+	fixPreviewAbilities(preGame.FindChildTraverse("SelectedHeroAbilities"), isInt);
+	fixPreviewAbilities(preGame.FindChildTraverse("SelectedHeroAbilitiesHitTargets"), isInt);
+}
+
+// Runs often so that the icon follows the selected unit and the shard block does not flash in the tooltip.
+function updateAghsStatus() {
+	$.Schedule(0.1, updateAghsStatus);
+
+	if (!aghsStatus || !aghsStatus.IsValid()) {
+		var lowerHud = dotaHud.FindChildTraverse("lower_hud");
+		aghsStatus = lowerHud ? lowerHud.FindChildTraverse("AghsStatusContainer") : null;
+
+		hidePanel(aghsStatus, "AghsStatusShard");
+		hidePanel(aghsStatus, "AghsStatusShardScene");
+		hidePanel(aghsStatus, "AghsShardStatusConversion");
+
+		// The shard took the lower third: give its space to the scepter, make the staff as tall
+		// as the ability icons and center it in the free space after the last one
+		if (aghsStatus) {
+			aghsStatus.style.width = "63px";
+			aghsStatus.style.height = "63px";
+			aghsStatus.style.marginBottom = "25px";
+			aghsStatus.style.marginLeft = "-1px";
+			aghsStatus.style.marginRight = "4px";
+			var scepter = aghsStatus.FindChildTraverse("AghsStatusScepterContainer");
+			if (scepter) scepter.style.height = "100%";
+		}
+
+		// Invoker's own version of the icon with orbs, Firelord uses the common one
+		hidePanel(lowerHud, "InvokerAghsStatusContainer");
+	}
+	if (aghsStatus) {
+		var unitName = Entities.GetUnitName(Players.GetLocalPlayerPortraitUnit());
+		aghsStatus.style.visibility = INT_HEROES[unitName] ? "visible" : "collapse";
+		setStaffIcon(aghsStatus.FindChildTraverse("AghsStatusScepter"), aghsStatus.BHasClass("HasScepter"));
+	}
+
+	// Tooltips are created on the first hover
+	aghsTooltip = findTooltip(aghsTooltip, "DOTAHUDAghsStatusTooltip");
+	if (aghsTooltip)
+		setStaffIcon(aghsTooltip.FindChildTraverse("AghsStatusScepterIcon"), aghsTooltip.BHasClass("HasScepter"));
+	hidePanel(aghsTooltip, "BottomSection");
+	hidePanel(aghsTooltip, "AghsTooltipConnecter");
+
+	abilityTooltip = findTooltip(abilityTooltip, "DOTAAbilityTooltip");
+	var upgrade = abilityTooltip ? abilityTooltip.FindChildTraverse("ScepterUpgradeDescription") : null;
+	if (upgrade) setStaffIcon(upgrade.FindChildTraverse("AghsStatusScepterIcon"), upgrade.BHasClass("HeroHasScepter"));
+}
 
 function ValvePlzFix() {
 	var iconFixer = function () {
 		$.Schedule(1, iconFixer);
 
-		dotaHud.FindChildTraverse("lower_hud").FindChildTraverse("StatBranch").style.visibility = "collapse";
-		dotaHud.FindChildTraverse("level_stats_frame").style.visibility = "collapse";
-		dotaHud.FindChildTraverse("StatBranchHotkey").style.visibility = "collapse";
-		dotaHud.FindChildTraverse("StatBranchDrawer").style.visibility = "collapse";
-		dotaHud.FindChildTraverse("DOTAStatBranch").style.visibility = "collapse";
+		hidePanel(dotaHud.FindChildTraverse("lower_hud"), "StatBranch");
+		hidePanel(dotaHud, "level_stats_frame");
+		hidePanel(dotaHud, "StatBranchHotkey");
+		hidePanel(dotaHud, "StatBranchDrawer");
+		hidePanel(dotaHud, "DOTAStatBranch");
 
-		dotaHud.FindChildTraverse("inventory_neutral_slot_container").style.visibility = "collapse";
+		hidePanel(dotaHud, "inventory_neutral_slot_container");
 		dotaHud.FindChildTraverse("right_flare").style.marginBottom = "-55px";
 		dotaHud.FindChildTraverse("inventory_tpscroll_slot").style.boxShadow = "none";
-
-		dotaHud.FindChildTraverse("AghsStatusContainer").style.visibility = "collapse";
-		if (dotaHud.FindChildTraverse("BottomSection")) {
-			dotaHud.FindChildTraverse("BottomSection").style.visibility = "collapse";
-		}
-		if (dotaHud.FindChildTraverse("AghsTooltipConnecter")) {
-			dotaHud.FindChildTraverse("AghsTooltipConnecter").style.visibility = "collapse";
-		}
 
 		if (Game.GameStateIsAfter(DOTA_GameState.DOTA_GAMERULES_STATE_PRE_GAME - 1)) {
 			var shop = dotaHud.FindChildTraverse("shop");
