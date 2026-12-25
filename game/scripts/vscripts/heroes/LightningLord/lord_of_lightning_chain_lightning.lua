@@ -19,6 +19,7 @@ end
 
 function lord_of_lightning_chain_lightning:OnSpellStart()
 	local caster = self:GetCaster()
+	local hero = caster
 	local target = self:GetCursorTarget()
 	
 	
