@@ -8,7 +8,7 @@ function hermit_frost_arrows:GetIntrinsicModifierName()
 end
 
 function hermit_frost_arrows:GetManaCost( hTarget )
-	if 	self:GetCaster():HasItemInInventory("item_lia_spherical_staff") then
+	if self:GetCaster():HasScepter() then
 		return self:GetSpecialValueFor( "manacost_scepter" )
 	end
 
@@ -98,7 +98,7 @@ function modifier_hermit_frost_arrows_debuff:GetModifierMoveSpeedBonus_Percentag
 end
 
 function modifier_hermit_frost_arrows_debuff:GetModifierAttackSpeedBonus_Constant()
-	return self.movespeed_slow_pct
+	return self.attack_slow
 end
 
 function modifier_hermit_frost_arrows_debuff:GetStatusEffectName()
