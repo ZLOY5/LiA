@@ -16,7 +16,6 @@ function Activate()
 end
 
 
-RegisterCustomAnimationScriptForModel("models/heroes/axe/axe.vmdl", "animation/axe.lua")
 
 
 function Precache( context )
@@ -180,8 +179,6 @@ function Precache( context )
 		PrecacheResource("particle", "particles/units/heroes/hero_clinkz/clinkz_body_arm_fire.vpcf", context)
 		--Тролль-защитник
 		PrecacheModel("models/heroes/troll_warlord/troll_warlord.vmdl", context)
-		PrecacheModel("models/heroes/troll_warlord/troll_warlord_axe_ranged_l.vmdl", context)	
-		PrecacheModel("models/heroes/troll_warlord/troll_warlord_axe_ranged_r.vmdl", context)			
 		PrecacheResource("particle", "particles/units/heroes/hero_troll_warlord/troll_warlord_base_attack.vpcf", context)		
 		--Статуэтка Демона
 		PrecacheModel("models/heroes/doom/doom.vmdl", context)
