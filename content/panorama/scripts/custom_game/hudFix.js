@@ -50,6 +50,7 @@ function hidePanel(parent, id) {
 	$.Schedule(1, ValvePlzFix);
 	$.Schedule(1, updateAghsStatus);
 	$.Schedule(0.1, updatePreGame);
+	$.Schedule(0.1, updateShop);
 
 	dotaHud.FindChildTraverse("PreGame").FindChildTraverse("HeaderCenter").style.marginLeft = "1150px";
 	hidePanel(dotaHud.FindChildTraverse("PreGame"), "TeamPurchasesStrategyControl");
@@ -307,6 +308,159 @@ function fixQuickBuy() {
 	for (var panel of panels) if (panel) panel.style.marginRight = "8px";
 }
 
+// Items of LiA, including recipes. The Spherical Staff keeps the name of the Dota scepter
+function isLiaItem(itemName) {
+	return /^item_(recipe_)?(lia_|ultimate_scepter$)/.test(itemName);
+}
+
+// Hides the panel if there is a Dota item in it. Empty slots stay
+function hideDotaItem(panel) {
+	var image = panel.FindChildTraverse("ItemImage");
+	var itemName = image ? image.itemname : "";
+	setPanelHidden(panel, !!itemName && !isLiaItem(itemName));
+}
+
+// Pinned items at the start of every match. The player can change them until the match ends
+var PINNED_SLOTS = 7;
+var pinnedItems = [
+	"item_lia_health_stone_potion",
+	"item_lia_mana_stone_potion",
+	"item_lia_health_elixir",
+	"item_lia_mana_elixir",
+	"item_lia_healing_ward",
+	"item_lia_dust_of_appearance",
+];
+var pinnedList = null;
+var draggedItemName = "";
+
+function setPinnedItem(index, itemName) {
+	var slot = pinnedList.GetChild(index);
+	pinnedItems[index] = itemName;
+
+	if (slot.liaItem) {
+		slot.liaItem.visible = false;
+		slot.liaItem.DeleteAsync(0);
+		slot.liaItem = null;
+	}
+	if (!itemName) return;
+
+	slot.liaItem = $.CreatePanel("DOTAShopItem", slot, "", { itemname: itemName });
+	slot.liaItem.style.width = "42px";
+	slot.liaItem.style.height = "30px";
+}
+
+// Dota marks the shop item being dragged with this class
+function findDraggedItem() {
+	var dragged = shopPanel.FindChildrenWithClassTraverse("DraggedShopItem")[0];
+	var image = dragged ? dragged.FindChildTraverse("ItemImage") : null;
+	return image ? image.itemname : "";
+}
+
+function pinDraggedItem(index) {
+	draggedItemName = findDraggedItem() || draggedItemName;
+	if (!isLiaItem(draggedItemName)) return;
+	var oldIndex = pinnedItems.indexOf(draggedItemName);
+	if (oldIndex === index) return;
+	if (oldIndex >= 0) setPinnedItem(oldIndex, "");
+	setPinnedItem(index, draggedItemName);
+}
+
+function createPinnedSlot(index) {
+	var slot = $.CreatePanel("Panel", pinnedList, "");
+	slot.style.width = "42px";
+	slot.style.height = "30px";
+	slot.style.margin = "0px 3px";
+	slot.style.backgroundColor = "#00000088";
+
+	// Returning true keeps the drop from Dota's own list under this one
+	$.RegisterEventHandler("DragEnter", slot, function () {
+		slot.style.brightness = "2";
+		return true;
+	});
+	$.RegisterEventHandler("DragLeave", slot, function () {
+		slot.style.brightness = "1";
+		return true;
+	});
+	$.RegisterEventHandler("DragDrop", slot, function () {
+		slot.style.brightness = "1";
+		pinDraggedItem(index);
+		return true;
+	});
+
+	var remove = $.CreatePanel("Button", slot, "RemoveButton");
+	remove.style.width = "13px";
+	remove.style.height = "13px";
+	remove.style.align = "right top";
+	remove.style.zIndex = "1"; // above the item
+	remove.style.backgroundColor = "#000000dd";
+	remove.style.backgroundImage = "url('s2r://panorama/images/control_icons/24px/x_close.vsvg')";
+	remove.style.backgroundSize = "9px 9px";
+	remove.style.backgroundPosition = "center center";
+	remove.style.backgroundRepeat = "no-repeat";
+	remove.visible = false;
+	remove.SetPanelEvent("onactivate", function () {
+		setPinnedItem(index, "");
+	});
+}
+
+// Own list instead of Dota's: that one is a setting of the player shared with normal Dota games,
+// its slots are taken by Dota items, and changing it from here would change it there too
+function updatePinnedItems() {
+	var dotaList = shopPanel.FindChildTraverse("PinnedItemList");
+	if (!dotaList) return;
+	dotaList.style.visibility = "collapse";
+
+	if (!pinnedList || !pinnedList.IsValid()) {
+		var parent = dotaList.GetParent();
+		var oldList = parent.FindChild("LiaPinnedItems"); // left after the script is reloaded
+		if (oldList) oldList.DeleteAsync(0);
+
+		pinnedList = $.CreatePanel("Panel", parent, "LiaPinnedItems");
+		pinnedList.style.flowChildren = "right";
+		pinnedList.style.horizontalAlign = "center";
+		for (var i = 0; i < PINNED_SLOTS; i++) createPinnedSlot(i);
+		for (var j = 0; j < PINNED_SLOTS; j++) setPinnedItem(j, pinnedItems[j] || "");
+	}
+
+	draggedItemName = findDraggedItem();
+
+	for (var k = 0; k < PINNED_SLOTS; k++) {
+		var slot = pinnedList.GetChild(k);
+		slot.FindChild("RemoveButton").visible = !!pinnedItems[k] && slot.BHasHoverStyle();
+	}
+}
+
+var shopPanel = null;
+
+// Shop: no Neutrals tab, and only LiA items in the search and the guide.
+// Runs often because the search results change while typing.
+function updateShop() {
+	$.Schedule(0.1, updateShop);
+
+	if (!shopPanel || !shopPanel.IsValid()) shopPanel = dotaHud.FindChildTraverse("shop");
+	if (!shopPanel) return;
+
+	hidePanelsWithClass(shopPanel, "GridNeutralsTabContainer");
+
+	// The "CTRL + Right-click" hint is at the bottom of this panel, which is only as high as the items
+	// and lets it overlap the last row. Full height moves the hint down to the pinned items
+	var shopContents = shopPanel.FindChildTraverse("GridMainShopContents");
+	if (shopContents) shopContents.style.height = "100%";
+
+	// The search and the filter by stats
+	for (var result of shopPanel.FindChildrenWithClassTraverse("SearchResult")) hideDotaItem(result);
+
+	updatePinnedItems();
+
+	// Guides of other players may have Dota items
+	var itemBuild = shopPanel.FindChildTraverse("ItemBuild");
+	if (!itemBuild) return;
+	for (var category of itemBuild.FindChildrenWithClassTraverse("ItemBuildCategory")) {
+		var itemList = category.FindChildTraverse("ItemList");
+		if (itemList) for (var item of itemList.Children()) hideDotaItem(item);
+	}
+}
+
 function ValvePlzFix() {
 	var iconFixer = function () {
 		$.Schedule(1, iconFixer);
@@ -321,6 +475,8 @@ function ValvePlzFix() {
 		hidePanel(dotaHud, "inventory_neutral_craft_holder"); // madstone counter
 		hidePanel(dotaHud, "RoshanTimerContainer");
 		hidePanel(dotaHud, "TormentorTimerContainer");
+		// Dota Plus timers under the top bar while Alt is held: runes, wisdom shrine, lotus, jungle camps
+		hidePanel(dotaHud, "TimersContainer");
 		fixQuickBuy();
 
 		// Dota tips on the pause screen, the pause label itself stays
