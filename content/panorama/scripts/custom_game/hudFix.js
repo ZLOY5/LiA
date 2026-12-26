@@ -330,7 +330,15 @@ function ValvePlzFix() {
 		hidePanel(pausedInfo, "NextTip");
 
 		dotaHud.FindChildTraverse("right_flare").style.marginBottom = "-55px";
-		dotaHud.FindChildTraverse("inventory_tpscroll_slot").style.boxShadow = "none";
+		// Healing ward slot: grey ward instead of the Dota scroll while empty.
+		// 85% keeps the picture fully behind the item icon once wards are bought.
+		var wardSlot = dotaHud.FindChildTraverse("inventory_tpscroll_slot");
+		wardSlot.style.boxShadow = "none";
+		wardSlot.style.backgroundImage = "url('file://{images}/custom_game/bg_tp_slot.png')";
+		wardSlot.style.backgroundSize = "85% 85%";
+		wardSlot.style.backgroundPosition = "center center";
+		wardSlot.style.backgroundRepeat = "no-repeat";
+		wardSlot.style.backgroundColor = "#232323"; // same as the picture's own background
 
 		if (Game.GameStateIsAfter(DOTA_GameState.DOTA_GAMERULES_STATE_PRE_GAME - 1)) {
 			var shop = dotaHud.FindChildTraverse("shop");
