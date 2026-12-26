@@ -77,6 +77,8 @@
 ]]
 
 
+require('barrelNav')
+
 tCreeps1 = {} -- for creeps LEFT
 tCreeps2 = {} -- for creeps TOP
 --tBoss1 = nil -- for AI spell cast
@@ -351,15 +353,6 @@ function IsBlockedF(params)
 									 DOTA_UNIT_TARGET_FLAG_NONE,
 									 FIND_ANY_ORDER,
 									 false)
-	local table_near_allied_extra = FindUnitsInRadius(DOTA_TEAM_GOODGUYS,--unit:GetTeam(),
-									 unitAbs,
-									 nil,
-									 radiusUnit*2,
-									 DOTA_UNIT_TARGET_TEAM_FRIENDLY,
-									 DOTA_UNIT_TARGET_BUILDING,
-									 DOTA_UNIT_TARGET_FLAG_NONE,--DOTA_UNIT_TARGET_FLAG_NO_INVIS,
-									 FIND_ANY_ORDER,
-									 false)
 	-- remove from table self
 	local ind
 	for i=1, #table_near_allied do
@@ -371,12 +364,7 @@ function IsBlockedF(params)
 	table.remove(table_near_allied,ind)
 	--
 	--print("--= ")
-	--print("#table_near_allied_extra = ",#table_near_allied_extra)
 	--print("--= ")
-	-- add extra units in main group
-	for _,v in pairs(table_near_allied_extra) do 
-		table.insert(table_near_allied, v)
-	end
 	-- if not units in table
 	if #table_near_allied < 3 then
 		return false
@@ -487,6 +475,12 @@ function AICreepsAttackEachUnit(params)
 	local target = params.target
 	local absUnit = unit:GetAbsOrigin()
 	--
+	-- barrels between the creep and the hero: go around them.
+	-- Before the hold and interrupt below, or creeps would twitch in passages
+	if BarrelNav:Lead(unit, target) then
+		return
+	end
+	--
 	if not unit.CanTFindPath then
 		unit.CanTFindPath = false
 	end
@@ -535,6 +529,10 @@ function AICreepsAttackEachUnit(params)
 			--print("3")
 	local fv = target:GetForwardVector()
 	local front_position = absTarget + fv * 100
+	-- lead the target only if the spot in front of the hero is not behind a barrel or a wall
+	if not BarrelNav:IsClear(absTarget.x, absTarget.y, front_position.x, front_position.y, true) then
+		front_position = absTarget
+	end
 	ExecuteOrderFromTable({
 		UnitIndex = unit:entindex(),
 		OrderType = DOTA_UNIT_ORDER_ATTACK_MOVE,

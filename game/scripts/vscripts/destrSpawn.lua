@@ -1,5 +1,6 @@
 if IsClient() then return end
 require('timers')
+require('barrelNav')
 
 -- LinkLuaModifier( "modifier_destuctable_object", "units/modifier_destuctable_object.lua", LUA_MODIFIER_MOTION_NONE )
 
@@ -45,6 +46,7 @@ function Spawn(entityKeyValues)
 	
 	Timers:CreateTimer(0.01,function()
 		thisEntity:RemoveModifierByName("modifier_invulnerable")
+		BarrelNav:Add(thisEntity)
 		-- thisEntity:AddNewModifier(thisEntity, nil, "modifier_destuctable_object", nil)
 		--print(unitName,thisEntity:GetHullRadius())
 	end)
