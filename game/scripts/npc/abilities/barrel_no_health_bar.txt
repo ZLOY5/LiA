@@ -9,6 +9,10 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass" 		"ability_datadriven"
 		"AbilityBehavior" 	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"precache"
+		{
+			"particle"  "particles/newplayer_fx/npx_tree_break.vpcf"
+		}
 
 		"OnOwnerDied"
 		{
@@ -22,16 +26,6 @@
 				//}
 			//}
 
-			"FireEffect"
-			{
-				"EffectName"        "particles/newplayer_fx/npx_tree_break.vpcf"
-				"EffectAttachType"  "follow_hitloc"
-				"Target"
-				{
-					"Center"	"CASTER"
-					"Flags"		"DOTA_UNIT_TARGET_FLAG_DEAD"
-				}
-			}
 			"RunScript"
 			{
 				"ScriptFile"	"abilities\Destructable.lua"
@@ -90,16 +84,6 @@
 				}
 			}
 
-			"FireEffect"
-			{
-				"EffectName"        "particles/units/heroes/hero_techies/techies_remote_mines_detonate.vpcf"
-				"EffectAttachType"  "follow_origin"
-				"Target"
-				{
-					"Center"	"CASTER"
-					"Flags"		"DOTA_UNIT_TARGET_FLAG_DEAD"
-				}
-			}
 			"RunScript"
 			{
 				"ScriptFile"	"abilities\ExplosiveBarrels.lua"
