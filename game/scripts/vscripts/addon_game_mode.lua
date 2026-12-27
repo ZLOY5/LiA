@@ -78,6 +78,8 @@ function Precache( context )
 		PrecacheUnitByNameAsync("npc_lia_golem_preview", function(...) end)
 		PrecacheResource("particle", "particles/units/heroes/hero_brewmaster/brewmaster_fire_immolation_child.vpcf", context)			
 		PrecacheResource("particle", "particles/units/heroes/hero_techies/techies_land_mine_explode.vpcf", context)		
+		--Ice Giant
+		PrecacheUnitByNameAsync("npc_lia_ragnor_preview", function(...) end)
 		--Butcher
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_undying.vsndevts", context)
 

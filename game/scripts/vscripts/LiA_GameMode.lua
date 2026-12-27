@@ -42,6 +42,8 @@ LinkLuaModifier( "modifier_test_no_cooldown", "survival/modifier_test_no_cooldow
 LinkLuaModifier( "modifier_test_god_mode", "survival/modifier_test_god_mode.lua", LUA_MODIFIER_MOTION_NONE )
 LinkLuaModifier( "modifier_knockback_lia", "abilities/modifiers/modifier_knockback_lia.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_archmage_polymorph_lua", "heroes/Archmage/modifier_archmage_polymorph_lua.lua", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier( "modifier_ragnor_model", "heroes/Ragnor/modifier_ragnor_model.lua", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier( "modifier_ragnor_voice", "heroes/Ragnor/modifier_ragnor_voice.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_item_shield_of_death_armor", "items/modifier_item_shield_of_death_armor.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_demonologist_riual_of_summoning_status_effect", "heroes/Demonologist/modifier_demonologist_riual_of_summoning_status_effect.lua", LUA_MODIFIER_MOTION_NONE)
 
@@ -290,6 +292,13 @@ function LiA:OnNPCSpawned( event )
                 stripsLeft = stripsLeft - 1
                 if stripsLeft > 0 then return 0.5 end
             end)
+        end
+
+        if spawnedUnit:GetUnitName() == "npc_dota_hero_pangolier" and not spawnedUnit:HasModifier("modifier_ragnor_model") then
+            spawnedUnit:AddNewModifier(spawnedUnit, nil, "modifier_ragnor_model", nil)
+            if spawnedUnit:IsRealHero() then
+                spawnedUnit:AddNewModifier(spawnedUnit, nil, "modifier_ragnor_voice", nil)
+            end
         end
    end
 

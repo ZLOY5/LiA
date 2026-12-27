@@ -1,0 +1,97 @@
+"DotaHeroes"
+{
+	"npc_dota_hero_pangolier"
+	{
+		"override_hero"				"npc_dota_hero_pangolier"
+
+		"Role"		"Nuker,Durable"
+		"Rolelevels"	"2,2"
+		"Complexity"	"2"
+
+		"precache"
+		{
+			"model"		"models/creeps/ice_biome/frostbitten/n_creep_frostbitten_swollen01.vmdl"
+			"soundfile" "soundevents/game_sounds_creeps.vsndevts"
+			"soundfile" "soundevents/custom/game_sounds_ragnor.vsndevts"
+		}
+
+		// The ice golem model is set by modifier_ragnor_model.
+		// Pangolier's items are invisible because their models and effects are replaced by empty ones (content/models, content/particles)
+		"ModelScale"	"0.9"
+		"HealthBarOffset"	"200"
+
+		// Attack sounds of a melee creep, Pangolier's voice is turned off
+		"SoundSet" "n_creep_Melee"
+		"VoiceFile"	""
+		"PickSound"	""
+		"BanSound"	""
+		"HeroSelectSoundEffect"	""
+
+		"DisableWearables"    "1"
+
+		"Ability1" "ragnor_giant_leap"
+		"Ability2" "ragnor_sacrifice"
+		"Ability3" "ragnor_ice_spirit"
+		"Ability4" "generic_hidden"
+		"Ability5" "generic_hidden"
+		"Ability6"         "ragnor_ice_prison"
+		"Ability7"         ""
+		"Ability8"         ""
+		"Ability9"         ""
+		"Ability10"         ""
+		"Ability11"         ""
+		"Ability12"         ""
+		"Ability13"         ""
+		"Ability14"         ""
+		"Ability15"         ""
+		"Ability16"         ""
+		"Ability17"         ""
+		"Ability25"         ""
+
+		"Facets"			""
+
+		"ArmorPhysical" "4"
+		"MagicalResistance" "25"
+
+		"AttackCapabilities" "DOTA_UNIT_CAP_MELEE_ATTACK"
+		"AttackDamageMin" "18"
+		"AttackDamageMax" "30"
+		"AttackRate" "2"
+		"AttackAnimationPoint" "0.3"
+		"AttackAcquisitionRange" "800"
+		"AttackRange" "120"
+
+		"AttributePrimary"			"DOTA_ATTRIBUTE_STRENGTH"
+		"AttributeBaseStrength"		"22"
+		"AttributeStrengthGain"		"3"
+		"AttributeBaseIntelligence"	"8"
+		"AttributeIntelligenceGain"	"2"
+		"AttributeBaseAgility"		"5"
+		"AttributeAgilityGain"		"2"
+
+		"BountyXP" "0"
+		"BountyGoldMin" "0"
+		"BountyGoldMax" "0"
+
+		"MovementCapabilities" "DOTA_UNIT_CAP_MOVE_GROUND"
+		"MovementSpeed" "240"
+		"MovementTurnRate" "0.4"
+
+		"StatusHealth" "575"
+		"StatusHealthRegen" "1.2"
+		"StatusMana" "75"
+		"StatusManaRegen" "0.25"
+
+		"TeamName" "DOTA_TEAM_GOODGUYS"
+		"CombatClassAttack" "DOTA_COMBAT_CLASS_ATTACK_HERO"
+		"CombatClassDefend" "DOTA_COMBAT_CLASS_DEFEND_HERO"
+		"UnitRelationshipClass" "DOTA_NPC_UNIT_RELATIONSHIP_TYPE_HERO"
+		"AttackType"    "hero"
+		"ArmorType"     "hero"
+
+		"VisionDaytimeRange" "900"
+		"VisionNighttimeRange" "800"
+
+		"HasInventory" "1"
+	}
+}

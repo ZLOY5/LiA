@@ -100,6 +100,7 @@ function UpdatePlayer(playerId) {
 // Вместо него ставим свою сцену с обычным юнитом: на него предметы героя не надеваются.
 var PREVIEW_UNITS = {
 	npc_dota_hero_wisp: "npc_lia_golem_preview",
+	npc_dota_hero_pangolier: "npc_lia_ragnor_preview",
 };
 var PREVIEW_PANEL_ID = "LiaHeroPreview";
 
@@ -142,12 +143,118 @@ function UpdateHeroPreview() {
 	});
 }
 
+// Pick screen: show a live model instead of a recorded video in the hero card and in the enlarged tile.
+// The scene shows the whole unit, so it is larger than the window and shifted to keep the head inside it.
+// The tile has the same framing as the card, only smaller. The still picture of the tile is in images/heroes/selection.
+var PORTRAIT_MODELS = {
+	npc_dota_hero_pangolier: {
+		unit: "npc_lia_ragnor_preview",
+		card: { width: 868, height: 945, left: -356, top: -357 },
+		tile: { width: 808, height: 879, left: -331, top: -336 },
+	},
+};
+var PORTRAIT_MODEL_ID = "LiaPortraitModel";
+
+// stockPanels - Dota's picture and video that the model replaces
+function UpdatePortraitModel(container, hero, frameName, stockPanels) {
+	var model = PORTRAIT_MODELS[hero];
+	var scene = container.FindChildTraverse(PORTRAIT_MODEL_ID);
+
+	if (model && !scene) {
+		var frame = model[frameName];
+		scene = $.CreatePanel("DOTAScenePanel", container, PORTRAIT_MODEL_ID, {
+			style:
+				"width:" + frame.width + "px;height:" + frame.height + "px;" +
+				"margin-left:" + frame.left + "px;margin-top:" + frame.top + "px;",
+			unit: model.unit,
+			drawbackground: true,
+			particleonly: "false",
+			antialias: "true",
+			hittest: "false",
+		});
+		scene.liaChecks = 0;
+		container.style.overflow = "clip";
+		// The scene background is transparent, so we set the color ourselves
+		container.style.backgroundColor = "gradient( linear, 0% 0%, 0% 100%, from( #1d5a78 ), to( #04141c ) )";
+	} else if (!model && scene) {
+		scene.DeleteAsync(0);
+		scene = null;
+	}
+
+	// The still picture is visible while the model loads, then we hide it, otherwise it sticks out from under the model.
+	// The panels are not deleted: they tell us which hero is shown. After a second the model counts as loaded in any case.
+	var ready = !!scene && (scene.BHasClass("SceneLoaded") || ++scene.liaChecks > 10);
+	if (scene) scene.style.opacity = ready ? "1" : "0.01";
+	for (var panel of stockPanels) {
+		if (panel) panel.style.opacity = ready ? "0" : "1";
+	}
+}
+
+function GetPanelHero(panel) {
+	var name = panel ? panel.heroname : "";
+	return name ? "npc_dota_hero_" + name.replace("npc_dota_hero_", "") : "";
+}
+
+// Short description under the mana. Dota's own text can't be replaced through addon_*.txt, so we put our label in place of Dota's
+function UpdateHeroDescription(heroInspect, hero) {
+	var description = heroInspect.FindChildTraverse("HeroSimpleDescription");
+	var paragraph = description ? description.FindChildrenWithClassTraverse("FirstParagraph")[0] : null;
+	if (!paragraph) return;
+
+	var key = "lia_hero_description_" + hero;
+	var text = PORTRAIT_MODELS[hero] ? $.Localize("#" + key) : "";
+	if (text.indexOf(key) !== -1) text = "";
+
+	var label = paragraph.FindChildTraverse("LiaHeroDescription");
+	if (!label) {
+		if (!text) return;
+		label = $.CreatePanel("Label", paragraph, "LiaHeroDescription");
+		label.AddClass("HeroDescriptionText");
+	}
+	label.text = text;
+	label.style.visibility = text ? "visible" : "collapse";
+	for (var stockLabel of paragraph.FindChildrenWithClassTraverse("HeroDescriptionText")) {
+		if (stockLabel !== label && stockLabel.id !== label.id) stockLabel.style.visibility = text ? "collapse" : "visible";
+	}
+}
+
+function UpdatePickScreen() {
+	if (!Game.GameStateIsBefore(DOTA_GameState.DOTA_GAMERULES_STATE_PRE_GAME)) return;
+	$.Schedule(0.1, UpdatePickScreen);
+
+	var root = $.GetContextPanel();
+	while (root.GetParent()) root = root.GetParent();
+
+	// The hero in the card may be only highlighted, not picked yet
+	var preGame = root.FindChildTraverse("PreGame");
+	var heroInspect = preGame ? preGame.FindChildTraverse("HeroInspect") : null;
+	var cardMovie = heroInspect ? heroInspect.FindChildTraverse("HeroMovie") : null;
+	if (cardMovie) {
+		var cardHero = GetPanelHero(cardMovie);
+		UpdatePortraitModel(cardMovie.GetParent(), cardHero, "card", [cardMovie]);
+		UpdateHeroDescription(heroInspect, cardHero);
+	}
+
+	// The enlarged tile that appears when hovering over a hero
+	var tooltips = root.FindChildTraverse("Tooltips");
+	var tile = tooltips ? tooltips.FindChildTraverse("HeroCardTooltip") : null;
+	var tileContainer = tile ? tile.FindChildTraverse("ImageContainer") : null;
+	if (tileContainer) {
+		var tileMovie = tileContainer.FindChildTraverse("HeroMovie");
+		var tileImage = tileContainer.FindChildTraverse("HeroImage");
+		var isMovieShown = tileMovie && !tileMovie.BHasClass("Hidden");
+		var tileHero = GetPanelHero(isMovieShown ? tileMovie : tileImage) || GetPanelHero(tileMovie) || GetPanelHero(tileImage);
+		UpdatePortraitModel(tileContainer, tileHero, "tile", [tileMovie, tileImage]);
+	}
+}
+
 (function () {
 	var container = $("#HeroSelectPlayersContainer");
 	var playersContainer = $.CreatePanel("Panel", container, "PlayersContainer");
 
 	OnUpdateHeroSelection();
 	UpdateHeroPreview();
+	UpdatePickScreen();
 
 	GameEvents.Subscribe("dota_player_hero_selection_dirty", UpdateHeroPreview);
 	GameEvents.Subscribe("dota_player_update_hero_selection", UpdateHeroPreview);

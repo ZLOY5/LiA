@@ -1,0 +1,152 @@
+"DotaAbilities"
+{
+	"ragnor_giant_leap"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/Ragnor/ragnor_giant_leap.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"custom/ragnor_giant_leap"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"1"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastPoint"			"0"
+		"AbilityCooldown"			"9"
+		"AbilityManaCost"			"100 110 120"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_tusk.vsndevts"
+			"particle"	"particles/units/heroes/hero_earthshaker/earthshaker_totem_leap_impact.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"land_damage"					"70 120 170"
+			"attack_damage_percent"			"30 40 50"
+			"radius"						"300"
+			"sacrifice_damage_multiplier"	"2"
+			"knockback_distance"			"450"
+			"knockback_duration"			"0.5"
+			"air_time"						"0.9"
+			"height"						"350"
+		}
+	}
+
+	"ragnor_sacrifice"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/Ragnor/ragnor_sacrifice.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_YES"
+		"AbilityTextureName"		"custom/ragnor_sacrifice"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastRange"			"500"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
+		"AnimationPlaybackRate"		"1.5"
+		"AbilityCooldown"			"14"
+		"AbilityManaCost"			"100"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_invoker.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_tusk.vsndevts"
+			"particle"	"particles/units/heroes/hero_invoker/invoker_cold_snap_overhead.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"bonus_damage"		"20 40 60"
+			"stun_duration"		"0.25"
+			"duration"			"5 6 7"
+		}
+	}
+
+	"ragnor_ice_spirit"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/Ragnor/ragnor_ice_spirit.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"custom/ragnor_ice_spirit"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/custom/game_sounds_ragnor.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_tusk.vsndevts"
+			"particle"	"particles/units/heroes/hero_wisp/wisp_guardian_.vpcf"
+			"particle"	"particles/units/heroes/hero_crystalmaiden/maiden_crystal_nova.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"damage"			"100 150 200"
+			"heal"				"100 200 300"
+			"radius"			"250"
+			"spawn_interval"	"7 6 5"
+			"spawn_radius"		"500"
+			"spirit_lifetime"	"3.5"
+			"trigger_radius"	"100"
+		}
+	}
+
+	"ragnor_ice_prison"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/Ragnor/ragnor_ice_prison.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"custom/ragnor_ice_prison"
+
+		"AbilityType"				"DOTA_ABILITY_TYPE_ULTIMATE"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"5"
+		"LevelsBetweenUpgrades"		"4"
+
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
+		"AnimationPlaybackRate"		"1.5"
+		"AbilityCooldown"			"55"
+		"AbilityManaCost"			"150 175 200"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_ancient_apparition.vsndevts"
+			"soundfile"	"soundevents/custom/game_sounds_ragnor.vsndevts"
+			"particle"	"particles/custom/ragnor/ragnor_ice_prison.vpcf"
+			"particle"	"particles/custom/ragnor/ragnor_ice_prison_hit.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"damage"				"150 200 250"
+			"radius"				"525"
+			"duration"				"7"
+			"spirit_bonus_duration"	"2"
+			"push_distance"			"420"
+			"push_duration"			"0.4"
+		}
+	}
+}

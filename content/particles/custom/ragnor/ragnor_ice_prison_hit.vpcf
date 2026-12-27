@@ -1,0 +1,196 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf61:version{39d3ce1d-9442-4407-9b78-8317145b1732} -->
+{
+	_class = "CParticleSystemDefinition"
+	m_nMaxParticles = 60
+	m_flCullRadius = 80.0
+	m_flConstantRadius = 2.0
+	m_flMaxDrawDistance = 1500.0
+	m_nBehaviorVersion = 12
+	m_nFirstMultipleOverride_BackwardCompat = 6
+	m_controlPointConfigurations = 
+	[
+				{
+			m_name = "preview"
+			m_drivers = 
+			[
+								{
+					m_iAttachType = "PATTACH_WORLDORIGIN"
+					m_entityName = "self"
+				},
+								{
+					m_iControlPoint = 1
+					m_iAttachType = "PATTACH_WORLDORIGIN"
+					m_entityName = "self"
+				},
+			]
+		},
+	]
+	m_Emitters = 
+	[
+				{
+			_class = "C_OP_ContinuousEmitter"
+			m_flOpEndFadeOutTime = 0.6
+			m_flEmissionDuration = 
+			{
+				m_nType = "PF_TYPE_LITERAL"
+				m_flLiteralValue = 0.2
+			}
+			m_flEmitRate = 
+			{
+				m_nType = "PF_TYPE_LITERAL"
+				m_flLiteralValue = 300.0
+			}
+		},
+	]
+	m_Initializers = 
+	[
+				{
+			_class = "C_INIT_CreateWithinSphereTransform"
+			m_bLocalCoords = true
+			m_fSpeedMax = 220.0
+			m_fRadiusMax = 1.0
+			m_TransformInput = 
+			{
+				m_nControlPoint = 1
+			}
+		},
+				{
+			_class = "C_INIT_InitFloat"
+			m_InputValue = 
+			{
+				m_nType = "PF_TYPE_RANDOM_UNIFORM"
+				m_flRandomMin = 0.3
+				m_flRandomMax = 0.8
+				m_nRandomMode = "PF_RANDOM_MODE_CONSTANT"
+			}
+			m_nOutputField = 1
+		},
+				{
+			_class = "C_INIT_RandomColor"
+			m_flUpdateThreshold = 128.0
+			m_ColorMax = [0, 229, 255, 255]
+			m_ColorMin = [118, 225, 255, 255]
+		},
+				{
+			_class = "C_INIT_InitFloat"
+			m_InputValue = 
+			{
+				m_nType = "PF_TYPE_RANDOM_UNIFORM"
+				m_flRandomMin = 3.0
+				m_flRandomMax = 5.0
+				m_nRandomMode = "PF_RANDOM_MODE_CONSTANT"
+			}
+		},
+				{
+			_class = "C_INIT_InitFloat"
+			m_InputValue = 
+			{
+				m_nType = "PF_TYPE_RANDOM_UNIFORM"
+				m_flRandomMin = 0.501961
+				m_flRandomMax = 1.0
+				m_nRandomMode = "PF_RANDOM_MODE_CONSTANT"
+			}
+			m_nOutputField = 7
+		},
+				{
+			_class = "C_INIT_RandomSequence"
+			m_nSequenceMin = 15
+			m_nSequenceMax = 29
+		},
+				{
+			_class = "C_INIT_PositionOffset"
+			m_OffsetMax = [12.0, 0.0, 0.0]
+			m_OffsetMin = [12.0, 0.0, 0.0]
+			m_bLocalCoords = true
+			m_TransformInput = 
+			{
+				m_nControlPoint = 3
+			}
+		},
+				{
+			_class = "C_INIT_InitFloat"
+			m_InputValue = 
+			{
+				m_nType = "PF_TYPE_RANDOM_UNIFORM"
+				m_flRandomMin = 150.0
+				m_flRandomMax = 360.0
+				m_nRandomMode = "PF_RANDOM_MODE_CONSTANT"
+				m_bHasRandomSignFlip = true
+			}
+			m_nOutputField = 5
+		},
+	]
+	m_Operators = 
+	[
+				{
+			_class = "C_OP_BasicMovement"
+			m_fDrag = 0.07
+			m_Gravity = [0.0, 0.0, -200.0]
+		},
+				{
+			_class = "C_OP_Decay"
+		},
+				{
+			_class = "C_OP_InterpolateRadius"
+			m_flEndScale = 0.0
+		},
+				{
+			_class = "C_OP_SpinUpdate"
+		},
+	]
+	m_ForceGenerators = 
+	[
+				{
+			_class = "C_OP_AttractToControlPoint"
+			m_fForceAmount = 
+			{
+				m_flLiteralValue = -1800.0
+				m_nBiasType = "PF_BIAS_TYPE_STANDARD"
+				m_Curve = 
+				{
+					m_spline = []
+					m_tangents = []
+					m_vDomainMins = [0.0, 0.0]
+					m_vDomainMaxs = [0.0, 0.0]
+				}
+			}
+			m_fFalloffPower = 0.0
+			m_flOpStartFadeOutTime = 0.1
+			m_flOpEndFadeOutTime = 0.1
+			m_TransformInput = 
+			{
+				m_nControlPoint = 1
+				m_bUseOrientation = false
+			}
+		},
+	]
+	m_Renderers = 
+	[
+				{
+			_class = "C_OP_RenderTrails"
+			VisibilityInputs = 
+			{
+				m_flRadiusScaleMin = 0.0
+				m_flProxyRadius = 8.0
+			}
+			m_flOverbrightFactor = 6.0
+			m_flAddSelfAmount = 2.0
+			m_bSaturateColorPreAlphaBlend = false
+			m_flMaxLength = 35.0
+			m_flLengthFadeInTime = 0.1
+			m_flMinLength = 5.0
+			m_vecTexturesInput = 
+			[
+								{
+					m_hTexture = resource:"materials/particle/impact/fleks5.vtex"
+				},
+			]
+		},
+	]
+	m_Children = 
+	[
+		{
+			m_ChildRef = resource:"particles/custom/ragnor/ragnor_ice_prison_hit_ring.vpcf"
+		},
+	]
+}
