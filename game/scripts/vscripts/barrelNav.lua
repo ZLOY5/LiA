@@ -25,6 +25,10 @@ local OVERLAP_ALLOWED = 14
 local SEPARATE_STEP = 8
 local STUCK_RADIUS = 25
 local STUCK_TIME = 0.3
+local FIELD_RANGE = 5         -- cells around
+local FIELD_BARRELS = 12      -- so many barrels around are a field with passages, fewer are just separate crates
+local STUCK_TIME_OPEN = 1.5   -- outside the fields there is room to walk around, so the crowd is not touched for longer
+local LOST_TIME = 0.6         -- a creep that nobody leads stands for so long before it is moved out of another one
 local ROOM_REST = 0.9         -- how often a fighting creep may be asked to step aside
 local ROOM_STEPS = 3          -- so many times in a row, then it fights for a while
 local ROOM_PAUSE = 5
@@ -59,6 +63,7 @@ if _G.BarrelNav == nil then
 		nodes = {},   -- cell key -> point where a creep fits, or false
 		links = {},   -- cell key -> list of {key, cost}
 		near = {},    -- cell key -> living barrels around, or false
+		fields = {},  -- cell key -> does the cell belong to a field of barrels
 		fills = {},   -- target entindex -> last fill
 		led = {},      -- entindex -> creep that is on its way through the graph
 		entries = {},  -- entindex -> state of a wave creep on the last tick
@@ -108,7 +113,10 @@ function BarrelNav:Add(unit)
 	unit.navBarrel = barrel
 	self.barrels[key] = self.barrels[key] or {}
 	table.insert(self.barrels[key], barrel)
-	self.home[key] = self.home[key] or barrel
+	if not self.home[key] then
+		self.home[key] = barrel
+		self.fields = {}
+	end
 	self:Invalidate(key)
 end
 
@@ -139,6 +147,26 @@ function BarrelNav:Invalidate(key)
 		end
 	end
 	self.version = self.version + 1
+end
+
+-- Only in the fields of barrels creeps go in a line and are let through each other one by one.
+-- Beside separate crates this did harm: two creeps came out standing inside each other and could not move any more.
+-- Broken barrels count too, a passage in a field stays a passage.
+function BarrelNav:IsField(x, y)
+	local cx, cy = CellOf(x, y)
+	local key = Key(cx, cy)
+	local field = self.fields[key]
+	if field == nil then
+		local count = 0
+		for i = cx - FIELD_RANGE, cx + FIELD_RANGE do
+			for j = cy - FIELD_RANGE, cy + FIELD_RANGE do
+				if self.home[Key(i, j)] then count = count + 1 end
+			end
+		end
+		field = count >= FIELD_BARRELS
+		self.fields[key] = field
+	end
+	return field
 end
 
 -- barrels that a creep standing at the point would overlap
@@ -453,9 +481,9 @@ function BarrelNav:Tick()
 			end
 		elseif now - (self.fights[entry.index] or -10) < 2.5 then
 			self:UpdateFighter(entry, now)
-		elseif self.steered[entry.index] and not self.squeezed[entry.index] and now - self.still[entry.index].time > 0.6 then
+		elseif not self.squeezed[entry.index] and now - self.still[entry.index].time > LOST_TIME then
 			-- came out of a passage inside another one and stands there, nobody controls it any more
-			self:Separate(entry)
+			self:Separate(entry, true)
 		end
 	end
 end
@@ -496,11 +524,13 @@ function BarrelNav:UpdateLed(entry, led, now)
 
 	if self.squeezed[entry.index] and now < self.squeezed[entry.index].stop then return end
 
-	local blocker = self:FindBlocker(entry, led)
+	local field = self:IsField(entry.x, entry.y)
+	local blocker = field and self:FindBlocker(entry, led)
 	if blocker then
 		self:Wait(unit, led, blocker)
 		return
 	end
+	if not field and now - self.still[entry.index].time > LOST_TIME then self:Separate(entry, true) end
 
 	-- compare with a place, not with the last tick: stuck units may tremble
 	if not led.anchorX or (entry.x - led.anchorX) ^ 2 + (entry.y - led.anchorY) ^ 2 > STUCK_RADIUS ^ 2
@@ -509,7 +539,7 @@ function BarrelNav:UpdateLed(entry, led, now)
 		return
 	end
 
-	if now - led.anchorTime >= STUCK_TIME and self:IsFirst(entry, led.target, CROWD_GAP) then
+	if now - led.anchorTime >= (field and STUCK_TIME or STUCK_TIME_OPEN) and self:IsFirst(entry, led.target, CROWD_GAP) then
 		led.anchorTime = now
 		-- has already tried to squeeze from this very place and has not moved
 		local again = led.tryX and (entry.x - led.tryX) ^ 2 + (entry.y - led.tryY) ^ 2 < 20 ^ 2
@@ -529,10 +559,16 @@ end
 
 -- Units that stand inside each other can not walk apart by themselves.
 -- Slides a waiting or fighting creep out of the one it overlaps, but never into a barrel.
-function BarrelNav:Separate(entry)
+-- fully: until their hulls do not touch, even a small overlap is enough for the engine not to move them.
+function BarrelNav:Separate(entry, fully)
+	local function Inside(from, near)
+		if not fully then return self:IsWithin(from, near, -OVERLAP_ALLOWED) end
+		return (near.x - from.x) ^ 2 + (near.y - from.y) ^ 2 < (entry.hull + near.hull - 0.5) ^ 2
+	end
+
 	local other, closest
 	self:FindNeighbour(entry, function(near)
-		if self:IsWithin(entry, near, -OVERLAP_ALLOWED) and not near.shifted
+		if Inside(entry, near) and not near.shifted
 		and not self.squeezed[near.index] then -- otherwise it is already leaving
 			local length = (near.x - entry.x) ^ 2 + (near.y - entry.y) ^ 2
 			if not other or length < closest then other, closest = near, length end
@@ -563,7 +599,7 @@ function BarrelNav:Separate(entry)
 		local spot = { x = x, y = y, radius = entry.radius }
 		-- between two others: do not go closer to the second one than it is to the first, or it would tremble
 		local tight = self:FindNeighbour(spot, function(near)
-			return near.index ~= entry.index and near.index ~= other.index and self:IsWithin(spot, near, -OVERLAP_ALLOWED)
+			return near.index ~= entry.index and near.index ~= other.index and Inside(spot, near)
 				and (near.x - x) ^ 2 + (near.y - y) ^ 2 < length * length
 		end)
 		local rival = (self.foes[entry.index] or self.led[entry.index] or {}).target
@@ -776,6 +812,8 @@ function BarrelNav:UpdateFighter(entry, now)
 			end
 		end
 	end
+
+	if not self:IsField(entry.x, entry.y) then return end
 
 	local waiting = self:FindNeighbour(entry, function(other)
 		local plug = self.plugs[other.index]
@@ -1410,7 +1448,7 @@ function BarrelNav:Lead(unit, target)
 
 		local entry = self.entries[index]
 		local squeeze = self.squeezed[index]
-		if entry and not (squeeze and led.time < squeeze.stop) then
+		if entry and not (squeeze and led.time < squeeze.stop) and self:IsField(x, y) then
 			local blocker = self:FindBlocker(entry, led)
 			if blocker then
 				-- it can not go on now anyway, so it hits over the barrels
