@@ -150,6 +150,7 @@ function hidePanelsWithClass(parent, className) {
 
 // Dota reuses these panels, so a hidden one must be given back when the reason is gone
 function setPanelHidden(panel, hidden) {
+	if (!panel) return;
 	if (hidden) panel.style.visibility = "collapse";
 	else if (panel.liaHidden) panel.ClearPropertyFromCode("visibility");
 	panel.liaHidden = hidden;
@@ -208,6 +209,26 @@ function fixHeroInspect(heroInspect) {
 	hidePanelsWithClass(description, "SimilarHeroes");
 }
 
+// Heroes with a replaced model: Dota sets do not fit them, so the screen after the pick has no set choice.
+// Add a hero by its Dota name.
+var HEROES_WITHOUT_SETS = {
+	npc_dota_hero_wisp: true, // Golem
+};
+
+function fixHeroSets(preGame, heroName) {
+	var hidden = !!HEROES_WITHOUT_SETS[heroName];
+	var tabButton = preGame.FindChildTraverse("HeroLoadoutTabButton");
+	if (tabButton) {
+		setPanelHidden(tabButton, hidden);
+		// The "/" after the button has no id
+		var tabs = tabButton.GetParent();
+		setPanelHidden(tabs.GetChild(tabs.GetChildIndex(tabButton) + 1), hidden);
+	}
+	setPanelHidden(preGame.FindChildTraverse("HeroLoadoutTab"), hidden);
+	setPanelHidden(preGame.FindChildTraverse("PersonaSelector"), hidden);
+	if (hidden && preGame.BHasClass("HeroLoadoutTabVisible")) $.DispatchEvent("DOTASetSelectedStrategyTab", "Strategy");
+}
+
 // Screen after the pick: no hero level with relics, wards and Friends and Foes
 function fixStrategyScreen(preGame) {
 	hidePanel(preGame, "StrategyHeroBadge");
@@ -242,6 +263,7 @@ function updatePreGame() {
 	fixPreviewAbilities(preGame.FindChildTraverse("SelectedHeroAbilitiesHitTargets"), isInt);
 
 	fixStrategyScreen(preGame);
+	fixHeroSets(preGame, playerInfo ? playerInfo.player_selected_hero : "");
 	fixHeroGrid(preGame);
 	hidePanel(preGame, "FriendsAndFoes");
 	hidePanel(dotaHud, "HelpTipsManager"); // yellow dots with Dota tips, e.g. next to the sorting
@@ -372,7 +394,6 @@ function createPinnedSlot(index) {
 	slot.style.margin = "0px 3px";
 	slot.style.backgroundColor = "#00000088";
 
-	// Returning true keeps the drop from Dota's own list under this one
 	$.RegisterEventHandler("DragEnter", slot, function () {
 		slot.style.brightness = "2";
 		return true;
@@ -403,24 +424,45 @@ function createPinnedSlot(index) {
 	});
 }
 
-// Own list instead of Dota's: that one is a setting of the player shared with normal Dota games,
-// its slots are taken by Dota items, and changing it from here would change it there too
+// Own section instead of Dota's. That one is a setting of the player shared with normal Dota games:
+// a LiA item dropped there pushes a Dota item out of it. So Dota's section is hidden as a whole,
+// and this one is next to it, not inside, so that no drop can reach it
+function createPinnedSection(dotaSection) {
+	var parent = dotaSection.GetParent();
+	var oldSection = parent.FindChild("LiaPinnedSection"); // left after the script is reloaded
+	if (oldSection) oldSection.DeleteAsync(0);
+
+	var section = $.CreatePanel("Panel", parent, "LiaPinnedSection");
+	section.style.flowChildren = "down";
+	section.style.width = "100%";
+	section.style.height = "84px";
+	section.style.backgroundColor = "gradient(linear, 0% 0%, 0% 100%, from(#1c2027), to(#010101))";
+	section.style.backgroundImage = "url('s2r://panorama/images/hud/reborn/bg_pinned_items_psd.vtex')";
+	section.style.backgroundSize = "cover";
+
+	var title = $.CreatePanel("Label", section, "");
+	title.text = $.Localize("#dota_item_build_common_items");
+	title.style.horizontalAlign = "center";
+	title.style.marginTop = "3px";
+	title.style.marginBottom = "2px";
+	title.style.fontSize = "14px";
+	title.style.fontWeight = "semi-bold";
+	title.style.textTransform = "uppercase";
+	title.style.letterSpacing = "1px";
+	title.style.color = "#a9b3b9";
+
+	pinnedList = $.CreatePanel("Panel", section, "LiaPinnedItems");
+	pinnedList.style.flowChildren = "right";
+	pinnedList.style.horizontalAlign = "center";
+	for (var i = 0; i < PINNED_SLOTS; i++) createPinnedSlot(i);
+	for (var j = 0; j < PINNED_SLOTS; j++) setPinnedItem(j, pinnedItems[j] || "");
+}
+
 function updatePinnedItems() {
-	var dotaList = shopPanel.FindChildTraverse("PinnedItemList");
-	if (!dotaList) return;
-	dotaList.style.visibility = "collapse";
-
-	if (!pinnedList || !pinnedList.IsValid()) {
-		var parent = dotaList.GetParent();
-		var oldList = parent.FindChild("LiaPinnedItems"); // left after the script is reloaded
-		if (oldList) oldList.DeleteAsync(0);
-
-		pinnedList = $.CreatePanel("Panel", parent, "LiaPinnedItems");
-		pinnedList.style.flowChildren = "right";
-		pinnedList.style.horizontalAlign = "center";
-		for (var i = 0; i < PINNED_SLOTS; i++) createPinnedSlot(i);
-		for (var j = 0; j < PINNED_SLOTS; j++) setPinnedItem(j, pinnedItems[j] || "");
-	}
+	var dotaSection = shopPanel.FindChildTraverse("PinnedItems");
+	if (!dotaSection) return;
+	dotaSection.style.visibility = "collapse";
+	if (!pinnedList || !pinnedList.IsValid()) createPinnedSection(dotaSection);
 
 	draggedItemName = findDraggedItem();
 
