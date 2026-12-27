@@ -47,7 +47,6 @@ function modifier_steelstorm:StartSpin()
 	local duration = parent:SequenceDuration("counter_helix_smooth") or 0
 	local smooth = duration > 0 and duration == parent:SequenceDuration("counter_helix_anim")
 	local frames = smooth and 14 or 12
-	print("[steelstorm] axe model: " .. (smooth and "LiA (smooth)" or "Valve"))
 
 	-- минус 0.01, чтобы из-за округления не пропустить нужный тик
 	local period = frames / 30 / SPIN_RATE - 0.01
