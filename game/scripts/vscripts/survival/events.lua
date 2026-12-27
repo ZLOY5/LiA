@@ -355,6 +355,8 @@ function Survival:OnPlayerChat(event)
         for i = 1,20 do
             if event.text == "wave " .. i then
                 self.nRoundNum = i
+                -- PrepareNextRound has precached another wave, so load this one here
+                self:PrecacheWave(i)
             end
         end
 

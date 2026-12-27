@@ -446,6 +446,17 @@ function Survival:EndRound()
 end
 
 
+function Survival:PrecacheWave(roundNum)
+    local creepName = tostring(roundNum).."_wave_creep"
+    local bossName = tostring(roundNum).."_wave_boss"
+    if self.IsExtreme then 
+        creepName = creepName.."_extreme"
+        bossName = bossName.."_extreme"
+    end
+    PrecacheUnitByNameAsync(creepName, function(...) end)
+    PrecacheUnitByNameAsync(bossName, function(...) end)
+end
+
 function Survival:PrepareNextRound()
     self.nRoundNum = self.nRoundNum + 1
 
@@ -478,14 +489,7 @@ function Survival:PrepareNextRound()
 
     self.hHealer:Enable()
 
-    local creepName = tostring(self.nRoundNum).."_wave_creep"
-    local bossName = tostring(self.nRoundNum).."_wave_boss"
-    if self.IsExtreme then 
-        creepName = creepName.."_extreme"
-        bossName = bossName.."_extreme"
-    end
-    PrecacheUnitByNameAsync(creepName, function(...) end)
-    PrecacheUnitByNameAsync(bossName, function(...) end)
+    self:PrecacheWave(self.nRoundNum)
 
     for _,hero in pairs(self.tHeroes) do
         if hero:GetPlayerOwner() == nil then
