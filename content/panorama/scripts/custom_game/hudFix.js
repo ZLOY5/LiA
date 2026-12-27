@@ -213,6 +213,7 @@ function fixHeroInspect(heroInspect) {
 // Add a hero by its Dota name.
 var HEROES_WITHOUT_SETS = {
 	npc_dota_hero_wisp: true, // Golem
+	npc_dota_hero_pangolier: true, // Ice Giant
 };
 
 function fixHeroSets(preGame, heroName) {
