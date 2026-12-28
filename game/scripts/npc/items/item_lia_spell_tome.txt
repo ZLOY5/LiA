@@ -1,0 +1,46 @@
+"DotaItems"  
+{ 
+	"item_recipe_lia_spell_tome"
+	{
+
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"BaseClass"						"item_datadriven"
+
+		"ItemCost"						"330"
+		"ItemShopTags"					"int"
+
+		"ItemKillable"					"0"
+
+		"ItemRecipe"					"1"
+		"AbilityTextureName"			"recipe"
+		"ItemResult"					"item_lia_spell_tome"
+		"ItemRequirements"
+		{
+			"01"						"item_lia_staff;item_lia_amulet;item_lia_mana_stone;item_lia_sorcerer_ribbon"
+		}
+	}
+
+	"item_lia_spell_tome"
+	{
+
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_lia_spell_tome"
+		"ItemCost"						"900"
+		"ItemKillable"					"0"
+		"ItemDroppable"					"1"
+		"ItemSellable"					"1"
+		"ItemPurchasable"				"1"
+		"ItemQuality"					"common"
+		"ItemAliases"					"том заклинаний;тз;книга;spell tome;tome;st"
+		"AbilityTextureName"			"lia_spell_tome"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"AbilityValues"
+		{
+			"bonus_health"						"200"
+			"bonus_mana"						"200"
+			"bonus_intelligence"				"15"
+			"bonus_spell_damage_percentage"		"8"
+		}
+	}
+}

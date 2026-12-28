@@ -133,11 +133,11 @@ function modifier_item_lia_orb_of_frost_slow:OnCreated()
 end
 
 function modifier_item_lia_orb_of_frost_slow:GetModifierMoveSpeedBonus_Percentage()
-	return self.orb_movespeed_slow
+	return -self.orb_movespeed_slow
 end
 
 function modifier_item_lia_orb_of_frost_slow:GetModifierAttackSpeedBonus_Constant()
-	return self.orb_attack_slow
+	return -self.orb_attack_slow
 end
 
 function modifier_item_lia_orb_of_frost_slow:GetStatusEffectName()

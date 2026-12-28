@@ -1,0 +1,76 @@
+"DotaItems"  
+{ 
+	"item_recipe_lia_magic_chain"
+	{
+
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"BaseClass"						"item_datadriven"
+
+		"ItemCost"						"500"
+		"ItemShopTags"					"int"
+
+		"ItemKillable"					"0"
+
+		"ItemRecipe"					"1"
+		"AbilityTextureName"			"recipe"
+		"ItemResult"					"item_lia_magic_chain"
+		"ItemRequirements"
+		{
+			"01"						"item_lia_spell_tome;item_lia_orb_of_frost;item_lia_orb_of_fire"
+		}
+	}
+
+	"item_lia_magic_chain"
+	{
+
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_lia_magic_chain"
+		"ItemCost"						"2280"
+		"ItemKillable"					"0"
+		"ItemDroppable"					"1"
+		"ItemSellable"					"1"
+		"ItemPurchasable"				"1"
+		"ItemQuality"					"rare"
+		"ItemAliases"					"магическая цепь;мц;цепь;magic chain;chain;mc"
+		"AbilityTextureName"			"lia_magic_chain"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+
+		"AbilityCastRange"				"700"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"20.0"
+		"AbilityManaCost"				"200"
+
+		"precache"
+		{
+			"particle"	"particles/items2_fx/skadi_projectile.vpcf"
+			"particle"	"particles/status_fx/status_effect_frost_lich.vpcf"
+			"particle"	"particles/custom/magic_chain/magic_chain_link.vpcf"
+			"particle"	"particles/custom/magic_chain/magic_chain_throw.vpcf"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_shredder.vsndevts"
+		}
+
+		"AbilityValues"
+		{
+			"bonus_damage"						"45"
+			"bonus_mana"						"600"
+			"bonus_health"						"250"
+			"bonus_intelligence"				"20"
+			"bonus_spell_damage_percentage"		"12"
+			"radius"							"140"
+			"orb_movespeed_slow"				"40"
+			"orb_attack_slow"					"25"
+			"orb_duration"						"3"
+			"projectile_speed"					"1800"
+			"link_delay"						"0.1"
+			"max_targets"						"8"
+			"link_radius"						"500"
+			"duration"							"5"
+			"damage_share_percentage"			"60"
+			"damage_share_percentage_boss"		"20"
+		}
+	}
+}

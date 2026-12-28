@@ -2989,6 +2989,8 @@
 		"DOTA_Tooltip_Ability_item_recipe_lia_magic_necklace"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_enchanted_shield"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_magic_staff"	"Рецепт"
+		"DOTA_Tooltip_Ability_item_recipe_lia_spell_tome"	"Рецепт"
+		"DOTA_Tooltip_Ability_item_recipe_lia_magic_chain"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_mana_staff"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_crown_of_death"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_shield_of_death"	"Рецепт"
@@ -3157,7 +3159,7 @@
 		"DOTA_Tooltip_ability_item_lia_alanith_spear_bonus_damage"	"+$damage"			
 
 		"DOTA_Tooltip_ability_item_lia_blood_blade"	"Меч Крови"
-		"DOTA_Tooltip_ability_item_lia_blood_blade_Description"	"<h1>Активируемая: Жажда Крови</h1> Похищает %stealperc%%%( но не более %max_damage% ) здоровья у врагов в радиусе %radius%. <br>Не действует на юнитов, у которых меньше половины здоровья.<br>Восстанавливает не более %maxheal% здоровья.\n<h1>Пассивная: Вампиризм</h1> Каждая атака восстанавливает владельцу здоровье в размере %lifesteal_percent%%% от нанесённого урона.<br><br><font color='#f57b7a'>Вампиризм — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font>"
+		"DOTA_Tooltip_ability_item_lia_blood_blade_Description"	"<h1>Активируемая: Жажда Крови</h1> Похищает %healtsteal_percent%%%( но не более %healtsteal_max_damage% ) здоровья у врагов в радиусе %healtsteal_radius%. <br>Не действует на юнитов, у которых меньше половины здоровья.<br>Восстанавливает не более %healtsteal_limit% здоровья.\n<h1>Пассивная: Вампиризм</h1> Каждая атака восстанавливает владельцу здоровье в размере %lifesteal_percent%%% от нанесённого урона.<br><br><font color='#f57b7a'>Вампиризм — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font>"
 		"DOTA_Tooltip_ability_item_lia_blood_blade_bonus_damage"	"+$damage"		
 
 		"DOTA_Tooltip_ability_item_lia_knight_shield"	"Рыцарский Щит"
@@ -3282,6 +3284,32 @@
 		"DOTA_Tooltip_ability_item_lia_enchanted_shield_2_bonus_armor"	"+$armor"		
 		"DOTA_Tooltip_ability_item_lia_enchanted_shield_2_bonus_health"	"+$health"			
 		
+		"DOTA_Tooltip_ability_item_lia_sorcerer_ribbon"	"Чародейская Лента"
+		"DOTA_Tooltip_ability_item_lia_sorcerer_ribbon_Description"	""
+		"DOTA_Tooltip_ability_item_lia_sorcerer_ribbon_bonus_spell_damage_percentage"	"%+$spell_amp"
+
+		"DOTA_Tooltip_ability_item_lia_spell_tome"	"Том Заклинаний"
+		"DOTA_Tooltip_ability_item_lia_spell_tome_Description"	""
+		"DOTA_Tooltip_ability_item_lia_spell_tome_bonus_health"	"+$health"
+		"DOTA_Tooltip_ability_item_lia_spell_tome_bonus_mana"	"+$mana"
+		"DOTA_Tooltip_ability_item_lia_spell_tome_bonus_intelligence"	"+$int"
+		"DOTA_Tooltip_ability_item_lia_spell_tome_bonus_spell_damage_percentage"	"%+$spell_amp"
+
+		"DOTA_Tooltip_ability_item_lia_magic_chain"	"Магическая Цепь"
+		"DOTA_Tooltip_ability_item_lia_magic_chain_Description"	"<h1>Активируемая: Магические Оковы</h1>Связывает до %max_targets% врагов единой цепью на %duration% сек. Связанные враги не могут двигаться, а %damage_share_percentage%%% урона, получаемого одним из них, получает и каждый из остальных (боссы, мегабоссы и герои — %damage_share_percentage_boss%%%). <br><br>Расстояние между звеньями: до %link_radius% \n<h1>Пассивная: Ледяная Атака</h1> Каждая атака наносит %bonus_damage% урона противникам в радиусе %radius% от цели, а саму цель замедляет: скорость передвижения на %orb_movespeed_slow%%%, скорость атаки на %orb_attack_slow%. Эффект длится %orb_duration% сек.<br><br><font color='#f57b7a'>Ледяная Атака — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font>"
+		"DOTA_Tooltip_ability_item_lia_magic_chain_bonus_damage"	"+$damage"
+		"DOTA_Tooltip_ability_item_lia_magic_chain_bonus_mana"	"+$mana"
+		"DOTA_Tooltip_ability_item_lia_magic_chain_bonus_health"	"+$health"
+		"DOTA_Tooltip_ability_item_lia_magic_chain_bonus_intelligence"	"+$int"
+		"DOTA_Tooltip_ability_item_lia_magic_chain_bonus_spell_damage_percentage"	"%+$spell_amp"
+		"DOTA_Tooltip_ability_item_lia_magic_chain_Note0"	"Если связанный враг умирает, цепь рвётся на его месте: урон передаётся только между теми, кто ещё соединён друг с другом."
+
+		"DOTA_Tooltip_modifier_item_lia_magic_chain_slow"	"Магическая Цепь"
+		"DOTA_Tooltip_modifier_item_lia_magic_chain_slow_Description"	"Этот воин замедлен."
+
+		"DOTA_Tooltip_modifier_item_lia_magic_chain_shackles"	"Магические Оковы"
+		"DOTA_Tooltip_modifier_item_lia_magic_chain_shackles_Description"	"Этот воин не может двигаться. Часть урона, получаемого одним из связанных врагов, получают и остальные."
+
 		"DOTA_Tooltip_ability_item_lia_magic_staff"	"Волшебный Посох"
 		"DOTA_Tooltip_ability_item_lia_magic_staff_Description"	""
 		"DOTA_Tooltip_ability_item_lia_magic_staff_bonus_intelligence"	"+$int"
@@ -3385,13 +3413,13 @@
 		"DOTA_Tooltip_modifier_item_glove_of_pain_aura_Description"	"Регенерация маны этого воина увеличена."
 
 		"DOTA_Tooltip_ability_item_lia_fire_rod"	"Жезл Огня"
-		"DOTA_Tooltip_ability_item_lia_fire_rod_Description"	"<h1>Активируемая: Огненная Волна</h1>Наносит %damage_tooltip% урона врагам в указанном направлении. <br><br>Дальность действия: %range%  \n<h1>Пассивная: Огненная Атака</h1>При каждой атаке герой обжигает противников вокруг цели атаки, нанося им по %bonus_damage% единиц урона. <br><br><font color='#f57b7a'>Огненная Атака — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font>"		
+		"DOTA_Tooltip_ability_item_lia_fire_rod_Description"	"<h1>Активируемая: Огненная Волна</h1>Наносит %wave_damage% урона врагам в указанном направлении. <br><br>Дальность действия: %wave_range%  \n<h1>Пассивная: Огненная Атака</h1>При каждой атаке герой обжигает противников вокруг цели атаки, нанося им по %bonus_damage% единиц урона. <br><br><font color='#f57b7a'>Огненная Атака — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font>"		
 		"DOTA_Tooltip_ability_item_lia_fire_rod_bonus_damage"	"+$damage"		
 		"DOTA_Tooltip_ability_item_lia_fire_rod_bonus_mana"	"+$mana"		
 		"DOTA_Tooltip_ability_item_lia_fire_rod_Note0"	"Атака по нескольким целям складывается с Огромным Топором или Кровавой Луной."
 
 		"DOTA_Tooltip_ability_item_lia_orb_of_frost"	"Сфера Льда"
-		"DOTA_Tooltip_ability_item_lia_orb_of_frost_Description"	"<h1>Пассивная: Ледяная Атака</h1> Каждая атака замедляет скорость передвижения жертвы на %move_speed_slow%%% и её скорость атаки на %attack_speed_slow%%%. Эффект длится %slow_duration% секунд.<br><br><font color='#f57b7a'>Ледяная Атака — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font> \n<h1>Пассивная: Аура Льда</h1> Увеличивает скорость передвижения союзников на %bonus_movement_speed_percent%%% и их скорость атаки на %bonus_attack_speed%%% в радиусе %radius%."
+		"DOTA_Tooltip_ability_item_lia_orb_of_frost_Description"	"<h1>Пассивная: Ледяная Атака</h1> Каждая атака замедляет скорость передвижения жертвы на %orb_movespeed_slow%%% и её скорость атаки на %orb_attack_slow%%%. Эффект длится %orb_duration% секунд.<br><br><font color='#f57b7a'>Ледяная Атака — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font> \n<h1>Пассивная: Аура Льда</h1> Увеличивает скорость передвижения союзников на %aura_movement_speed%%% и их скорость атаки на %aura_attack_speed%%% в радиусе %aura_radius%."
 		"DOTA_Tooltip_ability_item_lia_orb_of_frost_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_orb_of_frost_bonus_mana"	"+$mana"
 		
@@ -3402,7 +3430,7 @@
 		"DOTA_Tooltip_orb_of_frost_aura_armor_Description"	"Скорость передвижения и атаки этого воина увеличена."
 
 		"DOTA_Tooltip_ability_item_lia_ice_sword"	"Ледяной Меч"
-		"DOTA_Tooltip_ability_item_lia_ice_sword_Description"	"<h1>Активируемая: Оледенение</h1>Заковывает окружающих противников в лед на %stun_duration% секунды, нанося им %stun_damage% урона. <br><br>Радиус действия: %stun_radius% \n<h1>Пассивная: Ледяная Атака</h1> Каждая атака замедляет скорость передвижения жертвы на %move_speed_slow%%% и её скорость атаки на %attack_speed_slow%%%. Эффект длится %slow_duration% секунд.<br><br><font color='#f57b7a'>Ледяная Атака — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font> \n<h1>Пассивная: Аура Льда</h1> Увеличивает скорость передвижения союзников на %bonus_movement_speed_percent%%% и их скорость атаки на %bonus_attack_speed%%% в радиусе %radius%."
+		"DOTA_Tooltip_ability_item_lia_ice_sword_Description"	"<h1>Активируемая: Оледенение</h1>Заковывает окружающих противников в лед на %freeze_duration% секунды, нанося им %freeze_damage% урона. <br><br>Радиус действия: %freeze_radius% \n<h1>Пассивная: Ледяная Атака</h1> Каждая атака замедляет жертву: %orb_movespeed_slow%%% к скорости передвижения и %orb_attack_slow%%% к скорости атаки. Эффект длится %orb_duration% секунд.<br><br><font color='#f57b7a'>Ледяная Атака — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font> \n<h1>Пассивная: Аура Льда</h1> Увеличивает скорость передвижения союзников на %aura_movement_speed%%% и их скорость атаки на %aura_attack_speed%%% в радиусе %aura_radius%."
 		"DOTA_Tooltip_ability_item_lia_ice_sword_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_ice_sword_bonus_mana"	"+$mana"
 	
@@ -3538,7 +3566,7 @@
 		"DOTA_Tooltip_ability_item_lia_dust_of_appearance_Description"	"<h1>Использование: Прозрение</h1>Делает всех невидимых врагов в радиусе %radius% видимыми. Эффект длится %duration% сек."
 
 		"DOTA_Tooltip_ability_item_lia_ferus_shield"	"Щит Феруса"
-		"DOTA_Tooltip_ability_item_lia_ferus_shield_Description"	"<h1>Активируемая: Паника</h1> Все противники в области %panic_radius% теряют возможность атаковать и произносить заклятия на %panic_duration% секунды. \n<h1>Пассивная: Аура Феруса</h1>Все  союзники в радиусе 800 единиц получают %aura_armor% защиты, %aura_regen% здоровья в секунду и %lifesteal_percent% вампиризма при атаках.<br><br>Вампиризм получают только юниты ближнего боя."
+		"DOTA_Tooltip_ability_item_lia_ferus_shield_Description"	"<h1>Активируемая: Паника</h1> Все противники в области %panic_radius% теряют возможность атаковать и произносить заклятия на %panic_duration% секунды. \n<h1>Пассивная: Аура Феруса</h1>Все  союзники в радиусе 800 единиц получают %aura_armor% защиты, %aura_regen% здоровья в секунду и %aura_lifesteal_percent%% вампиризма при атаках.<br><br>Вампиризм получают только юниты ближнего боя."
 		"DOTA_Tooltip_ability_item_lia_ferus_shield_bonus_health"	"+$health"		
 
 		"DOTA_Tooltip_modifier_ferus_shield_aura_effect"	"Щит Феруса"

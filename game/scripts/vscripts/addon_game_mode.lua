@@ -166,6 +166,12 @@ function Precache( context )
 		--Жезл Огня
 		PrecacheResource("particle", "particles/units/heroes/hero_dragon_knight/dragon_knight_breathe_fire.vpcf", context)		
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_dragon_knight.vsndevts", context)	
+		--Magic Chain: the precache block of an item is not loaded when the item is bought in game
+		PrecacheResource("particle", "particles/custom/magic_chain/magic_chain_link.vpcf", context)
+		PrecacheResource("particle", "particles/custom/magic_chain/magic_chain_throw.vpcf", context)
+		PrecacheResource("particle", "particles/items2_fx/skadi_projectile.vpcf", context)
+		PrecacheResource("particle", "particles/status_fx/status_effect_frost_lich.vpcf", context)
+		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_shredder.vsndevts", context)
 		--Посох Света
 		PrecacheResource("particle", "particles/units/heroes/hero_omniknight/omniknight_purification_light_b.vpcf", context)
 		PrecacheResource("particle", "particles/units/heroes/hero_omniknight/omniknight_purification_h.vpcf", context)	
