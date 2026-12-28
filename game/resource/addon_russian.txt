@@ -254,6 +254,7 @@
 		"npc_dota_hero_chaos_knight"	"Генерал"
 		"npc_dota_hero_wisp"	"Голем"
 		"npc_dota_hero_pangolier"	"Ледяной Гигант"
+		"npc_dota_hero_ogre_magi"	"Командир Огров"
 		"npc_dota_hero_elder_titan"	"Вождь Минотавров"	
 		"npc_dota_hero_phantom_assassin"	"Валькирия"
 		"npc_dota_hero_axe"	"Вождь Орков"
@@ -262,7 +263,7 @@
 		"npc_dota_hero_nevermore"	"Сотканный из Крови"
 		"npc_dota_hero_pugna"	"Скелет-Маг"
 		"npc_dota_hero_night_stalker"	"Воин Плети"
-		"npc_dota_hero_skeleton_king"	"Король Вор"
+		"npc_dota_hero_skeleton_king"	"Скелет-Вор"
 		"npc_dota_hero_omniknight"	"Воин Света"
 		"npc_dota_hero_tusk"	"Горец"
 		"npc_dota_hero_naga_siren"	"Нага-Сирена"
@@ -1015,7 +1016,7 @@
 		"DOTA_Tooltip_modifier_minotaur_fear_effect_Description"	"Броня этого воина снижена на %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS%."
 
 		"DOTA_Tooltip_ability_minotaur_demonic_power"	"Сила Минотавра"
-		"DOTA_Tooltip_ability_minotaur_demonic_power_Description"	"Часть урона, наносимого Тауром, передается воинам, которые стоят рядом с целью его атаки."
+		"DOTA_Tooltip_ability_minotaur_demonic_power_Description"	"Часть урона, наносимого Тауром, передается всем врагам в конусе до %cleave_length% единиц перед ним."
 		"DOTA_Tooltip_ability_minotaur_demonic_power_cleave_percent"	"%УРОН СОСЕДНИМ ЦЕЛЯМ:"
 
 		"DOTA_Tooltip_ability_minotaur_guardian_spirits"	"Духи-Хранители"
@@ -1257,12 +1258,16 @@
 		"DOTA_Tooltip_modifier_skeleton_mage_death_energy_damage_Description"	"Этот юнит замедлен и получает урон."
 
 		"DOTA_Tooltip_ability_skeleton_thief_wind_walk"	"Стремительность"
-		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_Description"	"Король Воров становится невидимым на 8 секунд и начинает двигаться быстрее. При атаке он вновь становиться видимым и наносит дополнительный урон."
+		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_Description"	"Скелет-Вор становится невидимым на %duration% секунд и начинает двигаться быстрее. Атака, прерывающая невидимость, получает дополнительный урон и наносит %cleave_percent%%% урона врагам рядом с целью."
 		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_bonus_movespeed"	"%ДОПОЛНИТЕЛЬНАЯ СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:"		
-		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_bonus_damage"	"УРОН:"						
+		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_bonus_damage"	"ДОПОЛНИТЕЛЬНЫЙ УРОН АТАКИ:"						
+		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_cleave_percent"	"%УРОН ПО СОСЕДНИМ ЦЕЛЯМ:"
+
+		"DOTA_Tooltip_modifier_skeleton_thief_wind_walk"	"Стремительность"
+		"DOTA_Tooltip_modifier_skeleton_thief_wind_walk_Description"	"Этот воин невидим и двигается быстрее. Следующая атака получит дополнительный урон."
 				
 		"DOTA_Tooltip_ability_skeleton_thief_fury"	"Ярость"
-		"DOTA_Tooltip_ability_skeleton_thief_fury_Description"	"Король Воров становиться неуязвимым, к тому же сильно увеличивается его скорость атаки."
+		"DOTA_Tooltip_ability_skeleton_thief_fury_Description"	"Скелет-Вор становиться неуязвимым, к тому же сильно увеличивается его скорость атаки."
 		"DOTA_Tooltip_ability_skeleton_thief_fury_bonus_attackspeed"	"%ДОПОЛНИТЕЛЬНАЯ СКОРОСТЬ АТАКИ:"		
 		"DOTA_Tooltip_ability_skeleton_thief_fury_duration"	"ДЛИТЕЛЬНОСТЬ:"			
 
@@ -1270,22 +1275,23 @@
 		"DOTA_Tooltip_modifier_skeleton_thief_fury_Description"	"Этот воин неуязвим, и его скорость атаки увеличена."
 
 		"DOTA_Tooltip_ability_skeleton_thief_shield_of_death"	"Щит Смерти"
-		"DOTA_Tooltip_ability_skeleton_thief_shield_of_death_Description"	"Противнику, попытавшемуся атаковать Короля Воров, возвращается урон. Кроме того есть вероятность, что противник также получит еще урон. Урон возвращается только противникам ближнего боя."
+		"DOTA_Tooltip_ability_skeleton_thief_shield_of_death_Description"	"Противнику, попытавшемуся атаковать Скелета-Вора, возвращается урон. Кроме того есть вероятность, что противник также получит еще урон. Урон возвращается только противникам ближнего боя."
 		"DOTA_Tooltip_ability_skeleton_thief_shield_of_death_damage_return"	"ПОСТОЯННЫЙ ВОЗВРАЩАЕМЫЙ УРОН:"		
 		"DOTA_Tooltip_ability_skeleton_thief_shield_of_death_chance_additional_damage"	"%ШАНС НА ДОПОЛНИТЕЛЬНЫЙ ВОЗВРАТ УРОНА:"						
 		"DOTA_Tooltip_ability_skeleton_thief_shield_of_death_additional_damage"	"ДОПОЛНИТЕЛЬНЫЙ ВОЗВРАЩАЕМЫЙ УРОН:"		
 
 		"DOTA_Tooltip_ability_skeleton_thief_concentration"	"Концентрация"
-		"DOTA_Tooltip_ability_skeleton_thief_concentration_Description"	"Король Вор получает шанс нанести критический урон. Если его никто не атакует, то шанс увеличивается каждую секунду на начальное значение. Если же герой получил урон, то кртический удар будет нанесён с уже накопленной вероятностью. Максимальный шанс ограничен."
+		"DOTA_Tooltip_ability_skeleton_thief_concentration_Description"	"Даёт шанс нанести критический удар. Каждую секунду, пока герой не получает урон от атак, шанс растёт до предела. После критического удара шанс возвращается к начальному."
 		"DOTA_Tooltip_ability_skeleton_thief_concentration_crit_mult"	"%КРИТИЧЕСКИЙ УРОН:"		
 		"DOTA_Tooltip_ability_skeleton_thief_concentration_crit_chance"	"%НАЧАЛЬНЫЙ ШАНС КРИТИЧЕСКОГО УДАРА:"						
+		"DOTA_Tooltip_ability_skeleton_thief_concentration_chance_per_second"	"%РОСТ ШАНСА В СЕКУНДУ:"
 		"DOTA_Tooltip_ability_skeleton_thief_concentration_crit_chance_cap"	"%МАКСИМАЛЬНЫЙ ШАНС:"	
 
 		"DOTA_Tooltip_modifier_skeleton_thief_concentration_attack"	"Концентрация"
 		"DOTA_Tooltip_modifier_skeleton_thief_concentration_attack_Description" "Шанс нанести критический удар."
 
 		"DOTA_Tooltip_ability_skeleton_thief_obsession"	"Одержимость"
-		"DOTA_Tooltip_ability_skeleton_thief_obsession_Description"	"После совершения %attacks_required% ударов Король Вор получает дополнительный урон на следующую атаку."
+		"DOTA_Tooltip_ability_skeleton_thief_obsession_Description"	"После %attacks_required% ударов следующая атака Скелета-Вора наносит дополнительный урон. Критический удар его не увеличивает."
 		"DOTA_Tooltip_ability_skeleton_thief_obsession_bonus_damage"	"ДОПОЛНИТЕЛЬНЫЙ УРОН:"	
 
 		"DOTA_Tooltip_modifier_skeleton_thief_obsession"	"Одержимость"
@@ -2540,13 +2546,13 @@
 		"DOTA_Tooltip_ability_demonologist_ritual_of_summoning_scepter_description"	"Дополнительно призывает одного босса, но также увеличивает затраты маны."
 
 		"DOTA_Tooltip_ability_tauren_champion_crushing_totem"	"Сокрушающий Тотем"
-		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_Description"	"Минотавр-Чемпион заряжет свой тотем. Следующие удары будут наносить урон рядом с целью, а скорость боя увеличится. Действует %duration% секунд или пока не будут израсходованы все атаки."
+		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_Description"	"Минотавр-Чемпион заряжет свой тотем. Следующие удары будут наносить урон врагам в конусе до %cleave_length% единиц перед героем, а скорость боя увеличится. Действует %duration% секунд или пока не будут израсходованы все атаки."
 		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_bonus_attack_speed"	"ДОПОЛНИТЕЛЬНАЯ СКОРОСТЬ АТАКИ:"
 		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_cleave_percent"	"%УРОН ПО СОСЕДНИМ ЦЕЛЯМ:"
 		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_attacks_count"	"ЧИСЛО АТАК:"
 
 		"DOTA_Tooltip_modifier_tauren_champion_crushing_totem"	"Сокрушающий Тотем"
-		"DOTA_Tooltip_modifier_tauren_champion_crushing_totem_Description"	"Скорость атаки увеличена на %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, а герой наносит урон по врагам рядом с целью атаки."
+		"DOTA_Tooltip_modifier_tauren_champion_crushing_totem_Description"	"Скорость атаки увеличена на %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, а герой наносит урон врагам перед собой."
 
 		"DOTA_Tooltip_ability_tauren_champion_champions_jump"	"Прыжок Чемпиона"
 		"DOTA_Tooltip_ability_tauren_champion_champions_jump_Description"	"Минотавр-Чемпион совершает прыжок в точку, в которой находилась цель в момент применения заклинания. При приземлении герой наносит урон всем врагам в радиусе %radius% и оглушает их на %stun_duration% секунды. Во время полета Минотавр невосприимчив к заклинаниям."
@@ -2570,6 +2576,40 @@
 
 		"DOTA_Tooltip_modifier_tauren_champion_finish_off_counter"	"Добивание"
 		"DOTA_Tooltip_modifier_tauren_champion_finish_off_counter_Description"	"Счётчик нанесенных ударов."
+
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force"	"Волна Силы"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_Description"	"Командир Огров взмахом дубины пускает по земле волну на расстояние %wave_distance%. Все враги на её пути получают урон и замедляются. Каждый «Боевой Тотем» пускает в ту же точку свою волну: она наносит %totem_damage_percent%%% урона и замедляет так же."
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_damage"	"УРОН:"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_slow_percent"	"%ЗАМЕДЛЕНИЕ:"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_slow_duration"	"ДЛИТЕЛЬНОСТЬ:"
+
+		"DOTA_Tooltip_modifier_ogre_commander_wave_of_force"	"Волна Силы"
+		"DOTA_Tooltip_modifier_ogre_commander_wave_of_force_Description"	"Скорость передвижения снижена."
+
+		"DOTA_Tooltip_ability_ogre_commander_war_totem"	"Боевой Тотем"
+		"DOTA_Tooltip_ability_ogre_commander_war_totem_Description"	"Командир Огров ставит тотем, который уменьшает урон, получаемый союзниками в радиусе %radius%. В момент установки текущее здоровье всех союзников в этой области делится между ними поровну."
+		"DOTA_Tooltip_ability_ogre_commander_war_totem_damage_reduction"	"%СНИЖЕНИЕ УРОНА:"
+		"DOTA_Tooltip_ability_ogre_commander_war_totem_duration"	"ДЛИТЕЛЬНОСТЬ:"
+
+		"DOTA_Tooltip_modifier_ogre_commander_war_totem_aura"	"Боевой Тотем"
+		"DOTA_Tooltip_modifier_ogre_commander_war_totem_aura_Description"	"Получаемый урон снижен."
+
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor"	"Доспехи Огра"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_Description"	"Когда Командира Огров атакуют, его доспехи могут вернуть урон атакующему и немного отбросить его. Боссы и герои получают %boss_percent%%% отражаемого урона, мегабоссы — %megaboss_percent%%%."
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_chance"	"%ШАНС:"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_return_damage"	"ВОЗВРАЩАЕМЫЙ УРОН:"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_return_percent"	"%УРОН ОТ АТАКИ:"
+
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity"	"Боевое Единство"
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity_Description"	"В течение %duration% сек. Командир Огров берёт на себя %redirect_percent%%% урона, который получают союзные герои в радиусе %radius%, а «Боевой Тотем» снижает урон в %totem_multiplier% раза сильнее. В конце часть всего полученного им урона возвращается врагам в радиусе %burst_radius%."
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity_base_damage"	"БАЗОВЫЙ УРОН:"
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity_stored_damage_percent"	"%ВОЗВРАЩАЕМЫЙ УРОН:"
+
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity"	"Боевое Единство"
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_Description"	"Берёт на себя часть урона союзных героев и накапливает весь полученный урон. В конце нанесёт %dMODIFIER_PROPERTY_TOOLTIP% урона."
+
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally"	"Боевое Единство"
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally_Description"	"Командир Огров берёт на себя часть урона."
 
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"Гигантский Прыжок"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"Ледяной Гигант подпрыгивает и обрушивается на землю, нанося урон всем врагам в радиусе %radius% и отбрасывая их. Враг под «Морозной Меткой» взлетает вместе с ним и получает двойной урон."
@@ -3085,12 +3125,12 @@
 		"DOTA_Tooltip_ability_item_lia_mana_elixir_Description"	"<h1>Использование: </h1> Моментально восстанавливает %mana_amount% маны владельцу."
 
 		"DOTA_Tooltip_ability_item_lia_huge_axe"	"Огромный Топор"
-		"DOTA_Tooltip_ability_item_lia_huge_axe_Description"	"<h1>Пассивная: Рассекающий удар</h1>Наносит %cleave_percent%%% урона всем врагам в радиусе %cleave_radius% единиц вокруг цели атаки. <br><br><font color='#cc0605'>Не работает на героях с дальней атакой. <br>При покупке нескольких предметов с данной способностью эффект не суммируется.</font>"
+		"DOTA_Tooltip_ability_item_lia_huge_axe_Description"	"<h1>Пассивная: Рассекающий удар</h1>Наносит %cleave_percent%%% урона всем врагам в конусе до %cleave_length% единиц перед героем при каждой атаке. <br><br><font color='#cc0605'>Не работает на героях с дальней атакой. <br>При покупке нескольких предметов с данной способностью эффект не суммируется.</font>"
 		"DOTA_Tooltip_ability_item_lia_huge_axe_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_huge_axe_bonus_strength"	"+$str"
 
 		"DOTA_Tooltip_ability_item_lia_blood_moon"	"Кровавая Луна"
-		"DOTA_Tooltip_ability_item_lia_blood_moon_Description"	"<h1>Пассивная: Рассекающий удар</h1>Наносит %cleave_percent%%% урона всем врагам в радиусе %cleave_radius% единиц вокруг цели атаки. <br><br><font color='#cc0605'>Не работает на героях с дальней атакой. <br>При покупке нескольких предметов с данной способностью эффект не суммируется.</font>"
+		"DOTA_Tooltip_ability_item_lia_blood_moon_Description"	"<h1>Пассивная: Рассекающий удар</h1>Наносит %cleave_percent%%% урона всем врагам в конусе до %cleave_length% единиц перед героем при каждой атаке. <br><br><font color='#cc0605'>Не работает на героях с дальней атакой. <br>При покупке нескольких предметов с данной способностью эффект не суммируется.</font>"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_attack_speed"	"+$attack"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_strength"	"+$str"
@@ -3570,7 +3610,7 @@
 		"DOTA_Tooltip_modifier_item_lia_armor_of_the_red_mist_armor_Description"	"У этого воина увеличена защита."
 
 		"DOTA_Tooltip_ability_item_lia_hammer_of_titans"	"Молот Титанов"
-		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_Description"	"<h1>Пассивная: Удар Титана</h1> У обладателя молота есть шанс в %minibash_chance%%% кратковременно оглушить цель атаки, нанести ей %bash_damage% урона. Герой ближнего боя при такой атаке наносит %cleave_percent%%% урона врагам на расстоянии %cleave_radius% единиц впереди себя. Герой дальнего боя же наносит %splash_percent_ranged%%% урона врагам в радиусе %splash_radius% от цели атаки. У противников, получивших урон, снижается скорость атаки на %attack_speed_slow% и скорость перемещения на %movement_speed_slow%%% на %slow_duration% сек."
+		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_Description"	"<h1>Пассивная: Удар Титана</h1> У обладателя молота есть шанс в %minibash_chance%%% кратковременно оглушить цель атаки, нанести ей %bash_damage% урона. Герой ближнего боя при такой атаке наносит %cleave_percent%%% урона врагам в конусе до %cleave_length% единиц перед собой. Герой дальнего боя же наносит %splash_percent_ranged%%% урона врагам в радиусе %splash_radius% от цели атаки. У противников, получивших урон, снижается скорость атаки на %attack_speed_slow% и скорость перемещения на %movement_slow_percentage%%% на %slow_duration% сек."
 		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_bonus_strength"	"+$str"
 		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_bonus_agility"	"+$agi"	

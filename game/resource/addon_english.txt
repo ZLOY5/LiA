@@ -260,6 +260,7 @@
 		"npc_dota_hero_chaos_knight"	"General"
 		"npc_dota_hero_wisp"	"Golem"
 		"npc_dota_hero_pangolier"	"Ice Giant"
+		"npc_dota_hero_ogre_magi"	"Ogre Commander"
 		"npc_dota_hero_elder_titan"	"Tauren Chieftain"	
 		"npc_dota_hero_phantom_assassin"	"Valkyrie"
 		"npc_dota_hero_axe"	"Orc Chieftain"
@@ -268,7 +269,7 @@
 		"npc_dota_hero_nevermore"	"Bloodwoven"
 		"npc_dota_hero_pugna"	"Skeleton Mage"
 		"npc_dota_hero_night_stalker"	"Scourge Warrior"
-		"npc_dota_hero_skeleton_king"	"Thief King"
+		"npc_dota_hero_skeleton_king"	"Skeleton Thief"
 		"npc_dota_hero_omniknight"	"Warrior of Light"
 		"npc_dota_hero_tusk"	"Highlander"		
 		"npc_dota_hero_naga_siren"	"Naga Siren"
@@ -1009,7 +1010,7 @@
 		"DOTA_Tooltip_modifier_minotaur_fear_effect_Description"	"This unit's armor is decreased by %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS%."
 
 		"DOTA_Tooltip_ability_minotaur_demonic_power"	"Tauren's Strength"
-		"DOTA_Tooltip_ability_minotaur_demonic_power_Description"	"Tauren Chieftain strikes with great force, cleaving all nearby enemy units with his attack."
+		"DOTA_Tooltip_ability_minotaur_demonic_power_Description"	"Tauren Chieftain strikes with great force, cleaving all enemies in a cone up to %cleave_length% units in front of him with his attack."
 		"DOTA_Tooltip_ability_minotaur_demonic_power_cleave_percent"	"%CLEAVE DAMAGE:"
 
 		"DOTA_Tooltip_ability_minotaur_guardian_spirits"	"Guardian Spirits"
@@ -1252,12 +1253,16 @@
 		"DOTA_Tooltip_modifier_skeleton_mage_death_energy_damage_Description"	"This unit is slowed and is taking damage."
 
 		"DOTA_Tooltip_ability_skeleton_thief_wind_walk"	"Shadowstep"
-		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_Description"	"Allows Thief King  to become invisible, and move faster for 8 seconds. When the hero attacks a unit to break invisibility, he will deal bonus damage."
+		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_Description"	"Skeleton Thief becomes invisible and moves faster for %duration% seconds. The attack that breaks invisibility has bonus attack damage and deals %cleave_percent%%% of its damage to enemies near the target."
 		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_bonus_movespeed"	"%BONUS MOVESPEED:"		
-		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_bonus_damage"	"DAMAGE:"						
+		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_bonus_damage"	"BONUS ATTACK DAMAGE:"						
+		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_cleave_percent"	"%CLEAVE DAMAGE:"
+
+		"DOTA_Tooltip_modifier_skeleton_thief_wind_walk"	"Shadowstep"
+		"DOTA_Tooltip_modifier_skeleton_thief_wind_walk_Description"	"This unit is invisible and moves faster. The next attack has bonus damage."
 				
 		"DOTA_Tooltip_ability_skeleton_thief_fury"	"Blade Flurry"
-		"DOTA_Tooltip_ability_skeleton_thief_fury_Description"	"Thief King becomes invulnerable and increases his attack speed."
+		"DOTA_Tooltip_ability_skeleton_thief_fury_Description"	"Skeleton Thief becomes invulnerable and increases his attack speed."
 		"DOTA_Tooltip_ability_skeleton_thief_fury_bonus_attackspeed"	"%BONUS ATTACK SPEED:"		
 		"DOTA_Tooltip_ability_skeleton_thief_fury_duration"	"DURATION:"			
 
@@ -1271,17 +1276,18 @@
 		"DOTA_Tooltip_ability_skeleton_thief_shield_of_death_additional_damage"	"ADDITIONAL DAMAGE RETURN:"		
 
 		"DOTA_Tooltip_ability_skeleton_thief_concentration"	"Concentration"
-		"DOTA_Tooltip_ability_skeleton_thief_concentration_Description"	"Thief King gains a chance to deal bonus damage on an attack. When he is not attacked, the chance increases by its initial value. If the hero gets damaged, the chance will remain until the critical strike is made. Maximum chance is limited."
+		"DOTA_Tooltip_ability_skeleton_thief_concentration_Description"	"Gives a chance to deal a critical strike. Every second without taking damage from attacks increases the chance, up to a limit. After a critical strike the chance returns to the initial one."
 		"DOTA_Tooltip_ability_skeleton_thief_concentration_crit_mult"	"%CRITICAL DAMAGE:"		
 		"DOTA_Tooltip_ability_skeleton_thief_concentration_crit_chance"	"%INITIAL CRITICAL CHANCE:"						
+		"DOTA_Tooltip_ability_skeleton_thief_concentration_chance_per_second"	"%CHANCE PER SECOND:"
 		"DOTA_Tooltip_ability_skeleton_thief_concentration_crit_chance_cap"	"%MAX CHANCE:"	
 
 		"DOTA_Tooltip_modifier_skeleton_thief_concentration_attack"	"Concentration"
 		"DOTA_Tooltip_modifier_skeleton_thief_concentration_attack_Description" "A chance to deal critical strike."
 
 		"DOTA_Tooltip_ability_skeleton_thief_obsession"	"Obsession"
-		"DOTA_Tooltip_ability_skeleton_thief_obsession_Description"	"After Thief King make %attacks_required% attacks, he gains bonus damage for the next one."
-		"DOTA_Tooltip_ability_skeleton_thief_obsession_bonus_damage"	"BONUS DAMAGE:"			
+		"DOTA_Tooltip_ability_skeleton_thief_obsession_Description"	"After %attacks_required% attacks, the next attack of Skeleton Thief deals additional damage. Critical strikes do not multiply it."
+		"DOTA_Tooltip_ability_skeleton_thief_obsession_bonus_damage"	"ADDITIONAL DAMAGE:"			
 
 		"DOTA_Tooltip_modifier_skeleton_thief_obsession"	"Obsession"
 		"DOTA_Tooltip_modifier_skeleton_thief_obsession_Description"	"Every fifth attack has bonus damage."
@@ -2560,13 +2566,13 @@
 		"DOTA_Tooltip_ability_demonologist_ritual_of_summoning_scepter_description"	"Additionally spawns one boss, but also increases manacost."
 
 		"DOTA_Tooltip_ability_tauren_champion_crushing_totem"	"Crushing Totem"
-		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_Description"	"Tauren Champion charges his totem. The hero gets bonus attack speed and his next strikes will deal cleave damage. Lasts %duration% seconds or until Tauren runs out of attacks."
+		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_Description"	"Tauren Champion charges his totem. The hero gets bonus attack speed and his next strikes will cleave enemies in a cone up to %cleave_length% units in front of him. Lasts %duration% seconds or until Tauren runs out of attacks."
 		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_bonus_attack_speed"	"BONUS ATTACK SPEED:"
 		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_cleave_percent"	"%CLEAVE DAMAGE:"
 		"DOTA_Tooltip_ability_tauren_champion_crushing_totem_attacks_count"	"ATTACK COUNT:"
 
 		"DOTA_Tooltip_modifier_tauren_champion_crushing_totem"	"Crushing Totem"
-		"DOTA_Tooltip_modifier_tauren_champion_crushing_totem_Description"	"Attack speed increased by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, the hero deals cleaving attacks."
+		"DOTA_Tooltip_modifier_tauren_champion_crushing_totem_Description"	"Attack speed increased by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, the hero cleaves enemies in front of him."
 
 		"DOTA_Tooltip_ability_tauren_champion_champions_jump"	"Champion's Jump"
 		"DOTA_Tooltip_ability_tauren_champion_champions_jump_Description"	"Tauren Champion jumps to the location where the target was when the ability was used. When the hero lands, he damages and stuns all enemies in a %radius% radius for %stun_duration% seconds. Tauren is magic immune while jumping."
@@ -2590,6 +2596,40 @@
 
 		"DOTA_Tooltip_modifier_tauren_champion_finish_off_counter"	"Finish Off"
 		"DOTA_Tooltip_modifier_tauren_champion_finish_off_counter_Description"	"Attack counter."
+
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force"	"Wave of Force"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_Description"	"Ogre Commander swings his club and sends a wave along the ground for %wave_distance% units, damaging and slowing all enemies in its path. Every War Totem sends its own wave to the same point with %totem_damage_percent%%% of the damage and the same slow."
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_damage"	"DAMAGE:"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_slow_percent"	"%MOVEMENT SLOW:"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_slow_duration"	"DURATION:"
+
+		"DOTA_Tooltip_modifier_ogre_commander_wave_of_force"	"Wave of Force"
+		"DOTA_Tooltip_modifier_ogre_commander_wave_of_force_Description"	"Movement speed is reduced."
+
+		"DOTA_Tooltip_ability_ogre_commander_war_totem"	"War Totem"
+		"DOTA_Tooltip_ability_ogre_commander_war_totem_Description"	"Ogre Commander places a totem that reduces the damage taken by allies in a %radius% radius. When the totem is placed, the current health of all allies in the area is divided equally between them."
+		"DOTA_Tooltip_ability_ogre_commander_war_totem_damage_reduction"	"%DAMAGE REDUCTION:"
+		"DOTA_Tooltip_ability_ogre_commander_war_totem_duration"	"DURATION:"
+
+		"DOTA_Tooltip_modifier_ogre_commander_war_totem_aura"	"War Totem"
+		"DOTA_Tooltip_modifier_ogre_commander_war_totem_aura_Description"	"Damage taken is reduced."
+
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor"	"Ogre Armor"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_Description"	"When Ogre Commander is attacked, his armor has a chance to return the damage to the attacker and knock it back a little. Bosses and heroes take %boss_percent%%% of the returned damage, megabosses %megaboss_percent%%%."
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_chance"	"%CHANCE:"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_return_damage"	"RETURNED DAMAGE:"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_return_percent"	"%ATTACK DAMAGE:"
+
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity"	"Battle Unity"
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity_Description"	"For %duration% seconds Ogre Commander takes %redirect_percent%%% of the damage dealt to allied heroes in a %radius% radius upon himself, and the damage reduction of War Totem is %totem_multiplier% times stronger. At the end, a part of all damage he has taken returns to enemies in a %burst_radius% radius."
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity_base_damage"	"BASE DAMAGE:"
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity_stored_damage_percent"	"%RETURNED DAMAGE:"
+
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity"	"Battle Unity"
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_Description"	"Takes a part of the damage of allied heroes and stores all damage taken. Will deal %dMODIFIER_PROPERTY_TOOLTIP% damage at the end."
+
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally"	"Battle Unity"
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally_Description"	"Ogre Commander takes a part of the damage upon himself."
 
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"Giant Leap"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"Ice Giant leaps up and crashes down, damaging all enemies in a %radius% radius and knocking them back. An enemy under Frost Mark is tossed into the air with him and takes double damage."
@@ -3106,12 +3146,12 @@
 		"DOTA_Tooltip_ability_item_lia_mana_elixir_Description"	"<h1>Use: </h1> Instantly restores %mana_amount% mana of the owner."
 		
 		"DOTA_Tooltip_ability_item_lia_huge_axe"	"Huge Axe"
-		"DOTA_Tooltip_ability_item_lia_huge_axe_Description"	"<h1>Passive: Cleave</h1>Deals %cleave_percent%%% damage to enemies in a %cleave_radius% area around the targeton each attack. <br><br><font color='#cc0605'>Ranged units cannot Cleave. <br>Does not stack with itself or Huge Axe.</font>"
+		"DOTA_Tooltip_ability_item_lia_huge_axe_Description"	"<h1>Passive: Cleave</h1>Deals %cleave_percent%%% damage to enemies in a cone up to %cleave_length% units in front of the hero on each attack. <br><br><font color='#cc0605'>Ranged units cannot Cleave. <br>Does not stack with itself or Huge Axe.</font>"
 		"DOTA_Tooltip_ability_item_lia_huge_axe_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_huge_axe_bonus_strength"	"+$str"
 		
 		"DOTA_Tooltip_ability_item_lia_blood_moon"	"Blood Moon"
-		"DOTA_Tooltip_ability_item_lia_blood_moon_Description"	"<h1>Passive: Cleave</h1>Deals %cleave_percent%%% damage to enemies in a %cleave_radius% area around the targeton each attack. <br><br><font color='#cc0605'>Ranged units cannot Cleave. <br>Does not stack with itself or Huge Axe.</font>"
+		"DOTA_Tooltip_ability_item_lia_blood_moon_Description"	"<h1>Passive: Cleave</h1>Deals %cleave_percent%%% damage to enemies in a cone up to %cleave_length% units in front of the hero on each attack. <br><br><font color='#cc0605'>Ranged units cannot Cleave. <br>Does not stack with itself or Huge Axe.</font>"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_attack_speed"	"+$attack"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_strength"	"+$str"
@@ -3595,7 +3635,7 @@
 		"DOTA_Tooltip_modifier_item_lia_armor_of_the_red_mist_armor_Description"	"Increased armor."
 
 		"DOTA_Tooltip_ability_item_lia_hammer_of_titans"	"Hammer of Titans"
-		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_Description"	"<h1>Passive: Titan's Smash</h1> Each attack has a %minibash_chance%%% to do a minibash to the taget anc deal %bash_damage% damage to it. Melee heroes on such attack deal %cleave_percent%%% damage to the enemied %cleave_radius% units in front of them. Ranged heroes deal %splash_percent_ranged%%% damage to enemies in a %splash_radius% radius around the target. Affected enemies lose %attack_speed_slow% attack speed and %movement_speed_slow%%% movement speed for %slow_duration% seconds."
+		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_Description"	"<h1>Passive: Titan's Smash</h1> Each attack has a %minibash_chance%%% to do a minibash to the target and deal %bash_damage% damage to it. Melee heroes on such attack deal %cleave_percent%%% damage to enemies in a cone up to %cleave_length% units in front of them. Ranged heroes deal %splash_percent_ranged%%% damage to enemies in a %splash_radius% radius around the target. Affected enemies lose %attack_speed_slow% attack speed and %movement_slow_percentage%%% movement speed for %slow_duration% seconds."
 		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_bonus_strength"	"+$str"
 		"DOTA_Tooltip_ability_item_lia_hammer_of_titans_bonus_agility"	"+$agi"	

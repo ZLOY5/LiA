@@ -1,0 +1,150 @@
+"DotaAbilities"
+{
+	"ogre_commander_wave_of_force"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/OgreCommander/ogre_commander_wave_of_force.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_DIRECTIONAL"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_YES"
+		"AbilityTextureName"		"custom/ogre_commander_wave_of_force"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"1"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastRange"			"700"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_ATTACK"
+		"AbilityCooldown"			"15 11 7"
+		"AbilityManaCost"			"90 100 110"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_magnataur.vsndevts"
+			"particle"	"particles/custom/ogre_commander/ogre_commander_wave.vpcf"
+			"particle"	"particles/custom/ogre_commander/ogre_commander_wave_hit.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"damage"				"110 200 290"
+			"slow_percent"			"20 40 60"
+			"slow_duration"			"6"
+			"totem_damage_percent"	"50"
+			"wave_distance"			"700"
+			"wave_radius"			"150"
+			"wave_speed"			"1000"
+		}
+	}
+
+	"ogre_commander_war_totem"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/OgreCommander/ogre_commander_war_totem.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityTextureName"		"custom/ogre_commander_war_totem"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastRange"			"600"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_2"
+		"AbilityCooldown"			"18 16 14"
+		"AbilityManaCost"			"70 80 90"
+
+		"precache"
+		{
+			"model"		"models/items/witchdoctor/wd_ward/teller_of_the_auspice_ability/teller_of_the_auspice_ability.vmdl"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_earthshaker.vsndevts"
+			"particle"	"particles/units/heroes/hero_sven/sven_warcry_buff.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"radius"				"600"
+			"damage_reduction"		"14 18 22"
+			"duration"				"9"
+		}
+	}
+
+	"ogre_commander_ogre_armor"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/OgreCommander/ogre_commander_ogre_armor.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"custom/ogre_commander_ogre_armor"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_centaur.vsndevts"
+			"particle"	"particles/custom/ogre_commander/ogre_commander_return.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"chance"				"10 20 30"
+			"return_damage"			"20 30 40"
+			"return_percent"		"100"
+			"boss_percent"			"40"
+			"megaboss_percent"		"15"
+			"knockback_distance"	"100"
+			"knockback_duration"	"0.2"
+		}
+	}
+
+	"ogre_commander_battle_unity"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/OgreCommander/ogre_commander_battle_unity.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"custom/ogre_commander_battle_unity"
+
+		"AbilityType"				"DOTA_ABILITY_TYPE_ULTIMATE"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"5"
+		"LevelsBetweenUpgrades"		"4"
+
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_3"
+		"AbilityCooldown"			"60"
+		"AbilityManaCost"			"100 125 150"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_sven.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_centaur.vsndevts"
+			"particle"	"particles/units/heroes/hero_sven/sven_spell_warcry.vpcf"
+			"particle"	"particles/units/heroes/hero_ogre_magi/ogre_magi_bloodlust_buff.vpcf"
+			"particle"	"particles/custom/ogre_commander/ogre_commander_battle_unity_ground.vpcf"
+			"particle"	"particles/units/heroes/hero_omniknight/omniknight_repel_buff.vpcf"
+			"particle"	"particles/units/heroes/hero_centaur/centaur_warstomp.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"radius"				"1000"
+			"duration"				"6"
+			"redirect_percent"		"50"
+			"totem_multiplier"		"2.5"
+			"burst_radius"			"350"
+			"base_damage"			"100 200 300"
+			"stored_damage_percent"	"30 40 50"
+		}
+	}
+}

@@ -125,6 +125,7 @@
 		"npc_dota_hero_chaos_knight"	"将军"
 		"npc_dota_hero_wisp"	"魔像"
 		"npc_dota_hero_pangolier"	"寒冰巨人"
+		"npc_dota_hero_ogre_magi"	"食人魔指挥官"
 		"npc_dota_hero_elder_titan"	"托尔"	
 		"npc_dota_hero_phantom_assassin"	"女武神-瓦尔基里"
 		"npc_dota_hero_axe"	"征服者"
@@ -133,7 +134,7 @@
 		"npc_dota_hero_nevermore"	"血誓者"
 		"npc_dota_hero_pugna"	"骷髅法师"
 		"npc_dota_hero_night_stalker"	"阿拉曼"
-		"npc_dota_hero_skeleton_king"	"祖格"
+		"npc_dota_hero_skeleton_king"	"骷髅盗贼"
 		"npc_dota_hero_omniknight"	"光之战士"
 		"npc_dota_hero_tusk"	"挑战者"		
 		"npc_dota_hero_naga_siren"	"娜迦海妖"
@@ -356,8 +357,8 @@
 		"DOTA_Tooltip_modifier_minotaur_fear_enemy_Description"	"这个单位的护甲被削弱了."
 
 		"DOTA_Tooltip_ability_minotaur_demonic_power"	"恶魔之力"
-		"DOTA_Tooltip_ability_minotaur_demonic_power_Description"	"托尔大力击打,分裂附近的所有敌人."
-		"DOTA_Tooltip_ability_minotaur_demonic_power_great_cleave_damage"	"%分裂伤害:"
+		"DOTA_Tooltip_ability_minotaur_demonic_power_Description"	"托尔大力击打,对前方%cleave_length%码锥形范围内的所有敌人造成分裂伤害."
+		"DOTA_Tooltip_ability_minotaur_demonic_power_cleave_percent"	"%分裂伤害:"
 
 		"DOTA_Tooltip_ability_minotaur_guardian_spirits"	"守护精灵"   
 		"DOTA_Tooltip_ability_minotaur_guardian_spirits_Description"	"召唤强大的幻象, 持续45秒钟."
@@ -544,12 +545,16 @@
 		"DOTA_Tooltip_modifier_skeleton_mage_death_energy_damage_Description"	"这个单位被减速,并受到伤害."
 
 		"DOTA_Tooltip_ability_skeleton_thief_wind_walk"	"疾风步"     
-		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_Description"	"允许骷髅盗贼进入隐身，增加移动速度，持续8秒钟，直到他攻击或使用技能。破隐一击会造成额外伤害。"
+		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_Description"	"骷髅盗贼进入隐身状态并提升移动速度，持续%duration%秒，直到他攻击或使用技能。破隐一击附加额外攻击力，并对目标附近的敌人造成%cleave_percent%%%的伤害。"
 		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_bonus_movespeed"	"%移动速度增加:"		
-		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_bonus_damage"	"伤害:"						
+		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_bonus_damage"	"额外攻击力:"						
+		"DOTA_Tooltip_ability_skeleton_thief_wind_walk_cleave_percent"	"%分裂伤害:"
+
+		"DOTA_Tooltip_modifier_skeleton_thief_wind_walk"	"疾风步"
+		"DOTA_Tooltip_modifier_skeleton_thief_wind_walk_Description"	"该单位处于隐身状态，移动速度提升，下一次攻击附加额外攻击力。"
 				
 		"DOTA_Tooltip_ability_skeleton_thief_fury"	"暴怒"       
-		"DOTA_Tooltip_ability_skeleton_thief_fury_Description"	"骷髅法师无法被攻击，并提升攻击速度。"
+		"DOTA_Tooltip_ability_skeleton_thief_fury_Description"	"骷髅盗贼无法被攻击，并提升攻击速度。"
 		"DOTA_Tooltip_ability_skeleton_thief_fury_bonus_attackspeed"	"%攻击速度提升:"		
 		"DOTA_Tooltip_ability_skeleton_thief_fury_duration"	"持续时间:"			
 		
@@ -561,9 +566,19 @@
 		"DOTA_Tooltip_ability_skeleton_thief_shield_of_death_additional_damage_return_chance"	"%额外反馈伤害概率:"						
 		"DOTA_Tooltip_ability_skeleton_thief_shield_of_death_additional_damage_return_amount"	"额外反馈伤害:"		
 
+		"DOTA_Tooltip_ability_skeleton_thief_concentration"	"专注"
+		"DOTA_Tooltip_ability_skeleton_thief_concentration_Description"	"攻击有一定概率造成暴击。每经过一秒未受到攻击伤害，暴击概率便会提升，直至上限。造成暴击后，概率恢复为初始值。"
+		"DOTA_Tooltip_ability_skeleton_thief_concentration_crit_mult"	"%暴击伤害:"
+		"DOTA_Tooltip_ability_skeleton_thief_concentration_crit_chance"	"%初始暴击概率:"
+		"DOTA_Tooltip_ability_skeleton_thief_concentration_chance_per_second"	"%每秒提升概率:"
+		"DOTA_Tooltip_ability_skeleton_thief_concentration_crit_chance_cap"	"%最高概率:"
+
+		"DOTA_Tooltip_modifier_skeleton_thief_concentration_attack"	"专注"
+		"DOTA_Tooltip_modifier_skeleton_thief_concentration_attack_Description"	"攻击有一定概率造成暴击。"
+
 		"DOTA_Tooltip_ability_skeleton_thief_obsession"	"压抑"       
-		"DOTA_Tooltip_ability_skeleton_thief_obsession_Description"	"每隔4次攻击，骷髅盗贼造成额外的伤害。"
-		"DOTA_Tooltip_ability_skeleton_thief_obsession_damage"	"额外伤害:"			
+		"DOTA_Tooltip_ability_skeleton_thief_obsession_Description"	"每攻击%attacks_required%次后，骷髅盗贼的下一次攻击造成额外伤害。该伤害不受暴击加成。"
+		"DOTA_Tooltip_ability_skeleton_thief_obsession_bonus_damage"	"额外伤害:"			
 		
 		"DOTA_Tooltip_ability_vowen_from_blood_steal_blood"	"盗血"        
 		"DOTA_Tooltip_ability_vowen_from_blood_steal_blood_Description"	"血誓者放出一只魔法幼虫，吸取一群敌人的血液，治疗自己。这个技能对每个目标造成微量伤害。"
@@ -1414,6 +1429,40 @@
 		
 		
 		
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force"	"力量之波"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_Description"	"食人魔指挥官挥动大棒，沿地面放出一道距离%wave_distance%的冲击波，对沿途所有敌人造成伤害并减速。每个战斗图腾也会朝同一目标点放出冲击波，造成%totem_damage_percent%%%的伤害，减速效果相同。"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_damage"	"伤害:"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_slow_percent"	"%移动速度减少:"
+		"DOTA_Tooltip_ability_ogre_commander_wave_of_force_slow_duration"	"持续时间:"
+
+		"DOTA_Tooltip_modifier_ogre_commander_wave_of_force"	"力量之波"
+		"DOTA_Tooltip_modifier_ogre_commander_wave_of_force_Description"	"移动速度降低。"
+
+		"DOTA_Tooltip_ability_ogre_commander_war_totem"	"战斗图腾"
+		"DOTA_Tooltip_ability_ogre_commander_war_totem_Description"	"食人魔指挥官放置一个图腾，降低%radius%范围内友军受到的伤害。放置时，范围内所有友军的当前生命值会在他们之间平均分配。"
+		"DOTA_Tooltip_ability_ogre_commander_war_totem_damage_reduction"	"%伤害减免:"
+		"DOTA_Tooltip_ability_ogre_commander_war_totem_duration"	"持续时间:"
+
+		"DOTA_Tooltip_modifier_ogre_commander_war_totem_aura"	"战斗图腾"
+		"DOTA_Tooltip_modifier_ogre_commander_war_totem_aura_Description"	"受到的伤害降低。"
+
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor"	"食人魔铠甲"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_Description"	"食人魔指挥官受到攻击时，铠甲有几率将伤害反弹给攻击者并将其略微击退。首领和英雄受到%boss_percent%%%的反弹伤害，超级首领受到%megaboss_percent%%%。"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_chance"	"%几率:"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_return_damage"	"反弹伤害:"
+		"DOTA_Tooltip_ability_ogre_commander_ogre_armor_return_percent"	"%攻击力伤害:"
+
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity"	"战斗团结"
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity_Description"	"在%duration%秒内，食人魔指挥官替%radius%范围内的友方英雄承受%redirect_percent%%%的伤害，战斗图腾的伤害减免提高至%totem_multiplier%倍。结束时，他所受全部伤害的一部分会返还给%burst_radius%范围内的敌人。"
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity_base_damage"	"基础伤害:"
+		"DOTA_Tooltip_ability_ogre_commander_battle_unity_stored_damage_percent"	"%返还伤害:"
+
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity"	"战斗团结"
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_Description"	"替友方英雄承受部分伤害，并积累受到的所有伤害。结束时将造成%dMODIFIER_PROPERTY_TOOLTIP%点伤害。"
+
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally"	"战斗团结"
+		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally_Description"	"食人魔指挥官替其承受部分伤害。"
+
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"巨人之跃"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"寒冰巨人高高跃起后重重落地，对%radius%范围内的所有敌人造成伤害并将其击退。带有霜寒印记的敌人会随他一同被抛向空中，并受到双倍伤害。"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_land_damage"	"伤害:"
@@ -1532,13 +1581,13 @@
 		"DOTA_Tooltip_ability_item_lia_mana_elixir_mana_amount"	"魔法回复:"
 		
 		"DOTA_Tooltip_ability_item_lia_huge_axe"	"巨斧"
-		"DOTA_Tooltip_ability_item_lia_huge_axe_Description"	"被动: 分裂 - 对目标200码范围造成分裂攻击伤害。远程单位无法分裂攻击。分裂效果不和自身以及血月叠加。<br>"
+		"DOTA_Tooltip_ability_item_lia_huge_axe_Description"	"被动: 分裂 - 每次攻击对英雄前方%cleave_length%码锥形范围内的敌人造成分裂伤害。远程单位无法分裂攻击。分裂效果不和自身以及血月叠加。<br>"
 		"DOTA_Tooltip_ability_item_lia_huge_axe_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_huge_axe_bonus_strength"	"+$str"
 		"DOTA_Tooltip_ability_item_lia_huge_axe_cleave_percent"	"%分裂伤害:"
 		
 		"DOTA_Tooltip_ability_item_lia_blood_moon"	"血月"
-		"DOTA_Tooltip_ability_item_lia_blood_moon_Description"	"被动: 分裂 - 对目标200码范围造成分裂攻击伤害。远程单位无法分裂攻击。分裂效果不和自身以及巨斧叠加。<br>"
+		"DOTA_Tooltip_ability_item_lia_blood_moon_Description"	"被动: 分裂 - 每次攻击对英雄前方%cleave_length%码锥形范围内的敌人造成分裂伤害。远程单位无法分裂攻击。分裂效果不和自身以及巨斧叠加。<br>"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_attack_speed"	"+$attack"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_strength"	"+$str"

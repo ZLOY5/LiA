@@ -158,6 +158,12 @@ function LiA:FilterDamage( filterTable )
 		filterTable["damage"] = damage
 	end
 
+	-- Battle Unity: Ogre Commander takes a part of the damage, see modifier_ogre_commander_battle_unity_ally
+	local battleUnity = victim:FindModifierByName("modifier_ogre_commander_battle_unity_ally")
+	if battleUnity then
+		filterTable["damage"] = filterTable["damage"] * (1 - battleUnity:GetRedirectedPart(attacker))
+	end
+
 	return true
 end
 
