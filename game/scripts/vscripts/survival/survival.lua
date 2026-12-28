@@ -392,6 +392,9 @@ function Survival:_GiveRoundBounty()
 end
 
 function Survival:EndRound()
+    -- The last creep may die while the defeat is pending, the round must not go on then
+    if self.bDefeatPending then return end
+
     print("Survival:EndRound",self.nRoundNum)
     self.nDeathCreeps = 0
     self.nCreepsSpawned = 0
@@ -734,12 +737,26 @@ function HeroToPedestal(hero,place)
     --DebugDrawLine(self.tHeroes[2]:GetAbsOrigin(), self.tHeroes[2]:GetAbsOrigin()+self.tHeroes[2]:GetForwardVector()*100, 100, 100, 100, true, 100)
 end
 
+-- Time for the death animation to play before the defeat screen
+local DEFEAT_DELAY = 2
+
 function Survival:EndGame(teamWin)
+    local isDefeat = teamWin ~= DOTA_TEAM_GOODGUYS
+    if self.bDefeatPending then return end
+    self.bDefeatPending = isDefeat
+
     local GameMode = GameRules:GetGameModeEntity()
     --local data = LiA:GetDataForSend()
     self.tHeroes[1]:AddNewModifier(self.tHeroes[1],nil,"modifier_test_lia",nil) 
-    Timers:CreateTimer(1,function()
-        if teamWin == DOTA_TEAM_GOODGUYS then
+    Timers:CreateTimer(isDefeat and DEFEAT_DELAY or 1,function()
+        if isDefeat then
+            -- Dead heroes stand up in idle pose on the defeat screen, so hide the bodies
+            DoWithAllHeroes(function(hero)
+                if not hero:IsAlive() then
+                    hero:AddNoDraw()
+                end
+            end)
+        else
             local vecFirstPlace = Entities:FindByName(nil, "1_place"):GetAbsOrigin()
             local vecCamera = vecFirstPlace-Vector(-470,370,0)
 
