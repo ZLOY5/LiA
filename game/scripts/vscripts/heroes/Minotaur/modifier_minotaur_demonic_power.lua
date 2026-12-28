@@ -13,7 +13,7 @@ function modifier_minotaur_demonic_power:OnCreated(kv)
 	self.ability = self:GetAbility()
 	self.parent = self:GetParent()
 
-	self.damage_percent = self.ability:GetSpecialValueFor("cleave_percent")
+	self.cleave_percent = self.ability:GetSpecialValueFor("cleave_percent")
 	self.radius_start = self.ability:GetSpecialValueFor("cleave_start_width")
 	self.radius_end = self.ability:GetSpecialValueFor("cleave_end_width")
 	self.radius_dist = self.ability:GetSpecialValueFor("cleave_length")
