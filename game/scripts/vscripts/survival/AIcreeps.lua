@@ -469,11 +469,93 @@ function MyFindPathLength(params)
 end
 
 
+-- A creep that can not get to the hero (no room around him) attacks a summoned unit nearby instead of standing.
+-- Acquisition range of wave creeps is 0, so they never notice such units by themselves.
+local SUMMON_RANGE = 600        -- how far it looks for a summoned unit
+local SUMMON_LOSE_RANGE = 900   -- farther than this it gives up
+local SUMMON_CREEPS = 6         -- so many creeps have room around one summoned unit
+local SUMMON_REST = 4           -- after a failed try it does not try again for so long
+local STAND_RANGE = 40          -- has moved less since the last think: it stands
+
+local function CanAttackSummon(unit, summon)
+	return IsValidEntity(summon) and summon:IsAlive() and not summon:IsInvulnerable() and not summon:IsAttackImmune()
+		and unit:CanEntityBeSeenByMyTeam(summon)
+end
+
+local function CountSummonAttackers(summon)
+	local count = 0
+	for _, creeps in pairs({ tCreeps1, tCreeps2 }) do
+		for _, creep in pairs(creeps) do
+			if IsValidEntity(creep) and creep:IsAlive() and creep.summonTarget == summon then
+				count = count + 1
+			end
+		end
+	end
+	return count
+end
+
+function AICreepsFindSummon(unit)
+	local origin = unit:GetAbsOrigin()
+	local units = FindUnitsInRadius(unit:GetTeamNumber(), origin, nil, SUMMON_RANGE,
+		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC,
+		DOTA_UNIT_TARGET_FLAG_NO_INVIS + DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES, FIND_CLOSEST, false)
+	for _, summon in pairs(units) do
+		-- barrels are enemies too
+		if not summon.destructable and not summon:IsRealHero() and CanAttackSummon(unit, summon)
+		and BarrelNav:Sees(origin.x, origin.y, summon:GetAbsOrigin())
+		and CountSummonAttackers(summon) < SUMMON_CREEPS then
+			return summon
+		end
+	end
+end
+
+-- Returns true if the creep is busy with a summoned unit
+function AICreepsAttackSummon(unit, target)
+	local now = GameRules:GetGameTime()
+	local origin = unit:GetAbsOrigin()
+	local last = unit.summonLastOrigin
+	local stands = last ~= nil and (origin - last):Length2D() < STAND_RANGE and not unit:IsAttacking()
+	unit.summonLastOrigin = origin
+
+	-- the hero is always more important
+	if (target:GetAbsOrigin() - origin):Length2D() <= BarrelNav:GetReach(unit, target) then
+		unit.summonTarget = nil
+		return false
+	end
+
+	local summon = unit.summonTarget
+	if summon then
+		if CanAttackSummon(unit, summon) and not stands
+		and (summon:GetAbsOrigin() - origin):Length2D() <= SUMMON_LOSE_RANGE then
+			if not unit:IsAttacking() then unit:MoveToTargetToAttack(summon) end
+			return true
+		end
+		unit.summonTarget = nil
+		-- could not come up to it
+		if stands then unit.summonRest = now + SUMMON_REST end
+	end
+
+	if not stands or (unit.summonRest and now < unit.summonRest) or unit:IsStunned() or unit:IsRooted() then
+		return false
+	end
+
+	summon = AICreepsFindSummon(unit)
+	if not summon or not BarrelNav:Release(unit) then return false end
+	unit.summonTarget = summon
+	unit:MoveToTargetToAttack(summon)
+	return true
+end
+
+
 function AICreepsAttackEachUnit(params)
 	local absTarget = params.absTarget
 	local unit = params.unit
 	local target = params.target
 	local absUnit = unit:GetAbsOrigin()
+	--
+	if AICreepsAttackSummon(unit, target) then
+		return
+	end
 	--
 	-- barrels between the creep and the hero: go around them.
 	-- Before the hold and interrupt below, or creeps would twitch in passages

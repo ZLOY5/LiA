@@ -28,6 +28,8 @@ local STUCK_TIME = 0.3
 local FIELD_RANGE = 5         -- cells around
 local FIELD_BARRELS = 12      -- so many barrels around are a field with passages, fewer are just separate crates
 local STUCK_TIME_OPEN = 1.5   -- outside the fields there is room to walk around, so the crowd is not touched for longer
+local SLIDES = 6
+local SLIDES_REST = 4
 local LOST_TIME = 0.6         -- a creep that nobody leads stands for so long before it is moved out of another one
 local ROOM_REST = 0.9         -- how often a fighting creep may be asked to step aside
 local ROOM_STEPS = 3          -- so many times in a row, then it fights for a while
@@ -76,6 +78,7 @@ if _G.BarrelNav == nil then
 		arenas = {},   -- target entindex -> places around it
 		still = {},    -- entindex -> where the creep stands and since when
 		bad = {},      -- places around the hero that turned out to be out of reach
+		slides = {},   -- entindex -> how many times in a row the creep was slid out of the others
 		steered = {},  -- entindex -> has been led at least once
 		passing = {},  -- target entindex -> creep that goes to its place through the others
 		plugs = {},    -- entindex -> creep that fights in a passage and can not let the others out by itself
@@ -559,11 +562,20 @@ end
 
 -- Units that stand inside each other can not walk apart by themselves.
 -- Slides a waiting or fighting creep out of the one it overlaps, but never into a barrel.
--- fully: until their hulls do not touch, even a small overlap is enough for the engine not to move them.
+-- fully: until their padded hulls do not touch, 66 between two creeps. In the game creeps that stood at 60 did not move
+-- for minutes although they had orders, the ones that came up by themselves stop at 66.
 function BarrelNav:Separate(entry, fully)
 	local function Inside(from, near)
 		if not fully then return self:IsWithin(from, near, -OVERLAP_ALLOWED) end
-		return (near.x - from.x) ^ 2 + (near.y - from.y) ^ 2 < (entry.hull + near.hull - 0.5) ^ 2
+		return (near.x - from.x) ^ 2 + (near.y - from.y) ^ 2 < (entry.radius + near.radius + 0.5) ^ 2
+	end
+
+	-- a creep inside a dense crowd has nowhere to go: a few tries, then a rest, or it would tremble
+	local now = GameRules:GetGameTime()
+	local slides = self.slides[entry.index]
+	if fully and slides and slides.count >= SLIDES then
+		if now - slides.time < SLIDES_REST then return end
+		slides.count = 0
 	end
 
 	local other, closest
@@ -583,7 +595,9 @@ function BarrelNav:Separate(entry, fully)
 		-- exactly the same place: every creep takes its own direction
 		dx, dy, length = math.cos(entry.index), math.sin(entry.index), 1
 	end
-	dx, dy = dx / length * SEPARATE_STEP, dy / length * SEPARATE_STEP
+	-- not farther than needed, or in a dense crowd they would push each other back and forth
+	local far = fully and math.min(SEPARATE_STEP, entry.radius + other.radius + 1 - length) or SEPARATE_STEP
+	dx, dy = dx / length * far, dy / length * far
 
 	-- In a passage there is no free side. The one that is farther from the hero backs away along the passage,
 	-- even towards the next one: that one will back away too, up to the end of the line.
@@ -613,6 +627,11 @@ function BarrelNav:Separate(entry, fully)
 		if (not tight or step.back) and self:IsGround(CellOf(x, y)) and not self:Overlaps(x, y, SLACK, entry.x, entry.y) then
 			entry.unit:SetAbsOrigin(GetGroundPosition(Vector(x, y, 0), entry.unit))
 			entry.x, entry.y, entry.shifted = x, y, true
+			if fully then
+				slides = slides or { count = 0 }
+				slides.count, slides.time = slides.count + 1, now
+				self.slides[entry.index] = slides
+			end
 			return
 		end
 	end
@@ -1376,6 +1395,19 @@ function BarrelNav:Fight(unit, enemy, target)
 		local e = enemy:GetAbsOrigin()
 		self:Order(unit, DOTA_UNIT_ORDER_ATTACK_MOVE, e.x, e.y, false)
 	end
+end
+
+-- The creep is going to do something else, it must not get orders from here any more.
+-- False if it is being let through the others right now.
+function BarrelNav:Release(unit)
+	local index = unit:entindex()
+	if self.squeezed[index] or self.carried[index] then return false end
+	self.led[index] = nil
+	self.fights[index] = nil
+	self.foes[index] = nil
+	self.plugs[index] = nil
+	self:SetAcquisition(unit, true)
+	return true
 end
 
 -- Returns true if the unit is under control. False: nothing in the way, use the usual attack-move.
