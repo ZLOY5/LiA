@@ -4,7 +4,8 @@
 	{
 		// General  
 		// ----------------------------------------------------------------------------------------
-		"BaseClass"              "ability_datadriven"
+		"BaseClass"              "ability_lua"
+		"ScriptFile"             "heroes/SkeletonThief/skeleton_thief_wind_walk.lua"
 		"AbilityBehavior"       "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityUnitDamageType"   "DAMAGE_TYPE_PHYSICAL"
 		"SpellImmunityType"       "SPELL_IMMUNITY_ENEMIES_YES"
@@ -17,159 +18,22 @@
 		"AbilityCooldown"       "15 14 13"
 		"AbilityManaCost"		"40 50 60"
 		
+		"precache"
+		{
+			"particle"	"particles/units/heroes/hero_bounty_hunter/bounty_hunter_windwalk.vpcf"
+			"particle"	"particles/units/heroes/hero_skeletonking/skeletonking_mortalstrike_explosion.vpcf"
+			"particle"	"particles/units/heroes/hero_skeletonking/skeletonking_mortalstrike_b.vpcf"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_bounty_hunter.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_skeletonking.vsndevts"
+		}
+
 		"AbilityValues"
 		{
 			"bonus_movespeed"		"10 20 30"
 			"bonus_damage"			"80 160 240"
+			"cleave_percent"		"50"
+			"cleave_radius"			"150"	// around the target
 			"duration"				"8"
-		}
-
-		"OnSpellStart"
-		{
-			"FireEffect"
-			{
-				"Target"		
-				{
-					"Center"	"CASTER"
-					"Flags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-				"EffectName"		"particles/units/heroes/hero_bounty_hunter/bounty_hunter_windwalk.vpcf"
-				"EffectAttachType"	"attach_origin"
-			}
-
-			"FireSound"
-			{
-				"Target"		
-				{
-					"Center"	"CASTER"
-					"Flags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-				"EffectName"	"Hero_BountyHunter.WindWalk"
-			}
-
-			"ApplyModifier"
-			{
-				"ModifierName" 	"modifier_skeleton_thief_wind_walk"
-				"Target"		
-				{
-					"Center"	"CASTER"
-					"Flags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-				"Duration"		"%duration"
-			}
-		}
-
-		"Modifiers"
-		{
-			"modifier_skeleton_thief_wind_walk"
-			{
-				"IsBuff"			"1"
-				"IsHidden"			"1"
-				"Duration"          "%duration"
-				"EffectName"		"particles/units/heroes/hero_bounty_hunter/bounty_hunter_windwalk.vpcf"
-				"EffectAttachType"	"follow_origin"
-				"Attributes"	"MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				
-				"OnCreated"
-				{
-					"ApplyModifier"
-					{
-						"ModifierName" 	"modifier_invisible"
-						"Target"		
-						{
-							"Center"	"CASTER"
-							"Flags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-						}
-						"Duration"		"%duration"
-					}
-				}
-				
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"      "%bonus_movespeed"
-				}
-				
-				"States"
-				{
-					"MODIFIER_STATE_INVISIBLE"			"MODIFIER_STATE_VALUE_ENABLED"
-					"MODIFIER_STATE_NO_UNIT_COLLISION"	"MODIFIER_STATE_VALUE_ENABLED"
-				}
-				
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName" 	"modifier_invisible"
-						"Target"		
-						{
-							"Center"	"CASTER"
-							"Flags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-						}
-					}
-
-					"RemoveModifier"
-					{
-						"ModifierName" 	"modifier_skeleton_thief_wind_walk"
-						"Target"		
-						{
-							"Center"	"CASTER"
-							"Flags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-						}
-					}
-
-					"Damage"
-					{
-						"Target"	"TARGET"
-						"Type"		"DAMAGE_TYPE_PHYSICAL"
-						"Damage"	"%bonus_damage"
-					}
-
-					"FireEffect"
-					{
-						"EffectName"		"particles/msg_fx/msg_crit.vpcf"
-						"EffectAttachType"	"follow_overhead"
-						"Target"			"TARGET"
-						"ControlPoints"
-						{
-							"01"		"9 %bonus_damage 4"	//pre number post
-							"02"		"1 4 0"					//lifetime digits
-							"03"		"255 0 0"				//color
-						}
-					}
-				}
-
-				"OnAbilityExecuted"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName" 	"modifier_invisible"
-						"Target"		
-						{
-							"Center"	"CASTER"
-							"Flags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-						}
-					}
-
-					"RemoveModifier"
-					{
-						"ModifierName" 	"modifier_skeleton_thief_wind_walk"
-						"Target"		
-						{
-							"Center"	"CASTER"
-							"Flags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-						}
-					}
-				}
-
-				"OnDestroy"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"heroes/SkeletonThief/WindWalk.lua"
-						"Function"		"OnDestroy"
-					}
-				}
-			}
 		}
 	}
 	
@@ -177,7 +41,8 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"              "ability_datadriven"
+		"BaseClass"              "ability_lua"
+		"ScriptFile"             "heroes/SkeletonThief/skeleton_thief_fury.lua"
 		"AbilityBehavior"        "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 		"AbilityTextureName"     "custom/skeleton_thief_fury"
 	
@@ -200,57 +65,6 @@
 		{
 			"bonus_attackspeed"		"150 250 350"
 			"duration"				"2.0 3.0 4.0"
-		}
-		
-		// Casting
-		//-------------------------------------------------------------------------------------------------------------
-		"OnSpellStart"
-		{
-			"ApplyModifier"
-			{
-				"ModifierName"   "modifier_skeleton_thief_fury"
-				"Target"		
-				{
-					"Center"	"CASTER"
-					"Flags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
-				}
-				"Duration"       "%duration"
-			}
-			"RunScript"
-			{
-				"ScriptFile"	"heroes\SkeletonThief\Fury.lua"
-				"Function"		"Purge"
-			}	
-		}
-		
-		// Modifiers
-		//-------------------------------------------------------------------------------------------------------------
-		"Modifiers"
-		{
-			"modifier_skeleton_thief_fury"
-			{
-				"Passive"       "0"
-				"IsHidden"      "0"
-				"Attributes"	"MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"		
-				"EffectName"	"particles/units/heroes/hero_skeletonking/wraith_king_ghosts_ambient.vpcf"
-				"EffectAttachType"	"follow_origin"
-				
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT" "%bonus_attackspeed" 
-					//"MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PHYSICAL"     "1"
-					//"MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_MAGICAL"     "1"
-					//"MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PURE"     "1"
-					//"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"		"100"
-
-				}
-
-				"States"
-				{
-					"MODIFIER_STATE_INVULNERABLE"     "MODIFIER_STATE_VALUE_ENABLED"
-					//"MODIFIER_STATE_MAGIC_IMMUNE"  "MODIFIER_STATE_VALUE_ENABLED"
-				}
-			}
 		}
 	}
 
@@ -279,7 +93,8 @@
 
 	"skeleton_thief_concentration"
 	{
-		"BaseClass"						"ability_datadriven"
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"heroes/SkeletonThief/skeleton_thief_concentration.lua"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitDamageType"  		"DAMAGE_TYPE_PHYSICAL"
@@ -292,86 +107,13 @@
 
 		"AbilityValues"
 		{
-			"crit_mult"				"150 175 200"
-			"crit_chance"			"7 10 13"
-			"crit_chance_cap"		"50"
-		}
-
-		"OnUpgrade"
-		{
-			"RunScript"
-			{
-				"ScriptFile"	"heroes/SkeletonThief/Concentration.lua"
-				"Function"		"OnUpgrade"
-			}
-		}
-
-		"OnOwnerSpawned"
-		{
-			"ApplyModifier"
-			{
-				"ModifierName"	"modifier_skeleton_thief_concentration_chance"
-				"Target" 		"CASTER"
-			}
-		}
-
-		"Modifiers"
-		{
-			"modifier_skeleton_thief_concentration_attack"	
-			{
-				"Passive"	"1"
-				"OnAttackStart"
-				// "%attack_damage" is set to the damage value before mitigation
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"heroes/SkeletonThief/Concentration.lua"
-						"Function"		"OnAttackStart"
-					}
-				}
-			}
-
-			"modifier_skeleton_thief_concentration_chance"	
-			{
-				"IsHidden"	"1"
-				"ThinkInterval"  "1.0"
-				"OnIntervalThink"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"heroes/SkeletonThief/Concentration.lua"
-						"Function"		"Recalculate"
-					}
-				}
-
-				"OnTakeDamage"
-				// "%attack_damage" is set to the damage value after mitigation
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"heroes/SkeletonThief/Concentration.lua"
-						"Function"		"OnTakeDamage"
-					}
-				}
-			}
-
-			"modifier_skeleton_thief_concentration_crit"
-			{
-				"IsHidden"  "1"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" "%crit_mult"
-				}
-
-				"OnAttackLanded"
-				{
-				"RunScript"
-					{
-						"ScriptFile"	"heroes/SkeletonThief/Concentration.lua"
-						"Function"		"OnAttackLanded"
-					}
-				}
-			}
+			"crit_mult"				"200"
+			"crit_chance"			"10"
+			"chance_per_second"		"7 10 13"
+			"crit_chance_cap"		"40 55 70"
+			// When the chance returns to crit_chance: 1 - yes, 0 - no
+			"reset_on_crit"			"1"	// after a critical strike
+			"reset_on_hit"			"0"	// after damage from an attack
 		}
 	}
 
@@ -381,7 +123,13 @@
 		"ScriptFile"       "heroes\SkeletonThief\skeleton_thief_obsession.lua"
 
 		"AbilityBehavior"        "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"  "DAMAGE_TYPE_PHYSICAL"
 		"AbilityTextureName"     "custom/skeleton_thief_obsession"
+
+		"precache"
+		{
+			"particle"	"particles/custom/thief_king/thief_king_obsession.vpcf"
+		}
 		
 		"AbilityType"            "DOTA_ABILITY_TYPE_ULTIMATE"	
 		"MaxLevel"               "3"

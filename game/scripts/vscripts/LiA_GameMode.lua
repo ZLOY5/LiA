@@ -44,6 +44,7 @@ LinkLuaModifier( "modifier_knockback_lia", "abilities/modifiers/modifier_knockba
 LinkLuaModifier( "modifier_archmage_polymorph_lua", "heroes/Archmage/modifier_archmage_polymorph_lua.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_ragnor_model", "heroes/Ragnor/modifier_ragnor_model.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_ragnor_voice", "heroes/Ragnor/modifier_ragnor_voice.lua", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier( "modifier_skeleton_thief_model", "heroes/SkeletonThief/modifier_skeleton_thief_model.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_item_shield_of_death_armor", "items/modifier_item_shield_of_death_armor.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_demonologist_riual_of_summoning_status_effect", "heroes/Demonologist/modifier_demonologist_riual_of_summoning_status_effect.lua", LUA_MODIFIER_MOTION_NONE)
 
@@ -292,6 +293,10 @@ function LiA:OnNPCSpawned( event )
                 stripsLeft = stripsLeft - 1
                 if stripsLeft > 0 then return 0.5 end
             end)
+        end
+
+        if spawnedUnit:GetUnitName() == "npc_dota_hero_skeleton_king" and not spawnedUnit:HasModifier("modifier_skeleton_thief_model") then
+            spawnedUnit:AddNewModifier(spawnedUnit, nil, "modifier_skeleton_thief_model", nil)
         end
 
         if spawnedUnit:GetUnitName() == "npc_dota_hero_pangolier" and not spawnedUnit:HasModifier("modifier_ragnor_model") then

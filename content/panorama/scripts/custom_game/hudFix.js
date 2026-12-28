@@ -214,6 +214,7 @@ function fixHeroInspect(heroInspect) {
 var HEROES_WITHOUT_SETS = {
 	npc_dota_hero_wisp: true, // Golem
 	npc_dota_hero_pangolier: true, // Ice Giant
+	npc_dota_hero_skeleton_king: true, // Thief King
 };
 
 function fixHeroSets(preGame, heroName) {

@@ -7,7 +7,27 @@
 		"Role"		"Pusher"
 		"Rolelevels"	"3"
 		"Complexity"	"1"
-		
+
+		"precache"
+		{
+			"model"		"models/items/wraith_king/frostivus_wraith_king/frostivus_wraith_king_skeleton.vmdl"
+			"soundfile" "soundevents/game_sounds_creeps.vsndevts"
+		}
+
+		// The skeleton model is set by modifier_skeleton_thief_model.
+		// Wraith King's items are invisible because their models and effects are replaced by empty ones (content/models, content/particles)
+		"ModelScale"	"1.4"
+		"HealthBarOffset"	"180"
+
+		// Attack sounds of a melee creep, Wraith King's voice is turned off
+		"SoundSet" "Creep_Good_Melee"
+		"VoiceFile"	""
+		"PickSound"	""
+		"BanSound"	""
+		"HeroSelectSoundEffect"	""
+
+		"DisableWearables"    "1"
+
 		"Ability1" "skeleton_thief_wind_walk"	
 		"Ability2" "skeleton_thief_fury" 		
 		"Ability3" "skeleton_thief_concentration" 
@@ -72,6 +92,6 @@
 		"VisionDaytimeRange" "900"
 		"VisionNighttimeRange" "800" 
 
-		"HasInventory" "1" 
+		"HasInventory" "1" 		
 	}	
 }

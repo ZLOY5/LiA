@@ -21,7 +21,6 @@ end
 function modifier_skeleton_thief_obsession:DeclareFunctions()
 	local funcs = {
 		MODIFIER_EVENT_ON_ATTACK_LANDED,
-		MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
 	}
  
 	return funcs
@@ -40,12 +39,13 @@ function modifier_skeleton_thief_obsession:OnAttackLanded( params )
 					self:SetStackCount(0)
 					ParticleManager:DestroyParticle(self.hero_effect, true)
 					ParticleManager:ReleaseParticleIndex(self.hero_effect)
+					self:DealBonusDamage(hTarget)
 				else
 					self:IncrementStackCount() 
 					if self:GetStackCount() == self.attacks_required then
 						local particle_cast = "particles/custom/thief_king/thief_king_obsession.vpcf"
 						self.hero_effect = ParticleManager:CreateParticle(particle_cast, PATTACH_CUSTOMORIGIN_FOLLOW, self:GetParent())
-						ParticleManager:SetParticleControlEnt(self.hero_effect, 0, self:GetParent(), PATTACH_POINT_FOLLOW, "attach_attack1", self:GetParent():GetAbsOrigin(), true)
+						ParticleManager:SetParticleControlEnt(self.hero_effect, 0, self:GetParent(), PATTACH_POINT_FOLLOW, "attach_attack", self:GetParent():GetAbsOrigin(), true)
 						self.full_stacks = true
 					end
 				end
@@ -54,9 +54,19 @@ function modifier_skeleton_thief_obsession:OnAttackLanded( params )
 	end
 end
 
-function modifier_skeleton_thief_obsession:GetModifierPreAttack_BonusDamage()
-	if self:GetStackCount() == self.attacks_required then
-		return self.bonus_damage
+-- Separate damage, not a part of the attack: critical strikes don't multiply it and it triggers no attack effects
+function modifier_skeleton_thief_obsession:DealBonusDamage( hTarget )
+	if self:GetParent():IsIllusion() then
+		return
 	end
-	return 0
+
+	ApplyDamage(
+	{
+		victim = hTarget,
+		attacker = self:GetParent(),
+		damage = self.bonus_damage,
+		damage_type = self:GetAbility():GetAbilityDamageType(),
+		damage_flags = DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION,
+		ability = self:GetAbility()
+	})
 end

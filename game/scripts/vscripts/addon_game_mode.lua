@@ -80,6 +80,8 @@ function Precache( context )
 		PrecacheResource("particle", "particles/units/heroes/hero_techies/techies_land_mine_explode.vpcf", context)		
 		--Ice Giant
 		PrecacheUnitByNameAsync("npc_lia_ragnor_preview", function(...) end)
+		--Thief King
+		PrecacheUnitByNameAsync("npc_lia_skeleton_thief_preview", function(...) end)
 		--Butcher
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_undying.vsndevts", context)
 

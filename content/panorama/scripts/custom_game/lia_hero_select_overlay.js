@@ -101,6 +101,7 @@ function UpdatePlayer(playerId) {
 var PREVIEW_UNITS = {
 	npc_dota_hero_wisp: "npc_lia_golem_preview",
 	npc_dota_hero_pangolier: "npc_lia_ragnor_preview",
+	npc_dota_hero_skeleton_king: "npc_lia_skeleton_thief_preview",
 };
 var PREVIEW_PANEL_ID = "LiaHeroPreview";
 
@@ -152,6 +153,11 @@ var PORTRAIT_MODELS = {
 		card: { width: 868, height: 945, left: -356, top: -357 },
 		tile: { width: 808, height: 879, left: -331, top: -336 },
 	},
+	npc_dota_hero_skeleton_king: {
+		unit: "npc_lia_skeleton_thief_preview",
+		card: { width: 738, height: 803, left: -315, top: -286 },
+		tile: { width: 687, height: 747, left: -293, top: -269 },
+	},
 };
 var PORTRAIT_MODEL_ID = "LiaPortraitModel";
 
@@ -172,11 +178,13 @@ function UpdatePortraitModel(container, hero, frameName, stockPanels) {
 			antialias: "true",
 			hittest: "false",
 		});
+		scene.liaUnit = model.unit;
 		scene.liaChecks = 0;
 		container.style.overflow = "clip";
 		// The scene background is transparent, so we set the color ourselves
 		container.style.backgroundColor = "gradient( linear, 0% 0%, 0% 100%, from( #1d5a78 ), to( #04141c ) )";
-	} else if (!model && scene) {
+	} else if (scene && (!model || scene.liaUnit !== model.unit)) {
+		// For another hero with a live model a new scene is created at the next check
 		scene.DeleteAsync(0);
 		scene = null;
 	}
