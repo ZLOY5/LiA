@@ -1,0 +1,35 @@
+"DotaItems"  
+{ 
+	"item_lia_orb_of_venom"
+	{
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_lia_orb_of_venom"
+
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"Model"							"models/props_gameplay/red_box.vmdl"
+		"AbilityTextureName"			"item_orb_of_venom"
+
+		"ItemCost"						"180"
+		"ItemShopTags"					"damage"
+		"ItemQuality"					"component"
+		"ItemAliases"					"сфера яда;ся;яд;orb of venom;oov;venom;poison"
+
+		"ItemKillable"					"0"
+		"ItemDroppable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemSellable"					"1"
+		"ItemPurchasable"				"1"
+
+		"precache"
+		{
+			"particle"	"particles/units/heroes/hero_viper/viper_poison_debuff.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"poison_attributes_percentage"		"10"
+			"poison_duration"					"5"
+		}
+	}
+}

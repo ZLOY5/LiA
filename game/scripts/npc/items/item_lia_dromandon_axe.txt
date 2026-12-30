@@ -1,0 +1,72 @@
+"DotaItems"  
+{ 
+	"item_recipe_lia_dromandon_axe"
+	{
+
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"BaseClass"						"item_datadriven"
+
+		"ItemCost"						"750"
+		"ItemShopTags"					"str;agi;int;damage;attack_speed;hard_to_tag"
+
+		"ItemKillable"					"0"
+
+		"ItemRecipe"					"1"
+		"AbilityTextureName"			"recipe"
+		"ItemResult"					"item_lia_dromandon_axe"
+		"ItemRequirements"
+		{
+			"01"						"item_lia_axe;item_lia_thugs_dagger;item_lia_orb_of_venom;item_lia_pantilus_blade;item_lia_huge_axe"
+		}
+	}
+
+	"item_lia_dromandon_axe"
+	{
+
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_lia_dromandon_axe"
+		"ItemCost"						"2250"
+		"ItemKillable"					"0"
+		"ItemDroppable"					"1"
+		"ItemSellable"					"1"
+		"ItemPurchasable"				"1"
+		"ItemQuality"					"epic"
+		"ItemAliases"					"секира дромандон;сд;дромандон;dromandon;dromandon axe;da;cleave"
+		"AbilityTextureName"			"lia_dromandon_axe"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+
+		"AbilityCastRange"				"700"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"20.0"
+		"AbilityManaCost"				"200"
+
+		"precache"
+		{
+			"particle"	"particles/units/heroes/hero_viper/viper_poison_attack.vpcf"
+			"particle"	"particles/units/heroes/hero_viper/viper_poison_debuff.vpcf"
+			"particle"	"particles/units/heroes/hero_alchemist/alchemist_acid_spray.vpcf"
+			"particle"	"particles/custom/items/cleave.vpcf"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_alchemist.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_viper.vsndevts"
+		}
+
+		"AbilityValues"
+		{
+			"bonus_damage"						"60"
+			"bonus_all_stats"					"20"
+			"bonus_attack_speed"				"40"
+			"cleave_percent"					"30"
+			"cleave_start_width"				"150"
+			"cleave_end_width"					"200"
+			"cleave_length"						"200"
+			"poison_attributes_percentage"		"20"
+			"poison_duration"					"5"
+			"spit_radius"						"200"
+			"spit_attributes_percentage"		"150"
+			"projectile_speed"					"700"
+		}
+	}
+}

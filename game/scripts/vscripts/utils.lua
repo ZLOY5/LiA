@@ -363,6 +363,26 @@ function CDOTA_BaseNPC:HasItemInInventory(itemName,bIncludeBackpack,hExcludeItem
 	return false
 end
 
+-- Only one of these items can be carried in the main slots
+local DAMAGE_RETURN_ITEMS = {
+	"item_lia_knight_shield",
+	"item_lia_knight_cuirass",
+	"item_lia_dragon_shield",
+}
+
+function IsDamageReturnItem(itemName)
+	return table.contains(DAMAGE_RETURN_ITEMS, itemName)
+end
+
+function HasDamageReturnItem(hero, hExcludeItem)
+	for _, itemName in ipairs(DAMAGE_RETURN_ITEMS) do
+		if hero:HasItemInInventory(itemName, false, hExcludeItem) then
+			return true
+		end
+	end
+	return false
+end
+
 function CreateToast(data)
 	CustomGameEventManager:Send_ServerToAllClients("lia_create_toast", data)
 end
@@ -390,4 +410,31 @@ function table.contains(t, element)
 		end
 	end
 	return false
+end
+
+-- Strength, agility and intelligence of a hero with all bonuses
+function GetAttributesSum(unit)
+	if not unit:IsHero() then return 0 end
+	return unit:GetStrength() + unit:GetAgility() + unit:GetIntellect(false)
+end
+
+-- Poison of Orb of Venom and Dromandon Axe: magical damage every second, a part of the hero's attributes.
+-- A new application prolongs the poison of the same hero and does not stack with it
+function ApplyItemPoison(caster, target, ability, attributes_percentage, duration)
+	if not caster:IsHero() or caster:IsIllusion() then return end
+	if not target or target:IsNull() or not target:IsAlive() or target.destructable then return end
+	if target:GetTeamNumber() == caster:GetTeamNumber() or target:IsMagicImmune() or target:IsBuilding() then return end
+
+	local modifier = target:FindModifierByNameAndCaster("modifier_item_lia_poison", caster)
+	if modifier then
+		modifier:Prolong(attributes_percentage, duration)
+		modifier:SetDuration(duration + 0.5, true)
+	else
+		-- The poison ends by itself after the last tick, the extra time only keeps that tick from being lost
+		target:AddNewModifier(caster, ability, "modifier_item_lia_poison", {
+			duration = duration + 0.5,
+			attributes_percentage = attributes_percentage,
+			ticks = duration,
+		})
+	end
 end

@@ -1,0 +1,68 @@
+"DotaItems"  
+{ 
+	"item_recipe_lia_helm_of_the_doom_lord"
+	{
+
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"BaseClass"						"item_datadriven"
+
+		"ItemCost"						"700"
+		"ItemShopTags"					"armor;health_pool;int"
+
+		"ItemKillable"					"0"
+
+		"ItemRecipe"					"1"
+		"AbilityTextureName"			"recipe"
+		"ItemResult"					"item_lia_helm_of_the_doom_lord"
+		"ItemRequirements"
+		{
+			"01"						"item_lia_hell_mask;item_lia_dwarf_armor;item_lia_helm;item_lia_helm"
+		}
+	}
+
+	"item_lia_helm_of_the_doom_lord"
+	{
+
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_lia_helm_of_the_doom_lord"
+		"ItemCost"						"2025"
+		"ItemKillable"					"0"
+		"ItemDroppable"					"1"
+		"ItemSellable"					"1"
+		"ItemPurchasable"				"1"
+		"ItemQuality"					"rare"
+		"ItemAliases"					"шлем рокового лорда;шрл;helm of the doom lord;doom;hdl"
+		"AbilityTextureName"			"helm_of_the_overlord"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitTargetFlags"		"DOTA_UNIT_TARGET_FLAG_NOT_ILLUSIONS"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+
+		"AbilityCastRange"				"700"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"30.0"
+		"AbilityManaCost"				"100"
+
+		"precache"
+		{
+			"particle"	"particles/units/heroes/hero_lion/lion_spell_finger_of_death.vpcf"
+			"particle"	"particles/items_fx/black_king_bar_avatar.vpcf"
+			"particle"	"particles/units/heroes/hero_doom_bringer/doom_infernal_blade_impact_e.vpcf"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_lion.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_dragon_knight.vsndevts"
+		}
+
+		"AbilityValues"
+		{
+			"bonus_health"						"300"
+			"bonus_armor"						"24"
+			"bonus_mana_regen"					"0.8"
+			"bonus_intelligence"				"12"
+			"control_health_per_level"			"50"
+			"control_damage_per_level"			"5"
+			"control_armor_per_level"			"1"
+			"control_model_scale"				"1.25"
+		}
+	}
+}

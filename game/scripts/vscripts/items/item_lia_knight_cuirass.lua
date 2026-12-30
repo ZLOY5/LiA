@@ -104,8 +104,7 @@ function modifier_item_lia_knight_cuirass:OnCreated()
 	if IsServer() then
 		local parent = self:GetParent()
 		Timers:CreateTimer(0.01,function()
-			if parent:HasItemInInventory("item_lia_knight_shield",false,self:GetAbility()) 
-			or parent:HasItemInInventory("item_lia_knight_cuirass",false,self:GetAbility()) then
+			if HasDamageReturnItem(parent, self:GetAbility()) then
 				local swapped = false
 				for i=6,8 do
 		            if parent:GetItemInSlot(i) == nil then 

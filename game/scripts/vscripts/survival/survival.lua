@@ -207,9 +207,9 @@ function Survival:OrderFilter(filterTable)
         local item = EntIndexToHScript(filterTable.entindex_ability)
         local hero = EntIndexToHScript(filterTable.units["0"])
         local itemName = item:GetAbilityName()
-        if itemName == "item_lia_knight_shield" or itemName == "item_lia_knight_cuirass" then
+        if IsDamageReturnItem(itemName) then
             if filterTable.entindex_target <= 5 
-            and ( hero:HasItemInInventory("item_lia_knight_shield",false,item) or hero:HasItemInInventory("item_lia_knight_cuirass",false,item) ) then
+            and HasDamageReturnItem(hero, item) then
                 SendErrorMessage(hero:GetPlayerID(), "#lia_hud_error_cant_have_two_items_retdmg")
                 return false
             end
@@ -261,8 +261,8 @@ function Survival:ItemAddFilter(filterTable)
     local item = EntIndexToHScript(filterTable.item_entindex_const)
     local hero = EntIndexToHScript(filterTable.inventory_parent_entindex_const)
     local itemName = item:GetAbilityName()
-    if itemName == "item_lia_knight_shield" or itemName == "item_lia_knight_cuirass" then
-        if hero:HasItemInInventory("item_lia_knight_shield",false) or hero:HasItemInInventory("item_lia_knight_cuirass",false) then
+    if IsDamageReturnItem(itemName) then
+        if HasDamageReturnItem(hero) then
             for i=6,9 do
                 if hero:GetItemInSlot(i) == nil then 
                     filterTable.suggested_slot = i

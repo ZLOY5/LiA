@@ -1,0 +1,68 @@
+"DotaItems"  
+{ 
+	"item_recipe_lia_dragon_shield"
+	{
+
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"BaseClass"						"item_datadriven"
+
+		"ItemCost"						"600"
+		"ItemShopTags"					"damage;armor;health_pool;hard_to_tag"
+
+		"ItemKillable"					"0"
+
+		"ItemRecipe"					"1"
+		"AbilityTextureName"			"recipe"
+		"ItemResult"					"item_lia_dragon_shield"
+		"ItemRequirements"
+		{
+			"01"						"item_lia_fire_rod;item_lia_knight_shield"
+		}
+	}
+
+	"item_lia_dragon_shield"
+	{
+
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_lia_dragon_shield"
+		"ItemCost"						"2235"
+		"ItemKillable"					"0"
+		"ItemDroppable"					"1"
+		"ItemSellable"					"1"
+		"ItemPurchasable"				"1"
+		"ItemQuality"					"rare"
+		"ItemAliases"					"драконий щит;дщ;dragon shield;ds"
+		"AbilityTextureName"			"lia_dragon_shield"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+
+		"AbilityCooldown"				"24.0"
+		"AbilityManaCost"				"425"
+
+		"precache"
+		{
+			"particle"	"particles/units/heroes/hero_phoenix/phoenix_base_attack.vpcf"
+			"particle"	"particles/units/heroes/hero_ember_spirit/ember_spirit_flameguard.vpcf"
+			"particle"	"particles/units/heroes/hero_dragon_knight/dragon_knight_breathe_fire.vpcf"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_dragon_knight.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_ember_spirit.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_jakiro.vsndevts"
+		}
+
+		"AbilityValues"
+		{
+			"bonus_damage"						"75"
+			"bonus_health"						"400"
+			"bonus_mana"						"400"
+			"bonus_armor"						"20"
+			"radius"							"180"
+			"damage_return"						"25"
+			"scales_duration"					"5"
+			"scales_damage_percentage"			"20"
+			"wave_damage"						"600"
+			"wave_radius"						"630"
+			"wave_speed"						"470"
+		}
+	}
+}

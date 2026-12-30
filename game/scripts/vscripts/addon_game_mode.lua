@@ -184,6 +184,7 @@ function Precache( context )
 		--Helm of the Doom Lord
 		PrecacheResource("particle", "particles/units/heroes/hero_lion/lion_spell_finger_of_death.vpcf", context)
 		PrecacheResource("particle", "particles/items_fx/black_king_bar_avatar.vpcf", context)
+		PrecacheResource("particle", "particles/units/heroes/hero_doom_bringer/doom_infernal_blade_impact_e.vpcf", context)
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_lion.vsndevts", context)
 		--Посох Света
 		PrecacheResource("particle", "particles/units/heroes/hero_omniknight/omniknight_purification_light_b.vpcf", context)

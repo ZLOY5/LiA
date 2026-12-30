@@ -1,0 +1,41 @@
+"DotaItems"  
+{ 
+	"item_lia_brooch_of_evasion"
+	{
+		"BaseClass"						"item_datadriven"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"Model"							"models/props_gameplay/red_box.vmdl"
+		"AbilityTextureName"			"lia_brooch_of_evasion"
+
+		"ItemCost"						"125"
+		"ItemShopTags"					"evasion"
+		"ItemQuality"					"component"
+		"ItemAliases"					"брошь уворота;бу;уворот;brooch of evasion;boe;evasion"
+
+		"ItemKillable"					"0"
+		"ItemDroppable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemSellable"					"1"
+		"ItemPurchasable"				"1"
+
+		"AbilityValues"
+		{
+			"evasion_percent"			"10"
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_lia_brooch_of_evasion"
+			{
+				"Passive"					"1"
+				"IsHidden"					"1"
+				"Attributes"				"MODIFIER_ATTRIBUTE_MULTIPLE"
+				"AllowIllusionDuplicate"	"1"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_EVASION_CONSTANT"	"%evasion_percent"
+				}
+			}
+		}
+	}
+}

@@ -90,6 +90,7 @@ end
 function modifier_item_lia_huge_axe_cleave:GetModifierProcAttack_Feedback(params)
 	if IsServer() then
 		if self.parent:HasModifier("modifier_item_lia_blood_moon_cleave") then return end
+		if self.parent:HasModifier("modifier_item_lia_dromandon_axe") then return end
 		local damage = params.damage * self.damage_percent / 100
 
 		DoCleaveAttack_IgnorePhysicalArmor(self.parent,	params.target, self.ability, damage, self.radius_start, self.radius_end, self.radius_dist, "particles/custom/items/cleave.vpcf")
