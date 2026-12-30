@@ -265,6 +265,9 @@
 		"npc_dota_hero_ogre_magi"	"Ogre Commander"
 		"npc_dota_hero_witch_doctor"	"Voodoo Shaman"
 		"npc_dota_hero_skywrath_mage"	"Keeper of Secrets"
+		"npc_dota_hero_tiny"	"Stone Giant"
+		"npc_dota_hero_lone_druid"	"Arch Druid"
+		"npc_dota_hero_enigma"	"Energy Manipulator"
 		"npc_dota_hero_elder_titan"	"Tauren Chieftain"	
 		"npc_dota_hero_phantom_assassin"	"Valkyrie"
 		"npc_dota_hero_axe"	"Orc Chieftain"
@@ -2710,6 +2713,100 @@
 
 		"DOTA_Tooltip_modifier_keeper_of_secrets_arcane_orb"	"Orb of Arcane Magic"
 		"DOTA_Tooltip_modifier_keeper_of_secrets_arcane_orb_Description"	"Intelligence is increased by %dMODIFIER_PROPERTY_STATS_INTELLECT_BONUS%."
+
+		"DOTA_Tooltip_ability_stone_giant_power_dash"	"Power Dash"
+		"DOTA_Tooltip_ability_stone_giant_power_dash_Description"	"Stone Giant dashes to the chosen point. All enemies near his path are stunned and take damage that depends on his armor and attack. Only walls stop the dash."
+		"DOTA_Tooltip_ability_stone_giant_power_dash_base_damage"	"BASE DAMAGE:"
+		"DOTA_Tooltip_ability_stone_giant_power_dash_armor_damage_percent"	"%DAMAGE FROM ARMOR:"
+		"DOTA_Tooltip_ability_stone_giant_power_dash_attack_damage_percent"	"%DAMAGE FROM ATTACK:"
+		"DOTA_Tooltip_ability_stone_giant_power_dash_stun_duration"	"STUN:"
+
+		"DOTA_Tooltip_ability_stone_giant_stone_rage"	"Stone Rage"
+		"DOTA_Tooltip_ability_stone_giant_stone_rage_Description"	"For %rage_duration% sec. Stone Giant loses control of himself: he stands still and hits those who are near. At the end, even if he has died, a part of the damage taken during this time is returned to all enemies in a %radius% radius. After that the armor of the surviving giant is increased for %armor_duration% sec."
+		"DOTA_Tooltip_ability_stone_giant_stone_rage_base_damage"	"BASE DAMAGE:"
+		"DOTA_Tooltip_ability_stone_giant_stone_rage_stored_damage_percent"	"%RETURNED DAMAGE:"
+		"DOTA_Tooltip_ability_stone_giant_stone_rage_bonus_armor"	"ARMOR BONUS:"
+
+		"DOTA_Tooltip_modifier_stone_giant_stone_rage"	"Stone Rage"
+		"DOTA_Tooltip_modifier_stone_giant_stone_rage_Description"	"Obeys no orders and stores the damage taken. Will deal %dMODIFIER_PROPERTY_TOOLTIP% damage at the end."
+
+		"DOTA_Tooltip_modifier_stone_giant_stone_rage_armor"	"Stone Rage"
+		"DOTA_Tooltip_modifier_stone_giant_stone_rage_armor_Description"	"Armor is increased by %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS%."
+
+		"DOTA_Tooltip_ability_stone_giant_giant_endurance"	"Giant Endurance"
+		"DOTA_Tooltip_ability_stone_giant_giant_endurance_Description"	"Every hit that Stone Giant takes may increase his attack and armor for a while. The bonuses stack."
+		"DOTA_Tooltip_ability_stone_giant_giant_endurance_chance"	"%CHANCE:"
+		"DOTA_Tooltip_ability_stone_giant_giant_endurance_bonus_damage"	"ATTACK BONUS:"
+		"DOTA_Tooltip_ability_stone_giant_giant_endurance_bonus_armor"	"ARMOR BONUS:"
+		"DOTA_Tooltip_ability_stone_giant_giant_endurance_duration"	"DURATION:"
+
+		"DOTA_Tooltip_modifier_stone_giant_giant_endurance_buff"	"Giant Endurance"
+		"DOTA_Tooltip_modifier_stone_giant_giant_endurance_buff_Description"	"Attack is increased by %dMODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE%, armor by %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS%."
+
+		"DOTA_Tooltip_ability_stone_giant_magic_protection"	"Magic Protection"
+		"DOTA_Tooltip_ability_stone_giant_magic_protection_Description"	"Stone Giant takes less magic damage. If an enemy casts a spell on him or within %reaction_radius% of him, a wave of stones flies at that enemy and damages everyone on its way. A spell aimed at the giant himself does not affect him then."
+		"DOTA_Tooltip_ability_stone_giant_magic_protection_damage"	"DAMAGE:"
+		"DOTA_Tooltip_ability_stone_giant_magic_protection_magic_resistance"	"%MAGIC RESISTANCE:"
+
+		"DOTA_Tooltip_ability_arch_druid_natures_retribution"	"Nature's Retribution"
+		"DOTA_Tooltip_ability_arch_druid_natures_retribution_Description"	"Every second Arch Druid spends %mana_percent%%% of his maximum mana and restores the same amount of health, plus the base heal, to himself and all allies in a %radius% radius. Enemies nearby take damage equal to a part of this heal. Works while there is mana."
+		"DOTA_Tooltip_ability_arch_druid_natures_retribution_base_heal"	"BASE HEAL:"
+		"DOTA_Tooltip_ability_arch_druid_natures_retribution_damage_percent"	"%DAMAGE FROM HEAL:"
+		"DOTA_Tooltip_ability_arch_druid_natures_retribution_radius"	"RADIUS:"
+		"DOTA_Tooltip_ability_arch_druid_natures_retribution_duration"	"DURATION:"
+
+		"DOTA_Tooltip_modifier_arch_druid_natures_retribution"	"Nature's Retribution"
+		"DOTA_Tooltip_modifier_arch_druid_natures_retribution_Description"	"Spends mana every second, heals allies nearby and hurts enemies."
+
+		"DOTA_Tooltip_ability_arch_druid_natural_bulwark"	"Natural Bulwark"
+		"DOTA_Tooltip_ability_arch_druid_natural_bulwark_Description"	"Any damage to the chosen ally or the hero himself is limited to %damage_limit% per hit, and the target restores health every second. Does not save from a hit that takes all the remaining health."
+		"DOTA_Tooltip_ability_arch_druid_natural_bulwark_heal"	"HEAL PER SECOND:"
+		"DOTA_Tooltip_ability_arch_druid_natural_bulwark_duration"	"DURATION:"
+
+		"DOTA_Tooltip_modifier_arch_druid_natural_bulwark"	"Natural Bulwark"
+		"DOTA_Tooltip_modifier_arch_druid_natural_bulwark_Description"	"Damage per hit is no more than %dMODIFIER_PROPERTY_TOOLTIP%. Health is restored every second."
+
+		"DOTA_Tooltip_ability_arch_druid_grove_patronage"	"Patronage of the Grove"
+		"DOTA_Tooltip_ability_arch_druid_grove_patronage_Description"	"A part of the damage taken returns to Arch Druid as mana."
+		"DOTA_Tooltip_ability_arch_druid_grove_patronage_mana_percent"	"%MANA FROM DAMAGE:"
+
+		"DOTA_Tooltip_ability_arch_druid_renewal"	"Renewal"
+		"DOTA_Tooltip_ability_arch_druid_renewal_Description"	"Arch Druid draws on the powers of nature: every second he restores a part of his missing health and deals damage to enemies in a %radius% radius, which also depends on the missing health. The worse the hero is wounded, the stronger the effect."
+		"DOTA_Tooltip_ability_arch_druid_renewal_damage_percent"	"%DAMAGE FROM MISSING HEALTH:"
+		"DOTA_Tooltip_ability_arch_druid_renewal_heal_percent"	"%HEAL FROM MISSING HEALTH:"
+		"DOTA_Tooltip_ability_arch_druid_renewal_duration"	"DURATION:"
+
+		"DOTA_Tooltip_modifier_arch_druid_renewal"	"Renewal"
+		"DOTA_Tooltip_modifier_arch_druid_renewal_Description"	"Restores a part of the missing health every second and hurts enemies nearby."
+
+		"DOTA_Tooltip_ability_energy_manipulator_energy_vortex"	"Energy Vortex"
+		"DOTA_Tooltip_ability_energy_manipulator_energy_vortex_Description"	"Energy Manipulator creates a vortex that spins enemies for %duration% sec., pulls them to the center and deals damage. Caught enemies cannot leave, but they can attack and cast spells."
+		"DOTA_Tooltip_ability_energy_manipulator_energy_vortex_damage"	"TOTAL DAMAGE:"
+		"DOTA_Tooltip_ability_energy_manipulator_energy_vortex_radius"	"RADIUS:"
+		"DOTA_Tooltip_ability_energy_manipulator_energy_vortex_scepter_description"	"Increases damage and radius and reduces cooldown, but also increases manacost."
+
+		"DOTA_Tooltip_modifier_energy_manipulator_energy_vortex"	"Energy Vortex"
+		"DOTA_Tooltip_modifier_energy_manipulator_energy_vortex_Description"	"Pulled to the center of the vortex, cannot leave."
+
+		"DOTA_Tooltip_ability_energy_manipulator_reality_distortion"	"Reality Distortion"
+		"DOTA_Tooltip_ability_energy_manipulator_reality_distortion_Description"	"Creates a hole in space at the chosen point. Enemies who get into it disappear, and %duration% sec. after it was created all of them appear next to the hero and take damage. Does not work on megabosses."
+		"DOTA_Tooltip_ability_energy_manipulator_reality_distortion_damage"	"DAMAGE:"
+		"DOTA_Tooltip_ability_energy_manipulator_reality_distortion_max_units"	"MAXIMUM ENEMIES:"
+		"DOTA_Tooltip_ability_energy_manipulator_reality_distortion_radius"	"RADIUS:"
+		"DOTA_Tooltip_ability_energy_manipulator_reality_distortion_scepter_description"	"Doubles damage and increases the number of enemies, but also doubles manacost."
+
+		"DOTA_Tooltip_modifier_energy_manipulator_reality_distortion"	"Reality Distortion"
+		"DOTA_Tooltip_modifier_energy_manipulator_reality_distortion_Description"	"This unit is in another space."
+
+		"DOTA_Tooltip_ability_energy_manipulator_genius"	"Genius"
+		"DOTA_Tooltip_ability_energy_manipulator_genius_Description"	"When Energy Manipulator loses mana, he has a chance to get it back, sometimes even more than he lost. Works at most once per second."
+		"DOTA_Tooltip_ability_energy_manipulator_genius_chance"	"%CHANCE:"
+		"DOTA_Tooltip_ability_energy_manipulator_genius_mana_return_percent"	"%LOST MANA RETURNED:"
+
+		"DOTA_Tooltip_ability_energy_manipulator_energy_burst"	"Energy Burst"
+		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_Description"	"Channeled. Every second Energy Manipulator releases a wave of energy at the chosen point that damages all enemies in a %radius% radius. He pays mana for each wave and stops when he runs out of it."
+		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_damage"	"WAVE DAMAGE:"
+		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_radius"	"RADIUS:"
 
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"Giant Leap"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"Ice Giant leaps up and crashes down, damaging all enemies in a %radius% radius and knocking them back. An enemy under Frost Mark is tossed into the air with him and takes double damage."

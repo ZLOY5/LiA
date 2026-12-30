@@ -1,0 +1,130 @@
+"DotaAbilities"
+{
+	"arch_druid_natures_retribution"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/ArchDruid/arch_druid_natures_retribution.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"enchantress_natures_attendants"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"1"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastPoint"			"0.1"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
+
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_lone_druid.vsndevts"
+			"particle"					"particles/units/heroes/hero_furion/furion_sprout_healing_aoe.vpcf"
+		}
+
+		"AbilityCooldown"			"12"
+		"AbilityManaCost"			"0"
+
+		"AbilityValues"
+		{
+			"radius"					"200 225 250"
+			"mana_percent"				"15"
+			"base_heal"					"25 50 75"
+			"damage_percent"			"30 50 70"
+			"duration"					"5"
+		}
+	}
+
+	"arch_druid_natural_bulwark"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/ArchDruid/arch_druid_natural_bulwark.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_YES"
+		"AbilityCastRange"			"700"
+		"AbilityTextureName"		"treant_living_armor"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastPoint"			"0.1"
+		"AbilityCastAnimation"		"ACT_DOTA_OVERRIDE_ABILITY_2"
+
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_treant.vsndevts"
+			"particle"					"particles/units/heroes/hero_treant/treant_livingarmor.vpcf"
+		}
+
+		"AbilityCooldown"			"18 16 14"
+		"AbilityManaCost"			"50 100 150"
+
+		"AbilityValues"
+		{
+			"damage_limit"				"50"
+			"heal"						"25 35 45"
+			"duration"					"8"
+		}
+	}
+
+	"arch_druid_grove_patronage"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/ArchDruid/arch_druid_grove_patronage.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"		"furion_spirit_of_the_forest"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityValues"
+		{
+			"mana_percent"				"10 20 30"
+		}
+	}
+
+	"arch_druid_renewal"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/ArchDruid/arch_druid_renewal.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"treant_super_bloom"
+
+		"AbilityType"				"DOTA_ABILITY_TYPE_ULTIMATE"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"5"
+		"LevelsBetweenUpgrades"		"4"
+
+		"AbilityCastPoint"			"0.1"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_4"
+
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_lone_druid.vsndevts"
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_treant.vsndevts"
+			"particle"					"particles/units/heroes/hero_treant/treant_livingarmor.vpcf"
+			"particle"					"particles/units/heroes/hero_furion/furion_sprout_healing_aoe_burst.vpcf"
+		}
+
+		"AbilityCooldown"			"120 110 100"
+		"AbilityManaCost"			"225 250 275"
+
+		"AbilityValues"
+		{
+			"radius"					"450"
+			"damage_percent"			"10 15 20"
+			"heal_percent"				"20 25 30"
+			"duration"					"3"
+		}
+	}
+}

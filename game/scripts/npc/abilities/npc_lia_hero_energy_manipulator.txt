@@ -1,0 +1,173 @@
+"DotaAbilities"
+{
+	"energy_manipulator_energy_vortex"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/EnergyManipulator/energy_manipulator_energy_vortex.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"dark_seer_vacuum"
+
+		"HasScepterUpgrade"			"1"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"1"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastRange"			"600"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_dark_seer.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_enigma.vsndevts"
+			"particle"	"particles/units/heroes/hero_dark_seer/dark_seer_vacuum.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"					"22"
+				"special_bonus_scepter"	"-3"
+			}
+			"AbilityManaCost"
+			{
+				"value"					"150 200 250"
+				"special_bonus_scepter"	"+50"
+			}
+			"damage"
+			{
+				"value"					"60 160 260"
+				"special_bonus_scepter"	"+100"
+			}
+			"radius"
+			{
+				"value"					"125 150 175"
+				"special_bonus_scepter"	"+25"
+			}
+			"duration"					"2"
+			"damage_hits"				"4"
+			"spin_speed"				"200"
+		}
+	}
+
+	"energy_manipulator_reality_distortion"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/EnergyManipulator/energy_manipulator_reality_distortion.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+		"AbilityTextureName"		"enigma_black_hole"
+
+		"HasScepterUpgrade"			"1"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastRange"			"650 675 700"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_2"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_enigma.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_void_spirit.vsndevts"
+			"particle"	"particles/units/heroes/hero_enigma/enigma_midnight_pulse.vpcf"
+			"particle"	"particles/custom/energy_manipulator/energy_manipulator_distortion_blink.vpcf"
+		}
+
+		"AbilityCooldown"			"22"
+
+		"AbilityValues"
+		{
+			"AbilityManaCost"
+			{
+				"value"					"100 125 150"
+				"special_bonus_scepter"	"+100 +125 +150"
+			}
+			"damage"
+			{
+				"value"					"60 120 180"
+				"special_bonus_scepter"	"+60 +120 +180"
+			}
+			"max_units"
+			{
+				"value"					"6 8 10"
+				"special_bonus_scepter"	"+4"
+			}
+			"duration"					"5"
+			"radius"					"125"
+			"exit_distance"				"100"
+		}
+	}
+
+	"energy_manipulator_genius"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/EnergyManipulator/energy_manipulator_genius.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"		"enigma_malefice"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"precache"
+		{
+			"particle"	"particles/units/heroes/hero_obsidian_destroyer/obsidian_destroyer_essence_effect.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"chance"					"10 15 20"
+			"mana_return_percent"		"100 150 200"
+			"check_interval"			"1"
+		}
+	}
+
+	"energy_manipulator_energy_burst"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/EnergyManipulator/energy_manipulator_energy_burst.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"enigma_midnight_pulse"
+
+		"AbilityType"				"DOTA_ABILITY_TYPE_ULTIMATE"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"5"
+		"LevelsBetweenUpgrades"		"4"
+
+		"AbilityCastRange"			"500"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_4"
+		"AbilityChannelTime"		"10"
+		"AbilityCooldown"			"1"
+		"AbilityManaCost"			"50 75 100"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_enigma.vsndevts"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_void_spirit.vsndevts"
+			"particle"	"particles/units/heroes/hero_enigma/enigma_midnight_pulse.vpcf"
+			"particle"	"particles/units/heroes/hero_void_spirit/pulse/void_spirit_pulse.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"damage"					"50 75 100"
+			"radius"					"300"
+			"wave_interval"				"1"
+		}
+	}
+}

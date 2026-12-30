@@ -1,0 +1,135 @@
+"DotaAbilities"
+{
+	"stone_giant_power_dash"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/StoneGiant/stone_giant_power_dash.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_YES_STRONG"
+		"AbilityTextureName"		"tiny_toss"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"1"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastRange"			"600"
+		"AbilityCastPoint"			"0.1"
+		"AbilityCooldown"			"15 13 11"
+		"AbilityManaCost"			"50 65 80"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_tiny.vsndevts"
+			"particle"	"particles/units/heroes/hero_tiny/tiny_craggy_hit.vpcf"
+			"particle"	"particles/units/heroes/hero_tiny/tiny_toss_impact.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"base_damage"			"40 80 120"
+			"armor_damage_percent"	"200 275 350"
+			"attack_damage_percent"	"30 40 50"
+			"stun_duration"			"1 1.5 2"
+			"dash_radius"			"200"
+			"dash_speed"			"667"
+		}
+	}
+
+	"stone_giant_stone_rage"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/StoneGiant/stone_giant_stone_rage.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_PURE"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+		"AbilityTextureName"		"tiny_avalanche"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastPoint"			"0.1"
+		"AbilityCastAnimation"		"ACT_TINY_AVALANCHE"
+		"AbilityCooldown"			"22 20 18"
+		"AbilityManaCost"			"60 90 120"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_tiny.vsndevts"
+			"particle"	"particles/units/heroes/hero_tiny/tiny_transform.vpcf"
+			"particle"	"particles/units/heroes/hero_elder_titan/elder_titan_echo_stomp.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"base_damage"			"75 150 225"
+			"stored_damage_percent"	"30 40 50"
+			"bonus_armor"			"20 30 40"
+			"armor_duration"		"10"
+			"rage_duration"			"4.5"
+			"radius"				"275"
+		}
+	}
+
+	"stone_giant_giant_endurance"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/StoneGiant/stone_giant_giant_endurance.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"		"tiny_craggy_exterior"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityValues"
+		{
+			"chance"				"25"
+			"bonus_damage"			"2 4 6"
+			"bonus_armor"			"1 2 3"
+			"duration"				"5 6 7"
+		}
+	}
+
+	"stone_giant_magic_protection"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/StoneGiant/stone_giant_magic_protection.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"tiny_grow"
+
+		"AbilityType"				"DOTA_ABILITY_TYPE_ULTIMATE"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"5"
+		"LevelsBetweenUpgrades"		"4"
+
+		"AbilityCooldown"			"20 16 12"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_tiny.vsndevts"
+			"particle"	"particles/units/heroes/hero_tiny/tiny_avalanche_projectile.vpcf"
+			"particle"	"particles/units/heroes/hero_tiny/tiny_craggy_hit.vpcf"
+			"particle"	"particles/items3_fx/lotus_orb_reflect.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"damage"				"150 225 300"
+			"magic_resistance"		"30 40 50"
+			"reaction_radius"		"750"
+			"wave_delay"			"0.8"
+			"wave_distance"			"750"
+			"wave_radius"			"250"
+			"wave_speed"			"650"
+		}
+	}
+}
