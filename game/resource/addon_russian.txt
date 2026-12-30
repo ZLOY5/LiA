@@ -5,6 +5,7 @@
 	{		
 		"DOTA_GameMode_15"				"Жизнь на Арене"
 		"addon_game_name"			"Жизнь на Арене"
+		"DOTA_SUBSHOP_SECRETSHOP"	"Призыв"
 
 		"DOTA_StatTooltip_StrengthBonus"	"- Каждое очко увеличивает здоровье на 8\n- Каждое очко увеличивает реген здоровья на 0,05\n"
 		"DOTA_StatTooltip_AgilityBonus"	"- Каждые 6 очков увеличивают броню на 1\n- Каждое очко увеличивает скорость атаки на 1\n"
@@ -19,6 +20,7 @@
 
 		"lia_wave_num"	"Волна №"
 		"dota_hud_error_tutorial_shop_not_in_range" "Лавку нельзя использовать во время боя"
+		"lia_hud_error_cant_control_unit"	"Этого юнита нельзя подчинить"
 		"lia_hud_error_cant_have_two_items_retdmg" "Нельзя носить более одного артефакта, возвращающего урон"
 		"lia_hud_error_cant_force_round"	"Вы не можете начать новый раунд прямо сейчас"
 		"lia_hud_error_item_lia_staff_of_illusions_megaboss"	"Нельзя использовать способность на мегабоссах"
@@ -255,6 +257,8 @@
 		"npc_dota_hero_wisp"	"Голем"
 		"npc_dota_hero_pangolier"	"Ледяной Гигант"
 		"npc_dota_hero_ogre_magi"	"Командир Огров"
+		"npc_dota_hero_witch_doctor"	"Шаман Вуду"
+		"npc_dota_hero_skywrath_mage"	"Хранитель Тайн"
 		"npc_dota_hero_elder_titan"	"Вождь Минотавров"	
 		"npc_dota_hero_phantom_assassin"	"Валькирия"
 		"npc_dota_hero_axe"	"Вождь Орков"
@@ -2611,6 +2615,82 @@
 		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally"	"Боевое Единство"
 		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally_Description"	"Командир Огров берёт на себя часть урона."
 
+		"DOTA_Tooltip_ability_voodoo_shaman_curse"	"Проклятье Вуду"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_Description"	"Проклинает всех врагов в радиусе %radius%. Любой урон по проклятому врагу наносит ему дополнительный магический урон. С каждым разом дополнительный урон растёт и становится больше начального в %max_steps% раз. Когда проклятье заканчивается, враги, у которых осталось не больше %execute_percent%%% здоровья, умирают (герои — %execute_percent_hero%%%, мегабоссы — %execute_percent_megaboss%%%)."
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_step_damage"	"НАЧАЛЬНЫЙ УРОН:"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_damage_limit"	"ПРЕДЕЛ ДОП. УРОНА НА ВСЕХ:"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_duration"	"ДЛИТЕЛЬНОСТЬ:"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_scepter_description"	"Увеличивает дополнительный урон и его предел, но также увеличивает затраты маны."
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_curse"	"Проклятье Вуду"
+		"DOTA_Tooltip_modifier_voodoo_shaman_curse_Description"	"Любой полученный урон наносит всё больше дополнительного урона. Если к концу проклятья останется слишком мало здоровья, цель умрёт."
+
+		"npc_lia_voodoo_shaman_totem"	"Тотем Смерти"
+		"npc_lia_voodoo_shaman_doll"	"Кукла Вуду"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem"	"Тотем Смерти"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_Description"	"Ставит неподвижный тотем, невосприимчивый к магии, который атакует врагов. Число тотемов не ограничено. При установке тотем получает +%bonus_damage% к урону и +%bonus_attack_speed% к скорости атаки за каждый тотем героя в радиусе %bonus_radius% от Шамана Вуду, включая новый."
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_totem_damage"	"УРОН ТОТЕМА:"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_totem_attack_time"	"ВРЕМЯ МЕЖДУ АТАКАМИ:"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_totem_health"	"ЗДОРОВЬЕ ТОТЕМА:"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_duration"	"ВРЕМЯ ЖИЗНИ ТОТЕМА:"
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_death_totem"	"Тотем Смерти"
+		"DOTA_Tooltip_modifier_voodoo_shaman_death_totem_Description"	"Урон от атаки увеличен на %dMODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE%, скорость атаки — на %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%."
+
+		"DOTA_Tooltip_ability_voodoo_shaman_doll"	"Кукла Вуду"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_Description"	"Ставит куклу и привязывает к ней всех врагов в радиусе %radius%. Куклу можно атаковать: часть любого урона по ней получает каждый привязанный враг в виде магического урона. Привязанных врагов тянет к месту, где их привязали, а если они отошли от него дальше %leash_distance%, тянет намного сильнее. Уничтожить куклу нельзя."
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_shared_percent"	"%ПЕРЕДАВАЕМЫЙ УРОН:"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_duration"	"ДЛИТЕЛЬНОСТЬ:"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_Note0"	"Нельзя применить, если в выбранной области нет врагов."
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_Note1"	"Кукла исчезает, когда все привязанные к ней враги мертвы."
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_doll_bound"	"Кукла Вуду"
+		"DOTA_Tooltip_modifier_voodoo_shaman_doll_bound_Description"	"Получает часть урона, нанесённого кукле. Тянет к месту привязки."
+
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death"	"Круг Смерти"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_Description"	"Прерываемая. Шаман Вуду становится невидимым и окружает себя кругом «Тотемов Смерти». Уровень тотемов равен уровню этой способности. Когда применение заканчивается, тотемы исчезают."
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_totem_count"	"ТОТЕМОВ:"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_circle_radius"	"РАДИУС КРУГА:"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_scepter_description"	"Увеличивает количество тотемов, но также увеличивает затраты маны."
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_circle_of_death"	"Круг Смерти"
+		"DOTA_Tooltip_modifier_voodoo_shaman_circle_of_death_Description"	"Невидим, пока применяет способность."
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows"	"Магические стрелы"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_Description"	"Хранитель Тайн одну за другой выпускает во врага магические стрелы, которые ранят всех на пути к цели. За каждые %orbs_per_arrow% накопленных сфер добавляется ещё одна стрела."
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_damage"	"УРОН СТРЕЛЫ:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_arrows"	"СТРЕЛ:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_scepter_description"	"Увеличивает урон и снижает перезарядку, но также увеличивает затраты маны."
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier"	"Таинственный барьер"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_Description"	"Создаёт стену, через которую никто не может пройти, даже союзники. Она отбрасывает всех, кто к ней подошёл, а врагам наносит урон, зависящий от интеллекта героя. За каждого отброшенного врага Хранитель Тайн получает сферу."
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_intellect_damage"	"МНОЖИТЕЛЬ ИНТЕЛЛЕКТА:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_duration"	"ДЛИТЕЛЬНОСТЬ:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_barrier_length"	"ДЛИНА СТЕНЫ:"
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability"	"Уязвимость гения"
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability_Description"	"Враги в радиусе %radius% от цели теряют часть сопротивления магии. На саму цель не действует. Целью может быть враг, союзник или сам герой."
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability_magic_resistance_reduction"	"%СНИЖЕНИЕ СОПРОТИВЛЕНИЯ МАГИИ:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability_duration"	"ДЛИТЕЛЬНОСТЬ:"
+
+		"DOTA_Tooltip_modifier_keeper_of_secrets_genius_vulnerability"	"Уязвимость гения"
+		"DOTA_Tooltip_modifier_keeper_of_secrets_genius_vulnerability_Description"	"Сопротивление магии изменено на %dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%%."
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst"	"Вспышка магии"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst_Description"	"Хранитель Тайн сжигает все накопленные сферы, и через %delay% сек. в указанном месте происходит всплеск магии, который наносит урон всем врагам в радиусе %radius%. Чем больше было сфер, тем сильнее урон."
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst_base_damage"	"БАЗОВЫЙ УРОН:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst_damage_per_orb"	"УРОН ЗА СФЕРУ:"
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb"	"Сфера тайной магии"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_Description"	"Применяя «Магические стрелы», «Таинственный барьер» и «Уязвимость гения», Хранитель Тайн накапливает сферы тайной магии. Они увеличивают его интеллект и усиливают заклинания."
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_max_orbs"	"МАКСИМУМ СФЕР:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_orb_duration"	"ДЛИТЕЛЬНОСТЬ СФЕРЫ:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_intellect_per_orb"	"ИНТЕЛЛЕКТ ЗА СФЕРУ:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_scepter_description"	"Добавляет 15 сфер сверх максимума, которые не сгорают."
+
+		"DOTA_Tooltip_modifier_keeper_of_secrets_arcane_orb"	"Сфера тайной магии"
+		"DOTA_Tooltip_modifier_keeper_of_secrets_arcane_orb_Description"	"Интеллект увеличен на %dMODIFIER_PROPERTY_STATS_INTELLECT_BONUS%."
+
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"Гигантский Прыжок"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"Ледяной Гигант подпрыгивает и обрушивается на землю, нанося урон всем врагам в радиусе %radius% и отбрасывая их. Враг под «Морозной Меткой» взлетает вместе с ним и получает двойной урон."
 		"DOTA_Tooltip_ability_ragnor_giant_leap_land_damage"	"УРОН:"
@@ -2966,6 +3046,7 @@
 		"DOTA_Tooltip_Ability_item_recipe_lia_sword_of_solidarity"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_huge_axe"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_blood_moon"	"Рецепт"
+		"DOTA_Tooltip_Ability_item_recipe_lia_dromandon_axe"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_hell_gloves"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_runed_gloves"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_pantilus_blade"	"Рецепт"
@@ -2973,6 +3054,8 @@
 		"DOTA_Tooltip_Ability_item_recipe_lia_blood_blade"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_knight_shield"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_knight_cuirass"	"Рецепт"
+		"DOTA_Tooltip_Ability_item_recipe_lia_dragon_shield"	"Рецепт"
+		"DOTA_Tooltip_Ability_item_recipe_lia_helm_of_the_doom_lord"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_dwarf_armor"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_shield_of_endurance"	"Рецепт"
 		"DOTA_Tooltip_Ability_item_recipe_lia_magic_helm"	"Рецепт"
@@ -3101,6 +3184,10 @@
 		"DOTA_Tooltip_ability_item_lia_amulet_of_spell_shield"	"Амулет Защиты"
 		"DOTA_Tooltip_ability_item_lia_amulet_of_spell_shield_Description"	"<h1>Пассивная: Поглощение Заклинаний</h1>Блокирует одну направленную способность каждые %block_cooldown% сек."
 
+		"DOTA_Tooltip_ability_item_lia_brooch_of_evasion"	"Брошь Уворота"
+		"DOTA_Tooltip_ability_item_lia_brooch_of_evasion_Description"	""
+		"DOTA_Tooltip_ability_item_lia_brooch_of_evasion_evasion_percent"	"%+$evasion"
+
 		"DOTA_Tooltip_ability_item_lia_stormwind_horn"	"Рог Ветров"
 		"DOTA_Tooltip_ability_item_lia_stormwind_horn_Description"	"<h1>Пассивная: Аура Ветров</h1>Увеличивает скорость атаки на %bonus_attack_speed%%%  и скорость передвижения на %bonus_movement_speed_percent%%% в радиусе %radius%."
 
@@ -3136,6 +3223,12 @@
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_attack_speed"	"+$attack"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_strength"	"+$str"
+
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe"	"Секира Дромандон"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_Description"	"<h1>Активируемая: Плевок</h1>Выпускает сгусток яда, который наносит врагам в радиусе %spit_radius% магический урон, равный %spit_attributes_percentage%%% от суммы характеристик героя, и отравляет их. \n<h1>Пассивная: Ядовитое Рассечение</h1>Каждая атака наносит %cleave_percent%%% урона всем врагам в конусе до %cleave_length% единиц перед героем. Цель атаки и все задетые рассечением враги отравляются. <br><br>Яд: магический урон каждую секунду, равный %poison_attributes_percentage%%% от суммы характеристик героя, в течение %poison_duration% сек. <br><br><font color='#cc0605'>Ядовитое Рассечение не работает на героях с дальней атакой и не суммируется с Огромным Топором, Кровавой Луной и Сферой Яда.</font>"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_bonus_damage"	"+$damage"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_bonus_attack_speed"	"+$attack"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_bonus_all_stats"	"+$all"
 		
 		"DOTA_Tooltip_ability_item_lia_hell_gloves"	"Адские Перчатки"
 		"DOTA_Tooltip_ability_item_lia_hell_gloves_Description"	""
@@ -3175,6 +3268,26 @@
 
 		"DOTA_Tooltip_modifier_item_lia_knight_cuirass_ability"	"Кираса Рыцаря"
 		"DOTA_Tooltip_modifier_item_lia_knight_cuirass_ability_Description" "Этого герой возращается физический урон противникам ближнего боя."
+
+		"DOTA_Tooltip_ability_item_lia_dragon_shield"	"Драконий Щит"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_Description"	"<h1>Активируемая: Чешуя Дракона</h1>Через %scales_duration% сек. после применения высвобождает огненные волны во все стороны. Они наносят врагам в радиусе %wave_radius% %wave_damage% урона и ещё %scales_damage_percentage%%% от урона, полученного героем за это время.\n<h1>Пассивная: Огненная Атака</h1>При каждой атаке герой обжигает противников вокруг цели атаки, нанося им по %bonus_damage% единиц урона.<br><br><font color='#f57b7a'>Огненная Атака — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font>\n<h1>Пассивная: Возврат Урона</h1>Отражает %damage_return%%% урона врагу, который его нанес. <br>Действует только на врагов ближнего боя.<br><br><font color='#cc0605'>Нельзя носить более одного артефакта, возвращающего урон.</font>"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_damage"	"+$damage"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_health"	"+$health"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_mana"	"+$mana"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_armor"	"+$armor"
+
+		"DOTA_Tooltip_modifier_item_lia_dragon_shield_scales"	"Чешуя Дракона"
+		"DOTA_Tooltip_modifier_item_lia_dragon_shield_scales_Description"	"Накапливает часть получаемого урона и в конце высвобождает его огненными волнами."
+
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord"	"Шлем Рокового Лорда"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_Description"	"<h1>Активируемая: Контроль</h1>Переманивает указанного врага на вашу сторону до конца раунда. За каждый уровень героя он получает +%control_health_per_level% здоровья, +%control_damage_per_level% урона и +%control_armor_per_level% брони, а также становится невосприимчив к магии. <br><br>Не действует на героев, боссов и мегабоссов."
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_health"	"+$health"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_armor"	"+$armor"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_mana_regen"	"+$mana_regen"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_intelligence"	"+$int"
+
+		"DOTA_Tooltip_modifier_item_lia_helm_of_the_doom_lord_control"	"Контроль"
+		"DOTA_Tooltip_modifier_item_lia_helm_of_the_doom_lord_control_Description"	"Этот воин подчинён Шлемом Рокового Лорда: он усилен и невосприимчив к магии."
 
 		"DOTA_Tooltip_ability_item_lia_dwarf_armor"	"Гномья Броня"
 		"DOTA_Tooltip_ability_item_lia_dwarf_armor_Description"	""
@@ -3378,6 +3491,13 @@
 		"DOTA_Tooltip_ability_item_lia_orb_of_fire_Description"	"<h1>Пассивная: Огненная Атака</h1>При каждой атаке герой обжигает противников вокруг цели атаки, нанося им по %bonus_damage% единиц урона.<br><br><font color='#f57b7a'>Огненная Атака — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font>"		
 		"DOTA_Tooltip_ability_item_lia_orb_of_fire_bonus_damage"	"+$damage"		
 		"DOTA_Tooltip_ability_item_lia_orb_of_fire_Note0"	"Атака по нескольким целям складывается с Огромным Топором или Кровавой Луной."	
+
+		"DOTA_Tooltip_ability_item_lia_orb_of_venom"	"Сфера Яда"
+		"DOTA_Tooltip_ability_item_lia_orb_of_venom_Description"	"<h1>Пассивная: Яд</h1>Каждая атака отравляет врага: %poison_duration% сек. он ежесекундно получает магический урон, равный %poison_attributes_percentage%%% от суммы силы, ловкости и разума героя. <br><br><font color='#cc0605'>Не работает на героях с дальней атакой. <br>Не суммируется с другой Сферой Яда и с Секирой Дромандон.</font>"
+		"DOTA_Tooltip_ability_item_lia_orb_of_venom_Note0"	"Не является уникальным модификатором атаки: работает вместе с другими сферами."
+
+		"DOTA_Tooltip_modifier_item_lia_poison"	"Яд"
+		"DOTA_Tooltip_modifier_item_lia_poison_Description"	"Этот воин ежесекундно получает магический урон."
 
 		"DOTA_Tooltip_ability_item_lia_spider_ring"	"Кольцо Паука"
 		"DOTA_Tooltip_ability_item_lia_spider_ring_Description"	"<h1>Пассивная: Ослабление</h1>Атаки героя снижают защиту врага на %armor_reduction% единицы на %duration% секунд.<br><br><font color='#f57b7a'>Запутывание — уникальный модификатор атаки, он не будет сочетаться с другими уникальными модификаторами атаки.</font>"
@@ -3670,13 +3790,16 @@
 		"DOTA_Tooltip_modifier_bounty_hunters_crossbow_true_strike_active_Description"	"Шанс пронзающего удара увеличен до %dMODIFIER_PROPERTY_TOOLTIP%%%."
 
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality"	"Клинок Бестелесности"
-		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_Description"	"<h1>Активная: Бестелесность</h1> Увеличивает уворот от клинка до %active_evasion%%% на %active_duration% секунд."
+		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_Description"	"<h1>Активная: Бестелесность</h1> Увеличивает уворот от клинка до %active_evasion%%% на %active_duration% секунд. \n<h1>Пассивная: Аура Ветров</h1> Увеличивает скорость передвижения союзников на %aura_movement_speed%%% и их скорость атаки на %aura_attack_speed%%% в радиусе %aura_radius%."
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_bonus_attack_speed"	"+$attack"
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_bonus_agility"	"+$agi"
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_bonus_armor"	"+$armor"			
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_evasion"	"%+$evasion"
 		
+		"DOTA_Tooltip_modifier_blade_of_incorporeality_aura_effect"	"Аура Ветров"
+		"DOTA_Tooltip_modifier_blade_of_incorporeality_aura_effect_Description"	"Скорость передвижения и атаки этого воина увеличены."
+
 		"DOTA_Tooltip_modifier_blade_of_incorporeality_active"	"Клинок Бестелесности"
 		"DOTA_Tooltip_modifier_blade_of_incorporeality_active_Description"	"Шанс уворота увеличен до %dMODIFIER_PROPERTY_TOOLTIP%%%."	
 

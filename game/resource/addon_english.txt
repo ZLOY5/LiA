@@ -5,6 +5,7 @@
 	{		
 		"DOTA_GameMode_15"			"Life In Arena"
 		"addon_game_name"			"Life In Arena"
+		"DOTA_SUBSHOP_SECRETSHOP"	"Summons"
 
 		"DOTA_StatTooltip_StrengthBonus"	"- Each point increases hit points by 8\n- Each point increases hit point regen by 0.05\n"
 		"DOTA_StatTooltip_AgilityBonus"		"- Every 6 points increase armor by 1\n- Each point increases attack speed by 1\n"
@@ -20,6 +21,7 @@
 		"lia_wave_num" "Wave №"
 		
 		"dota_hud_error_tutorial_shop_not_in_range" "You cannot buy anything during the wave"
+		"lia_hud_error_cant_control_unit"	"This unit cannot be controlled"
 		"lia_hud_error_cant_have_two_items_retdmg"  "You cannot carry more than one item with Damage Return"
 		"lia_hud_error_cant_force_round"	"You cannot start a new round right now"		
 		"lia_hud_error_item_lia_staff_of_illusions_megaboss"	"You cannot use this ability on megabosses"
@@ -261,6 +263,8 @@
 		"npc_dota_hero_wisp"	"Golem"
 		"npc_dota_hero_pangolier"	"Ice Giant"
 		"npc_dota_hero_ogre_magi"	"Ogre Commander"
+		"npc_dota_hero_witch_doctor"	"Voodoo Shaman"
+		"npc_dota_hero_skywrath_mage"	"Keeper of Secrets"
 		"npc_dota_hero_elder_titan"	"Tauren Chieftain"	
 		"npc_dota_hero_phantom_assassin"	"Valkyrie"
 		"npc_dota_hero_axe"	"Orc Chieftain"
@@ -2631,6 +2635,82 @@
 		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally"	"Battle Unity"
 		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally_Description"	"Ogre Commander takes a part of the damage upon himself."
 
+		"DOTA_Tooltip_ability_voodoo_shaman_curse"	"Voodoo Curse"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_Description"	"Curses all enemies in a %radius% radius. Every damage a cursed enemy takes adds extra magical damage. The extra damage grows with every hit, up to %max_steps% times the first one. When the curse ends, enemies with no more than %execute_percent%%% health die (heroes: %execute_percent_hero%%%, megabosses: %execute_percent_megaboss%%%)."
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_step_damage"	"DAMAGE OF THE FIRST HIT:"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_damage_limit"	"TOTAL EXTRA DAMAGE LIMIT:"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_duration"	"DURATION:"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_scepter_description"	"Increases the extra damage and its limit, but also increases manacost."
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_curse"	"Voodoo Curse"
+		"DOTA_Tooltip_modifier_voodoo_shaman_curse_Description"	"Every damage taken adds more and more extra damage. If health is too low when the curse ends, this unit dies."
+
+		"npc_lia_voodoo_shaman_totem"	"Death Totem"
+		"npc_lia_voodoo_shaman_doll"	"Voodoo Doll"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem"	"Death Totem"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_Description"	"Places an immobile magic immune totem that attacks enemies. The number of totems is not limited. When placed, a totem gets +%bonus_damage% damage and +%bonus_attack_speed% attack speed for each of your totems in a %bonus_radius% radius around Voodoo Shaman, including the new one."
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_totem_damage"	"TOTEM DAMAGE:"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_totem_attack_time"	"TIME BETWEEN ATTACKS:"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_totem_health"	"TOTEM HEALTH:"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_duration"	"TOTEM LIFETIME:"
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_death_totem"	"Death Totem"
+		"DOTA_Tooltip_modifier_voodoo_shaman_death_totem_Description"	"Attack damage is increased by %dMODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE% and attack speed by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%."
+
+		"DOTA_Tooltip_ability_voodoo_shaman_doll"	"Voodoo Doll"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_Description"	"Places a doll and binds all enemies in a %radius% radius to it. The doll can be attacked: a part of all damage it takes is dealt to every bound enemy as magical damage. Bound enemies are pulled back to the place where they were bound, and much stronger if they get farther than %leash_distance% from it. The doll cannot be destroyed."
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_shared_percent"	"%SHARED DAMAGE:"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_duration"	"DURATION:"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_Note0"	"Cannot be cast if there are no enemies in the target area."
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_Note1"	"The doll disappears once all enemies bound to it are dead."
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_doll_bound"	"Voodoo Doll"
+		"DOTA_Tooltip_modifier_voodoo_shaman_doll_bound_Description"	"Takes a part of the damage dealt to the doll and is pulled back to the place where it was bound."
+
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death"	"Circle of Death"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_Description"	"Channeled. Voodoo Shaman becomes invisible and surrounds himself with a circle of Death Totems. Their level is equal to the level of this ability. The totems disappear when the channeling ends."
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_totem_count"	"TOTEMS:"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_circle_radius"	"CIRCLE RADIUS:"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_scepter_description"	"Increases the number of totems, but also increases manacost."
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_circle_of_death"	"Circle of Death"
+		"DOTA_Tooltip_modifier_voodoo_shaman_circle_of_death_Description"	"Invisible while channeling."
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows"	"Magic Arrows"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_Description"	"Keeper of Secrets launches magic arrows at an enemy one after another. They hurt everyone on their way to the target. Every %orbs_per_arrow% gathered orbs add one more arrow."
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_damage"	"ARROW DAMAGE:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_arrows"	"ARROWS:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_scepter_description"	"Increases damage and reduces cooldown, but also increases manacost."
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier"	"Mystic Barrier"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_Description"	"Creates a wall that nobody can pass, not even allies. It pushes away everyone who comes close and deals damage based on the hero's intelligence to enemies. Keeper of Secrets gets an orb for each enemy pushed away."
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_intellect_damage"	"INTELLIGENCE MULTIPLIER:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_duration"	"DURATION:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_barrier_length"	"WALL LENGTH:"
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability"	"Vulnerability of Genius"
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability_Description"	"Enemies in a %radius% radius around the target lose a part of their magic resistance. The target itself is not affected. The target can be an enemy, an ally or the hero himself."
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability_magic_resistance_reduction"	"%MAGIC RESISTANCE REDUCTION:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability_duration"	"DURATION:"
+
+		"DOTA_Tooltip_modifier_keeper_of_secrets_genius_vulnerability"	"Vulnerability of Genius"
+		"DOTA_Tooltip_modifier_keeper_of_secrets_genius_vulnerability_Description"	"Magic resistance is changed by %dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%%."
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst"	"Magic Burst"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst_Description"	"Keeper of Secrets burns all gathered orbs, and in %delay% sec. a burst of magic damages all enemies in a %radius% radius around the chosen point. The more orbs there were, the higher the damage."
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst_base_damage"	"BASE DAMAGE:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst_damage_per_orb"	"DAMAGE PER ORB:"
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb"	"Orb of Arcane Magic"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_Description"	"Keeper of Secrets gathers orbs of arcane magic by casting Magic Arrows, Mystic Barrier and Vulnerability of Genius. The orbs increase his intelligence and strengthen his spells."
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_max_orbs"	"MAXIMUM ORBS:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_orb_duration"	"ORB DURATION:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_intellect_per_orb"	"INTELLIGENCE PER ORB:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_scepter_description"	"Adds 15 orbs above the maximum that never burn."
+
+		"DOTA_Tooltip_modifier_keeper_of_secrets_arcane_orb"	"Orb of Arcane Magic"
+		"DOTA_Tooltip_modifier_keeper_of_secrets_arcane_orb_Description"	"Intelligence is increased by %dMODIFIER_PROPERTY_STATS_INTELLECT_BONUS%."
+
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"Giant Leap"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"Ice Giant leaps up and crashes down, damaging all enemies in a %radius% radius and knocking them back. An enemy under Frost Mark is tossed into the air with him and takes double damage."
 		"DOTA_Tooltip_ability_ragnor_giant_leap_land_damage"	"DAMAGE:"
@@ -2987,6 +3067,7 @@
 		"DOTA_Tooltip_Ability_item_recipe_lia_sword_of_solidarity"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_huge_axe"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_blood_moon"	"Recipe"
+		"DOTA_Tooltip_Ability_item_recipe_lia_dromandon_axe"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_hell_gloves"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_runed_gloves"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_pantilus_blade"	"Recipe"
@@ -2994,6 +3075,8 @@
 		"DOTA_Tooltip_Ability_item_recipe_lia_blood_blade"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_knight_shield"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_knight_cuirass"	"Recipe"
+		"DOTA_Tooltip_Ability_item_recipe_lia_dragon_shield"	"Recipe"
+		"DOTA_Tooltip_Ability_item_recipe_lia_helm_of_the_doom_lord"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_dwarf_armor"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_shield_of_endurance"	"Recipe"
 		"DOTA_Tooltip_Ability_item_recipe_lia_magic_helm"	"Recipe"
@@ -3125,6 +3208,10 @@
 		"DOTA_Tooltip_ability_item_lia_amulet_of_spell_shield"	"Amulet of Spell Shield"
 		"DOTA_Tooltip_ability_item_lia_amulet_of_spell_shield_Description"	"<h1>Passive: Spellblock</h1> Blocks most targeted spells once every %block_cooldown% seconds."
 
+		"DOTA_Tooltip_ability_item_lia_brooch_of_evasion"	"Brooch of Evasion"
+		"DOTA_Tooltip_ability_item_lia_brooch_of_evasion_Description"	""
+		"DOTA_Tooltip_ability_item_lia_brooch_of_evasion_evasion_percent"	"%+$evasion"
+
 		"DOTA_Tooltip_ability_item_lia_stormwind_horn"	"Stormwind Horn"
 		"DOTA_Tooltip_ability_item_lia_stormwind_horn_Description"	"<h1>Passive: Stormwind Aura</h1>Gives %bonus_attack_speed%%% bonus attack speed and %bonus_movement_speed_percent%%% movement speed to allies in a %radius% radius."
 
@@ -3157,6 +3244,12 @@
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_attack_speed"	"+$attack"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_strength"	"+$str"
+
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe"	"Dromandon Axe"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_Description"	"<h1>Active: Spit</h1>Spits a clot of poison that deals magical damage equal to %spit_attributes_percentage%%% of the sum of the hero's attributes to enemies within %spit_radius% and poisons them. \n<h1>Passive: Poison Cleave</h1>Each attack deals %cleave_percent%%% of its damage to enemies in a cone up to %cleave_length% units in front of the hero. The target and all enemies hit by the cleave are poisoned. <br><br>Poison: magical damage every second equal to %poison_attributes_percentage%%% of the sum of the hero's attributes for %poison_duration% seconds. <br><br><font color='#cc0605'>Poison Cleave does not work on ranged heroes and does not stack with Huge Axe, Blood Moon and Orb of Venom.</font>"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_bonus_damage"	"+$damage"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_bonus_attack_speed"	"+$attack"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_bonus_all_stats"	"+$all"
 
 		"DOTA_Tooltip_ability_item_lia_hell_gloves"	"Hell Gloves"
 		"DOTA_Tooltip_ability_item_lia_hell_gloves_Description"	""
@@ -3196,6 +3289,26 @@
 
 		"DOTA_Tooltip_modifier_item_lia_knight_cuirass_ability"	"Knight's Cuirass"
 		"DOTA_Tooltip_modifier_item_lia_knight_cuirass_ability_Description" "This hero returns physical damage to melee enemies."
+
+		"DOTA_Tooltip_ability_item_lia_dragon_shield"	"Dragon Shield"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_Description"	"<h1>Active: Dragon Scales</h1>%scales_duration% seconds after the cast releases waves of fire in all directions. They deal %wave_damage% damage plus %scales_damage_percentage%%% of the damage the hero took during this time to enemies within %wave_radius%.\n<h1>Passive: Fire Attack</h1>Each attack deals %bonus_damage% fire damage to enemies around the target.<br><br><font color='#f57b7a'>Fire Attack is a Unique Attack Modifier and does not stack with other Unique Attack Modifiers.</font>\n<h1>Passive: Damage Return</h1>Returns %damage_return%%% of damage taken to the unit that dealt the damage. <br>Affects melee enemies only.<br><br><font color='#cc0605'>You cannot carry more than one item with Damage Return.</font>"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_damage"	"+$damage"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_health"	"+$health"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_mana"	"+$mana"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_armor"	"+$armor"
+
+		"DOTA_Tooltip_modifier_item_lia_dragon_shield_scales"	"Dragon Scales"
+		"DOTA_Tooltip_modifier_item_lia_dragon_shield_scales_Description"	"Stores a part of the damage taken and releases it as waves of fire at the end."
+
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord"	"Helm of the Doom Lord"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_Description"	"<h1>Active: Control</h1>Takes control of the target enemy until the end of the round. For each level of the hero it gets +%control_health_per_level% health, +%control_damage_per_level% damage and +%control_armor_per_level% armor, and it becomes immune to magic. <br><br>Does not work on heroes, bosses and megabosses."
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_health"	"+$health"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_armor"	"+$armor"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_mana_regen"	"+$mana_regen"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_intelligence"	"+$int"
+
+		"DOTA_Tooltip_modifier_item_lia_helm_of_the_doom_lord_control"	"Control"
+		"DOTA_Tooltip_modifier_item_lia_helm_of_the_doom_lord_control_Description"	"This unit is controlled by the Helm of the Doom Lord: it is stronger and immune to magic."
 
 		"DOTA_Tooltip_ability_item_lia_dwarf_armor"	"Dwarf Armor"
 		"DOTA_Tooltip_ability_item_lia_dwarf_armor_Description"	""
@@ -3399,6 +3512,13 @@
 		"DOTA_Tooltip_ability_item_lia_orb_of_fire_Description"	"<h1>Passive: Fire Attack</h1>Each attack deals %bonus_damage% fire damage to enemues around the taget.<br><br><font color='#f57b7a'>Fire Attack is a Unique Attack Modifier and does not stack with other Unique Attack Modifiers.</font>"			
 		"DOTA_Tooltip_ability_item_lia_orb_of_fire_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_orb_of_fire_Note0"	"Stacks with Cleaving Attack."	
+
+		"DOTA_Tooltip_ability_item_lia_orb_of_venom"	"Orb of Venom"
+		"DOTA_Tooltip_ability_item_lia_orb_of_venom_Description"	"<h1>Passive: Poison</h1>Each attack poisons the enemy: for %poison_duration% seconds it takes magical damage every second equal to %poison_attributes_percentage%%% of the sum of the hero's strength, agility and intelligence. <br><br><font color='#cc0605'>Does not work on ranged heroes. <br>Does not stack with itself or Dromandon Axe.</font>"
+		"DOTA_Tooltip_ability_item_lia_orb_of_venom_Note0"	"Not a Unique Attack Modifier: works together with orbs."
+
+		"DOTA_Tooltip_modifier_item_lia_poison"	"Poison"
+		"DOTA_Tooltip_modifier_item_lia_poison_Description"	"This unit takes magical damage every second."
 
 		"DOTA_Tooltip_ability_item_lia_spider_ring"	"Spider Ring"
 		"DOTA_Tooltip_ability_item_lia_spider_ring_Description"	"<h1>Passive: Weakening</h1>The hero’s attacks reduce the target’s armor by %armor_reduction% for %duration% seconds.<br><br><font color='#f57b7a'>Weakening is a Unique Attack Modifier and does not stack with other Unique Attack Modifiers.</font>"
@@ -3695,13 +3815,16 @@
 		"DOTA_Tooltip_modifier_bounty_hunters_crossbow_true_strike_active_Description"	"Pierce chance increased to %dMODIFIER_PROPERTY_TOOLTIP%%%."
 
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality"	"Blade of Incorporeality"
-		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_Description"	"<h1>Active: Incorporeality</h1> Increases evesion given by this blade to %active_evasion%%% for %active_duration% seconds."
+		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_Description"	"<h1>Active: Incorporeality</h1> Increases evasion given by this blade to %active_evasion%%% for %active_duration% seconds. \n<h1>Passive: Stormwind Aura</h1> Grants bonus %aura_movement_speed%%% movement speed and %aura_attack_speed%%% attack speed to allies in a %aura_radius% radius."
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_bonus_attack_speed"	"+$attack"
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_bonus_agility"	"+$agi"
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_bonus_armor"	"+$armor"			
 		"DOTA_Tooltip_ability_item_lia_blade_of_incorporeality_evasion"	"%+$evasion"
 		
+		"DOTA_Tooltip_modifier_blade_of_incorporeality_aura_effect"	"Stormwind Aura"
+		"DOTA_Tooltip_modifier_blade_of_incorporeality_aura_effect_Description"	"This unit has increased movement and attack speed."
+
 		"DOTA_Tooltip_modifier_blade_of_incorporeality_active"	"Blade of Incorporeality"
 		"DOTA_Tooltip_modifier_blade_of_incorporeality_active_Description"	"Evasion increased to %dMODIFIER_PROPERTY_TOOLTIP%%%."	
 

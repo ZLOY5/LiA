@@ -23,6 +23,8 @@ var INT_HEROES = {
 	npc_dota_hero_silencer: true, // wanderer
 	npc_dota_hero_lion: true, // warlock
 	npc_dota_hero_shadow_shaman: true, // witch_doctor
+	npc_dota_hero_witch_doctor: true, // voodoo_shaman
+	npc_dota_hero_skywrath_mage: true, // keeper_of_secrets
 };
 
 // Valve renames and removes HUD panels in patches: a missing one must not stop the rest of the script.

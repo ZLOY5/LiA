@@ -184,6 +184,8 @@ summon_units_nocorpse = { -- who cant res
 
 	"shadow_master_shadow",
 	"hell_beast",
+
+	"npc_lia_voodoo_shaman_totem",
 }
 
 function UnitIsSummonNoCorpse(u)
@@ -263,6 +265,8 @@ summon_units = {
 	"fire_golem_10_wave",
 
 	"shadow_master_shadow",
+
+	"npc_lia_voodoo_shaman_totem",
 }
 
 function UnitIsSummon(u)

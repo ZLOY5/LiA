@@ -172,6 +172,19 @@ function Precache( context )
 		PrecacheResource("particle", "particles/items2_fx/skadi_projectile.vpcf", context)
 		PrecacheResource("particle", "particles/status_fx/status_effect_frost_lich.vpcf", context)
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_shredder.vsndevts", context)
+		--Orb of Venom and Dromandon Axe
+		PrecacheResource("particle", "particles/units/heroes/hero_viper/viper_poison_attack.vpcf", context)
+		PrecacheResource("particle", "particles/units/heroes/hero_viper/viper_poison_debuff.vpcf", context)
+		PrecacheResource("particle", "particles/units/heroes/hero_alchemist/alchemist_acid_spray.vpcf", context)
+		PrecacheResource("particle", "particles/custom/items/cleave.vpcf", context)
+		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_alchemist.vsndevts", context)
+		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_viper.vsndevts", context)
+		--Dragon Shield
+		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_jakiro.vsndevts", context)
+		--Helm of the Doom Lord
+		PrecacheResource("particle", "particles/units/heroes/hero_lion/lion_spell_finger_of_death.vpcf", context)
+		PrecacheResource("particle", "particles/items_fx/black_king_bar_avatar.vpcf", context)
+		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_lion.vsndevts", context)
 		--Посох Света
 		PrecacheResource("particle", "particles/units/heroes/hero_omniknight/omniknight_purification_light_b.vpcf", context)
 		PrecacheResource("particle", "particles/units/heroes/hero_omniknight/omniknight_purification_h.vpcf", context)	

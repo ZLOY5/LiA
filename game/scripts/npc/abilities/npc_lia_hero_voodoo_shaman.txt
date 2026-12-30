@@ -1,0 +1,186 @@
+"DotaAbilities"
+{
+	"voodoo_shaman_curse"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/VoodooShaman/voodoo_shaman_curse.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_NO"
+		"AbilityTextureName"		"witch_doctor_maledict"
+
+		"HasScepterUpgrade"			"1"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"1"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastRange"			"700"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_5"
+		"AbilityCooldown"			"27 24 21"
+
+		"precache"
+		{
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_witchdoctor.vsndevts"
+			"particle"	"particles/units/heroes/hero_witchdoctor/witchdoctor_maledict_aoe.vpcf"
+			"particle"	"particles/units/heroes/hero_witchdoctor/witchdoctor_maledict.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"AbilityManaCost"
+			{
+				"value"					"100 150 200"
+				"special_bonus_scepter"	"+50"
+			}
+			"step_damage"
+			{
+				"value"					"10 15 20"
+				"special_bonus_scepter"	"+5"
+			}
+			"max_steps"					"5"
+			"damage_limit"
+			{
+				"value"					"500 1000 1500"
+				"special_bonus_scepter"	"+1000"
+			}
+			"radius"					"200"
+			"duration"					"6"
+			"execute_percent"			"20"
+			"execute_percent_hero"		"10"
+			"execute_percent_megaboss"	"3"
+		}
+	}
+
+	"voodoo_shaman_death_totem"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/VoodooShaman/voodoo_shaman_death_totem.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT"
+		"AbilityTextureName"		"witch_doctor_death_ward"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastRange"			"700"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityCooldown"			"10 8 6"
+		"AbilityManaCost"			"60 80 100"
+
+		"precache"
+		{
+			"model"		"models/heroes/witchdoctor/witchdoctor_ward.vmdl"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_witchdoctor.vsndevts"
+			"particle"	"particles/custom/voodoo_shaman/voodoo_shaman_totem_skull.vpcf"
+			"particle"	"particles/custom/voodoo_shaman/voodoo_shaman_totem_flame.vpcf"
+			"particle"	"particles/units/heroes/hero_witchdoctor/witchdoctor_ward_attack.vpcf"
+		}
+
+		// Circle of Death takes the numbers of its totems from here
+		"AbilityValues"
+		{
+			"totem_damage"			"20 40 80"
+			"totem_attack_time"		"1.4 1.1 0.8"
+			"totem_health"			"200 600 1000"
+			"totem_scale"			"0.65 0.7 0.75"
+			"duration"				"40"
+			// For every own totem near the hero at the moment of placing
+			"bonus_damage"			"5"
+			"bonus_attack_speed"	"10"
+			"bonus_radius"			"2000"
+		}
+	}
+
+	"voodoo_shaman_doll"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/VoodooShaman/voodoo_shaman_doll.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_NO"
+		"AbilityTextureName"		"witch_doctor_voodoo_switcheroo"
+
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+
+		"AbilityCastRange"			"700"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityCooldown"			"24 22 20"
+		"AbilityManaCost"			"125 175 225"
+
+		"precache"
+		{
+			"model"		"models/items/witchdoctor/wd_ward/monke_monkes_puppet/monke_monkes_puppet.vmdl"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_witchdoctor.vsndevts"
+			"particle"	"particles/custom/voodoo_shaman/voodoo_shaman_doll_link.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"shared_percent"		"20 25 30"
+			"radius"				"250"
+			"duration"				"6"
+			"pull_speed"			"125"
+			"leash_distance"		"400"
+			"strong_pull_speed"		"500"
+		}
+	}
+
+	"voodoo_shaman_circle_of_death"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/VoodooShaman/voodoo_shaman_circle_of_death.lua"
+
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+		"AbilityTextureName"		"witch_doctor_voodoo_restoration"
+
+		"HasScepterUpgrade"			"1"
+
+		"AbilityType"				"DOTA_ABILITY_TYPE_ULTIMATE"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"5"
+		"LevelsBetweenUpgrades"		"4"
+
+		"AbilityCastPoint"			"0.35"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_4"
+		"AbilityChannelAnimation"	"ACT_DOTA_CHANNEL_ABILITY_4"
+		"AbilityChannelTime"		"10"
+		"AbilityCooldown"			"90"
+
+		"precache"
+		{
+			"model"		"models/heroes/witchdoctor/witchdoctor_ward.vmdl"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_witchdoctor.vsndevts"
+			"particle"	"particles/custom/voodoo_shaman/voodoo_shaman_totem_skull.vpcf"
+			"particle"	"particles/custom/voodoo_shaman/voodoo_shaman_totem_flame.vpcf"
+			"particle"	"particles/units/heroes/hero_witchdoctor/witchdoctor_ward_attack.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			"AbilityManaCost"
+			{
+				"value"					"200 300 400"
+				"special_bonus_scepter"	"+50"
+			}
+			"totem_count"
+			{
+				"value"					"6 7 8"
+				"special_bonus_scepter"	"+2"
+			}
+			"circle_radius"				"300"
+			// Part of the size of a usual totem
+			"totem_scale_percent"		"85"
+		}
+	}
+}

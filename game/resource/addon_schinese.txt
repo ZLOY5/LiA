@@ -4,6 +4,7 @@
 	"Tokens"
 	{		
 		"addon_game_name"			"死亡竞技场"
+		"DOTA_SUBSHOP_SECRETSHOP"	"召唤"
 
 		"DOTA_StatTooltip_StrengthBonus"	"- 每点力量增加8点生命值上限\n- 每点力量提升0.5的生命回复速率\n"
 		"DOTA_StatTooltip_AgilityBonus"		"- 每6点敏捷增加1点护甲\n- 每点敏捷增加1点攻击速度\n"
@@ -13,6 +14,7 @@
 		"lia_wave_num" "波数 №"
 		
 		"dota_hud_error_tutorial_shop_not_in_range" "你无法在进攻期间购买物品"
+		"lia_hud_error_cant_control_unit"	"无法控制该单位"
 		"lia_hud_error_cant_have_two_items_retdmg"  "你只能携带一个伤害回馈的装备"
 		"lia_hud_error_cant_force_round"	"你现在不能开始新的一轮"		
 		"lia_hud_error_item_lia_staff_of_illusions_megaboss"	"幻象技能无法作用于精英首领"
@@ -126,6 +128,7 @@
 		"npc_dota_hero_wisp"	"魔像"
 		"npc_dota_hero_pangolier"	"寒冰巨人"
 		"npc_dota_hero_ogre_magi"	"食人魔指挥官"
+		"npc_dota_hero_witch_doctor"	"巫毒萨满"
 		"npc_dota_hero_elder_titan"	"托尔"	
 		"npc_dota_hero_phantom_assassin"	"女武神-瓦尔基里"
 		"npc_dota_hero_axe"	"征服者"
@@ -140,7 +143,7 @@
 		"npc_dota_hero_naga_siren"	"娜迦海妖"
 		"npc_dota_hero_antimage"	"掠夺者"
 		"npc_dota_hero_bloodseeker"	"红色萨满"
-		"npc_dota_hero_skywrath_mage"	"亲王-罗格沃尔德"
+		"npc_dota_hero_skywrath_mage"	"秘密守护者"
 		"npc_dota_hero_lion"	"术士"
 		"npc_dota_hero_slark"	"科瑞特"
 		"npc_dota_hero_luna"	"女猎手"
@@ -1463,6 +1466,82 @@
 		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally"	"战斗团结"
 		"DOTA_Tooltip_modifier_ogre_commander_battle_unity_ally_Description"	"食人魔指挥官替其承受部分伤害。"
 
+		"DOTA_Tooltip_ability_voodoo_shaman_curse"	"巫毒诅咒"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_Description"	"诅咒%radius%范围内的所有敌人。被诅咒的敌人每次受到伤害时，都会额外受到魔法伤害。额外伤害逐次提高，最高为首次的%max_steps%倍。诅咒结束时，生命值不高于%execute_percent%%%的敌人会死亡（英雄为%execute_percent_hero%%%，超级首领为%execute_percent_megaboss%%%）。"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_step_damage"	"首次额外伤害:"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_damage_limit"	"额外伤害总上限:"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_duration"	"持续时间:"
+		"DOTA_Tooltip_ability_voodoo_shaman_curse_scepter_description"	"提高额外伤害及其上限，但魔法消耗也会增加。"
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_curse"	"巫毒诅咒"
+		"DOTA_Tooltip_modifier_voodoo_shaman_curse_Description"	"每次受到伤害都会带来越来越高的额外伤害。诅咒结束时若生命值过低，该单位会死亡。"
+
+		"npc_lia_voodoo_shaman_totem"	"死亡图腾"
+		"npc_lia_voodoo_shaman_doll"	"巫毒娃娃"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem"	"死亡图腾"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_Description"	"放置一个无法移动、魔法免疫的图腾，攻击敌人。图腾数量没有限制。放置时，巫毒萨满周围%bonus_radius%范围内每有一个自己的图腾（包括新图腾），新图腾便获得%bonus_damage%点攻击力和%bonus_attack_speed%点攻击速度。"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_totem_damage"	"图腾伤害:"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_totem_attack_time"	"攻击间隔:"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_totem_health"	"图腾生命值:"
+		"DOTA_Tooltip_ability_voodoo_shaman_death_totem_duration"	"图腾持续时间:"
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_death_totem"	"死亡图腾"
+		"DOTA_Tooltip_modifier_voodoo_shaman_death_totem_Description"	"攻击力提高%dMODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE%，攻击速度提高%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%。"
+
+		"DOTA_Tooltip_ability_voodoo_shaman_doll"	"巫毒娃娃"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_Description"	"放置一个娃娃，并将%radius%范围内的所有敌人与其绑定。娃娃可以被攻击：它所受伤害的一部分会以魔法伤害的形式施加给每个被绑定的敌人。被绑定的敌人会被拉回绑定时的位置，距离超过%leash_distance%时拉力大幅增强。娃娃无法被摧毁。"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_shared_percent"	"%传递伤害:"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_duration"	"持续时间:"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_Note0"	"目标区域内没有敌人时无法施放。"
+		"DOTA_Tooltip_ability_voodoo_shaman_doll_Note1"	"所有被绑定的敌人死亡后，娃娃会消失。"
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_doll_bound"	"巫毒娃娃"
+		"DOTA_Tooltip_modifier_voodoo_shaman_doll_bound_Description"	"承受娃娃所受伤害的一部分，并被拉回绑定时的位置。"
+
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death"	"死亡之环"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_Description"	"持续施法。巫毒萨满进入隐身状态，并用一圈死亡图腾围绕自己。图腾等级与该技能等级相同。施法结束时图腾消失。"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_totem_count"	"图腾数量:"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_circle_radius"	"环半径:"
+		"DOTA_Tooltip_ability_voodoo_shaman_circle_of_death_scepter_description"	"增加图腾数量，但魔法消耗也会增加。"
+
+		"DOTA_Tooltip_modifier_voodoo_shaman_circle_of_death"	"死亡之环"
+		"DOTA_Tooltip_modifier_voodoo_shaman_circle_of_death_Description"	"持续施法期间隐身。"
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows"	"魔法箭"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_Description"	"秘密守护者向敌人接连射出魔法箭，伤害飞行途中的所有敌人。每积累%orbs_per_arrow%个法球，就会多射出一支箭。"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_damage"	"每支箭伤害:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_arrows"	"箭数:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_arrows_scepter_description"	"提高伤害并缩短冷却时间，但魔法消耗也会增加。"
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier"	"神秘屏障"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_Description"	"创造一道任何单位都无法通过的墙，友军也不例外。墙会推开所有靠近的单位，并根据英雄的智力对敌人造成伤害。每推开一个敌人，秘密守护者获得一个法球。"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_intellect_damage"	"智力系数:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_duration"	"持续时间:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_mystic_barrier_barrier_length"	"墙长度:"
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability"	"天才的弱点"
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability_Description"	"目标周围%radius%范围内的敌人失去部分魔法抗性。目标自身不受影响。目标可以是敌人、友军或英雄自己。"
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability_magic_resistance_reduction"	"%魔法抗性降低:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_genius_vulnerability_duration"	"持续时间:"
+
+		"DOTA_Tooltip_modifier_keeper_of_secrets_genius_vulnerability"	"天才的弱点"
+		"DOTA_Tooltip_modifier_keeper_of_secrets_genius_vulnerability_Description"	"魔法抗性变化%dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%%。"
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst"	"魔法爆发"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst_Description"	"秘密守护者燃尽所有积累的法球，%delay%秒后在指定地点引发魔法爆发，对%radius%范围内的所有敌人造成伤害。法球越多，伤害越高。"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst_base_damage"	"基础伤害:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_magic_burst_damage_per_orb"	"每个法球的伤害:"
+
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb"	"奥秘法球"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_Description"	"秘密守护者施放魔法箭、神秘屏障和天才的弱点时会积累奥秘法球。法球提高他的智力并强化他的法术。"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_max_orbs"	"法球上限:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_orb_duration"	"法球持续时间:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_intellect_per_orb"	"每个法球的智力:"
+		"DOTA_Tooltip_ability_keeper_of_secrets_arcane_orb_scepter_description"	"额外增加15个不会燃尽的法球，不计入上限。"
+
+		"DOTA_Tooltip_modifier_keeper_of_secrets_arcane_orb"	"奥秘法球"
+		"DOTA_Tooltip_modifier_keeper_of_secrets_arcane_orb_Description"	"智力提高%dMODIFIER_PROPERTY_STATS_INTELLECT_BONUS%。"
+
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"巨人之跃"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"寒冰巨人高高跃起后重重落地，对%radius%范围内的所有敌人造成伤害并将其击退。带有霜寒印记的敌人会随他一同被抛向空中，并受到双倍伤害。"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_land_damage"	"伤害:"
@@ -1555,6 +1634,10 @@
 		"DOTA_Tooltip_ability_item_lia_amulet_of_spell_shield"	"魔法盾护身符"
 		"DOTA_Tooltip_ability_item_lia_amulet_of_spell_shield_Description"	"被动: 法术抵抗 - 每30秒被动抵挡一次大部分指向性法术。"
 
+		"DOTA_Tooltip_ability_item_lia_brooch_of_evasion"	"闪避胸针"
+		"DOTA_Tooltip_ability_item_lia_brooch_of_evasion_Description"	""
+		"DOTA_Tooltip_ability_item_lia_brooch_of_evasion_evasion_percent"	"%+$evasion"
+
 		"DOTA_Tooltip_ability_item_lia_stormwind_horn"	"风暴号角"
 		"DOTA_Tooltip_ability_item_lia_stormwind_horn_Description"	"被动: 风暴光环 - 为友方单位提供额外的移动速度和生命回复。"
 		"DOTA_Tooltip_ability_item_lia_stormwind_horn_regen_percent"	"%生命回复:"
@@ -1592,6 +1675,12 @@
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_attack_speed"	"+$attack"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_bonus_strength"	"+$str"
 		"DOTA_Tooltip_ability_item_lia_blood_moon_cleave_percent"	"%分裂伤害:"	
+
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe"	"德罗曼顿之斧"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_Description"	"主动: 喷吐 - 喷出一团毒液，对%spit_radius%范围内的敌人造成相当于英雄属性总和%spit_attributes_percentage%%%的魔法伤害，并使其中毒。<br>被动: 剧毒分裂 - 每次攻击对英雄前方%cleave_length%码锥形范围内的敌人造成%cleave_percent%%%的分裂伤害。攻击目标和所有被分裂命中的敌人都会中毒。<br>中毒: 在%poison_duration%秒内每秒受到相当于英雄属性总和%poison_attributes_percentage%%%的魔法伤害。<br>剧毒分裂对远程英雄无效，不与巨斧、血月和毒液之球叠加。"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_bonus_damage"	"+$damage"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_bonus_attack_speed"	"+$attack"
+		"DOTA_Tooltip_ability_item_lia_dromandon_axe_bonus_all_stats"	"+$all"
 
 		"DOTA_Tooltip_ability_item_lia_hell_gloves"	"地狱手套"
 		"DOTA_Tooltip_ability_item_lia_hell_gloves_Description"	""
@@ -1636,6 +1725,26 @@
 		"DOTA_Tooltip_ability_item_lia_knight_cuirass_damage_return"	"%伤害回馈:"	
 		"DOTA_Tooltip_ability_item_lia_knight_cuirass_damage_return_abi"	"%激活时伤害回馈:"	
 		"DOTA_Tooltip_ability_item_lia_knight_cuirass_Note0"	"伤害回馈类型物品只能装备一个。"			
+
+		"DOTA_Tooltip_ability_item_lia_dragon_shield"	"龙盾"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_Description"	"主动: 龙鳞 - 使用%scales_duration%秒后向四周释放火焰波，对%wave_radius%范围内的敌人造成%wave_damage%点伤害，并附加英雄在此期间所受伤害的%scales_damage_percentage%%%。<br>被动: 火焰攻击 - 每次攻击对目标周围的敌人造成%bonus_damage%点伤害。火焰攻击是唯一的攻击特效，不与其他攻击特效叠加。<br>被动: 伤害回馈 - 回馈%damage_return%%%受到的伤害。只对近战单位生效。伤害回馈类型物品只能装备一个。"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_damage"	"+$damage"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_health"	"+$health"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_mana"	"+$mana"
+		"DOTA_Tooltip_ability_item_lia_dragon_shield_bonus_armor"	"+$armor"
+
+		"DOTA_Tooltip_modifier_item_lia_dragon_shield_scales"	"龙鳞"
+		"DOTA_Tooltip_modifier_item_lia_dragon_shield_scales_Description"	"储存一部分受到的伤害，结束时以火焰波释放。"
+
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord"	"末日领主头盔"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_Description"	"主动: 控制 - 控制目标敌人直到本轮结束。英雄每有一级，该单位获得+%control_health_per_level%生命值、+%control_damage_per_level%攻击力和+%control_armor_per_level%护甲，并且魔法免疫。<br>对英雄、首领和超级首领无效。"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_health"	"+$health"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_armor"	"+$armor"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_mana_regen"	"+$mana_regen"
+		"DOTA_Tooltip_ability_item_lia_helm_of_the_doom_lord_bonus_intelligence"	"+$int"
+
+		"DOTA_Tooltip_modifier_item_lia_helm_of_the_doom_lord_control"	"控制"
+		"DOTA_Tooltip_modifier_item_lia_helm_of_the_doom_lord_control_Description"	"该单位被末日领主头盔控制：属性提升并且魔法免疫。"
 
 		"DOTA_Tooltip_ability_item_lia_dwarf_armor"	"矮人护甲"
 		"DOTA_Tooltip_ability_item_lia_dwarf_armor_Description"	""
@@ -1843,6 +1952,13 @@
 		"DOTA_Tooltip_ability_item_lia_orb_of_fire_Description"	"装备时为英雄的攻击增加火焰伤害。<br>火焰之球是唯一的攻击特效，无法与其他唯一攻击特效叠加。"				
 		"DOTA_Tooltip_ability_item_lia_orb_of_fire_bonus_damage"	"+$damage"
 		"DOTA_Tooltip_ability_item_lia_orb_of_fire_Note0"	"与分裂攻击叠加."	
+
+		"DOTA_Tooltip_ability_item_lia_orb_of_venom"	"毒液之球"
+		"DOTA_Tooltip_ability_item_lia_orb_of_venom_Description"	"被动: 中毒 - 每次攻击使敌人中毒，在%poison_duration%秒内每秒受到相当于英雄力量、敏捷和智力总和%poison_attributes_percentage%%%的魔法伤害。对远程英雄无效。不与自身以及德罗曼顿之斧叠加。"
+		"DOTA_Tooltip_ability_item_lia_orb_of_venom_Note0"	"不是唯一的攻击特效，可与其他法球共同生效。"
+
+		"DOTA_Tooltip_modifier_item_lia_poison"	"中毒"
+		"DOTA_Tooltip_modifier_item_lia_poison_Description"	"该单位每秒受到魔法伤害。"
 		
 		"DOTA_Tooltip_ability_item_lia_boots_of_invisibility"	"隐形靴"
 		"DOTA_Tooltip_ability_item_lia_boots_of_invisibility_Description"	"主动: 疾风步 - 使英雄进入隐身直到持续时间结果，或是他攻击、释放技能。"		

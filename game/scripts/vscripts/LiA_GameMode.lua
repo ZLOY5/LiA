@@ -272,10 +272,21 @@ local function StripWearables(unit)
     end
 end
 
+-- Innate abilities are not learned, the hero has them from the start
+local INNATE_ABILITIES = {
+    npc_dota_hero_skywrath_mage = "keeper_of_secrets_arcane_orb",
+}
+
 function LiA:OnNPCSpawned( event )
     local spawnedUnit = EntIndexToHScript( event.entindex )
     if spawnedUnit:IsHero() then
         spawnedUnit:AddNewModifier(spawnedUnit,nil,"modifier_upgrades",nil)
+
+        local innateName = INNATE_ABILITIES[spawnedUnit:GetUnitName()]
+        local innate = innateName and spawnedUnit:FindAbilityByName(innateName)
+        if innate and innate:GetLevel() == 0 then
+            innate:SetLevel(1)
+        end
 
         if spawnedUnit:GetUnitName() == "npc_dota_hero_wisp" then
             local golemModel = "models/items/warlock/golem/ti9_cache_warlock_tribal_warlock_golem/ti9_cache_warlock_tribal_golem_alt.vmdl"

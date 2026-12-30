@@ -1,5 +1,6 @@
 -- Shared knockback for Giant Leap and Ice Prison
 -- kv: duration, distance, x and y - direction
+-- border_x and border_y (optional) - a point of the line that the unit must not cross, the direction is away from this line
 modifier_ragnor_push = class({})
 
 -- The creep stops at walls and barrels: the engine does not free a creep that stands inside a barrel or another creep
@@ -179,6 +180,9 @@ function modifier_ragnor_push:OnCreated( kv )
 		self.pushTime = kv.duration
 		self.startTime = GameRules:GetGameTime()
 		self:ResetNavigation()
+		if kv.border_x then
+			self.border = { x = kv.border_x, y = kv.border_y, dx = kv.x, dy = kv.y }
+		end
 
 		self.start = self:GetParent():GetAbsOrigin()
 		local x, y = self:WalkTowards(self.start.x + kv.x * kv.distance, self.start.y + kv.y * kv.distance)
@@ -211,7 +215,19 @@ end
 
 --------------------------------------------------------------------------------
 
+-- Negative behind the border
+function modifier_ragnor_push:GetBorderDistance( x, y )
+	local border = self.border
+	return (x - border.x) * border.dx + (y - border.y) * border.dy
+end
+
+--------------------------------------------------------------------------------
+
 function modifier_ragnor_push:CanStand( x, y )
+	-- A fast unit may already be a bit behind the border, then it must be able to come back
+	if self.border and self:GetBorderDistance(x, y) < math.min(0, self:GetBorderDistance(self.start.x, self.start.y)) then
+		return false
+	end
 	local position = Vector(x, y, 0)
 	return GridNav:IsTraversable(position) and not GridNav:IsBlocked(position)
 		and not BarrelNav:Overlaps(x, y, BARREL_SLACK, self.start.x, self.start.y)
@@ -249,6 +265,9 @@ function modifier_ragnor_push:FindSpot( x, y )
 	end
 
 	local function IsFree( spotX, spotY )
+		if self.border and self:GetBorderDistance(spotX, spotY) < 0 then
+			return false
+		end
 		for _, other in ipairs(others) do
 			if (other.x - spotX) ^ 2 + (other.y - spotY) ^ 2 < other.need then
 				return false

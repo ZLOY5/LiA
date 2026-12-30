@@ -1,0 +1,99 @@
+"DotaUnits"
+{
+	// Totem of Voodoo Shaman. Damage, attack speed, health and size are set by voodoo_shaman_death_totem.lua
+	"npc_lia_voodoo_shaman_totem"
+	{
+		"BaseClass"					"npc_dota_shadowshaman_serpentward"
+		"Model"						"models/heroes/witchdoctor/witchdoctor_ward.vmdl"
+		"SoundSet"					"Hero_WitchDoctor_Ward"
+		"ModelScale"				"0.7"
+		"Level"						"1"
+
+		"precache"
+		{
+			"model"		"models/heroes/witchdoctor/witchdoctor_ward.vmdl"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_witchdoctor.vsndevts"
+			"particle"	"particles/units/heroes/hero_witchdoctor/witchdoctor_ward_attack.vpcf"
+		}
+
+		"ArmorPhysical"				"0"
+		"MagicalResistance"			"0"
+
+		"AttackCapabilities"		"DOTA_UNIT_CAP_RANGED_ATTACK"
+		"AttackDamageMin"			"20"
+		"AttackDamageMax"			"20"
+		"AttackRate"				"1.4"
+		"AttackAnimationPoint"		"0.1"
+		"AttackAcquisitionRange"	"600"
+		"AttackRange"				"600"
+		"ProjectileModel"			"particles/units/heroes/hero_witchdoctor/witchdoctor_ward_attack.vpcf"
+		"ProjectileSpeed"			"1000"
+
+		"BoundsHullName"			"DOTA_HULL_SIZE_SMALL"
+		"HealthBarOffset"			"140"
+
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_NONE"
+		"MovementSpeed"				"0"
+
+		"BountyXP"					"0"
+		"BountyGoldMin"				"0"
+		"BountyGoldMax"				"0"
+
+		"StatusHealth"				"200"
+		"StatusHealthRegen"			"0"
+		"StatusMana"				"0"
+
+		"TeamName"					"DOTA_TEAM_GOODGUYS"
+		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_HERO"
+		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_HERO"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+		"AttackType"				"normal"
+		"ArmorType"					"heavy"
+
+		"VisionDaytimeRange"		"900"
+		"VisionNighttimeRange"		"800"
+
+		"HasInventory"				"0"
+	}
+
+	// Voodoo Doll, its behavior is in modifier_voodoo_shaman_doll.lua
+	"npc_lia_voodoo_shaman_doll"
+	{
+		"BaseClass"					"npc_dota_creature"
+		"Model"						"models/items/witchdoctor/wd_ward/monke_monkes_puppet/monke_monkes_puppet.vmdl"
+		"ModelScale"				"1.0"
+		"Level"						"1"
+
+		"precache"
+		{
+			"model"		"models/items/witchdoctor/wd_ward/monke_monkes_puppet/monke_monkes_puppet.vmdl"
+		}
+
+		"ArmorPhysical"				"0"
+		"MagicalResistance"			"0"
+
+		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_NONE"
+
+		"BoundsHullName"			"DOTA_HULL_SIZE_HERO"
+		"HealthBarOffset"			"235"
+
+		"BountyXP"					"0"
+		"BountyGoldMin"				"0"
+		"BountyGoldMax"				"0"
+
+		"StatusHealth"				"9999"
+		"StatusHealthRegen"			"0"
+		"StatusMana"				"0"
+
+		"TeamName"					"DOTA_TEAM_NEUTRALS"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+		"AttackType"				"normal"
+		"ArmorType"					"heavy"
+
+		"VisionDaytimeRange"		"0"
+		"VisionNighttimeRange"		"0"
+
+		"HasInventory"				"0"
+	}
+}
