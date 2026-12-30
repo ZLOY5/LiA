@@ -1,6 +1,9 @@
 modifier_paladin_blizzard_thinker = class({})
 
 function modifier_paladin_blizzard_thinker:OnCreated(kv)
+	-- The modifier also exists on the client, where Timers and ApplyDamage are not available
+	if not IsServer() then return end
+
 	self.tick = self:GetAbility():GetSpecialValueFor("wave_interval")
 	self:StartIntervalThink(self.tick)
 end
