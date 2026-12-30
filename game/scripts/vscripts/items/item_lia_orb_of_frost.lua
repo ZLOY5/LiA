@@ -1,7 +1,6 @@
 item_lia_orb_of_frost = class({})
 
 LinkLuaModifier("modifier_item_lia_orb_of_frost", "items/item_lia_orb_of_frost", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_lia_orb_of_frost_aura_effect", "items/item_lia_orb_of_frost", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_lia_orb_of_frost_slow", "items/item_lia_orb_of_frost", LUA_MODIFIER_MOTION_NONE)
 
 function item_lia_orb_of_frost:GetIntrinsicModifierName()
@@ -34,7 +33,6 @@ end
 function modifier_item_lia_orb_of_frost:OnRefresh()
 	self.bonus_damage = self.ability:GetSpecialValueFor("bonus_damage")
 	self.bonus_mana = self.ability:GetSpecialValueFor("bonus_mana")
-	self.aura_radius = self.ability:GetSpecialValueFor("aura_radius")
 	self.orb_duration = self.ability:GetSpecialValueFor("orb_duration")
 end
 
@@ -56,61 +54,6 @@ end
 
 function modifier_item_lia_orb_of_frost:OnOrbImpact(event)
 	event.target:AddNewModifier(self.parent, self.ability, "modifier_item_lia_orb_of_frost_slow", {duration = self.orb_duration})
-end
-
-function modifier_item_lia_orb_of_frost:IsAura()
-	return true
-end
-
-function modifier_item_lia_orb_of_frost:GetAuraRadius()
-	return self.aura_radius
-end
-
-function modifier_item_lia_orb_of_frost:GetAuraSearchType()
-	return DOTA_UNIT_TARGET_BASIC + DOTA_UNIT_TARGET_HERO
-end
-
-function modifier_item_lia_orb_of_frost:GetAuraSearchTeam()
-	return DOTA_UNIT_TARGET_TEAM_FRIENDLY
-end
-
-function modifier_item_lia_orb_of_frost:GetAuraSearchFlags()
-	return DOTA_UNIT_TARGET_FLAG_INVULNERABLE
-end
-
-function modifier_item_lia_orb_of_frost:GetAuraDuration()
-	return 1
-end
-
-function modifier_item_lia_orb_of_frost:GetModifierAura()
-	return "modifier_item_lia_orb_of_frost_aura_effect"
-end
-
----@class modifier_item_lia_orb_of_frost_aura_effect:CDOTA_Modifier_Lua
-modifier_item_lia_orb_of_frost_aura_effect = class({})
-
-function modifier_item_lia_orb_of_frost_aura_effect:IsHidden() return false end
-function modifier_item_lia_orb_of_frost_aura_effect:IsPurgable() return false end
-
-function modifier_item_lia_orb_of_frost_aura_effect:DeclareFunctions()
-	return {
-		MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE,
-		MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT
-	}
-end
-
-function modifier_item_lia_orb_of_frost_aura_effect:OnCreated()
-	self.ability = self:GetAbility()
-	self.aura_attack_speed = self.ability:GetSpecialValueFor("aura_attack_speed")
-	self.aura_movement_speed = self.ability:GetSpecialValueFor("aura_movement_speed")
-end
-
-function modifier_item_lia_orb_of_frost_aura_effect:GetModifierMoveSpeedBonus_Percentage()
-	return self.aura_movement_speed
-end
-
-function modifier_item_lia_orb_of_frost_aura_effect:GetModifierAttackSpeedBonus_Constant()
-	return self.aura_attack_speed
 end
 
 ---@class modifier_item_lia_orb_of_frost_slow:CDOTA_Modifier_Lua

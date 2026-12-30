@@ -97,11 +97,11 @@ function modifier_item_lia_ice_sword:GetAuraSearchType()
 end
 
 function modifier_item_lia_ice_sword:GetAuraSearchTeam()
-	return DOTA_UNIT_TARGET_TEAM_FRIENDLY
+	return DOTA_UNIT_TARGET_TEAM_ENEMY
 end
 
 function modifier_item_lia_ice_sword:GetAuraSearchFlags()
-	return DOTA_UNIT_TARGET_FLAG_INVULNERABLE
+	return DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES + DOTA_UNIT_TARGET_FLAG_INVULNERABLE
 end
 
 function modifier_item_lia_ice_sword:GetAuraDuration()
@@ -116,6 +116,7 @@ end
 modifier_item_lia_ice_sword_aura_effect = class({})
 
 function modifier_item_lia_ice_sword_aura_effect:IsHidden() return false end
+function modifier_item_lia_ice_sword_aura_effect:IsDebuff() return true end
 function modifier_item_lia_ice_sword_aura_effect:IsPurgable() return false end
 
 function modifier_item_lia_ice_sword_aura_effect:DeclareFunctions()
@@ -127,16 +128,16 @@ end
 
 function modifier_item_lia_ice_sword_aura_effect:OnCreated()
 	self.ability = self:GetAbility()
-	self.aura_attack_speed = self.ability:GetSpecialValueFor("aura_attack_speed")
-	self.aura_movement_speed = self.ability:GetSpecialValueFor("aura_movement_speed")
+	self.aura_attack_slow = self.ability:GetSpecialValueFor("aura_attack_slow")
+	self.aura_movement_slow = self.ability:GetSpecialValueFor("aura_movement_slow")
 end
 
 function modifier_item_lia_ice_sword_aura_effect:GetModifierMoveSpeedBonus_Percentage()
-	return self.aura_movement_speed
+	return -self.aura_movement_slow
 end
 
 function modifier_item_lia_ice_sword_aura_effect:GetModifierAttackSpeedBonus_Constant()
-	return self.aura_attack_speed
+	return -self.aura_attack_slow
 end
 
 ---@class modifier_item_lia_ice_sword_slow:CDOTA_Modifier_Lua
