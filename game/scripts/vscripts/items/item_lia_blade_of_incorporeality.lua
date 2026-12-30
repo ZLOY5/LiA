@@ -1,6 +1,7 @@
 item_lia_blade_of_incorporeality = class({})
 LinkLuaModifier("modifier_blade_of_incorporeality","items/item_lia_blade_of_incorporeality.lua",LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_blade_of_incorporeality_active","items/item_lia_blade_of_incorporeality.lua",LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_blade_of_incorporeality_aura_effect","items/item_lia_blade_of_incorporeality.lua",LUA_MODIFIER_MOTION_NONE)
 
 function item_lia_blade_of_incorporeality:GetIntrinsicModifierName()
 	return "modifier_blade_of_incorporeality"
@@ -73,8 +74,66 @@ function modifier_blade_of_incorporeality:OnCreated(kv)
 	self.bonus_attack_speed = self:GetAbility():GetSpecialValueFor("bonus_attack_speed")
 	self.evasion = self:GetAbility():GetSpecialValueFor("evasion")
 	self.active_evasion = self:GetAbility():GetSpecialValueFor("active_evasion")
+	self.aura_radius = self:GetAbility():GetSpecialValueFor("aura_radius")
 end
 
+function modifier_blade_of_incorporeality:IsAura()
+	return true
+end
+
+function modifier_blade_of_incorporeality:GetAuraRadius()
+	return self.aura_radius
+end
+
+function modifier_blade_of_incorporeality:GetAuraSearchTeam()
+	return DOTA_UNIT_TARGET_TEAM_FRIENDLY
+end
+
+function modifier_blade_of_incorporeality:GetAuraSearchType()
+	return DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC
+end
+
+function modifier_blade_of_incorporeality:GetAuraSearchFlags()
+	return DOTA_UNIT_TARGET_FLAG_INVULNERABLE
+end
+
+function modifier_blade_of_incorporeality:GetModifierAura()
+	return "modifier_blade_of_incorporeality_aura_effect"
+end
+
+-------------------------------------------------------------------------------
+
+-- Continues the aura of Stormwind Horn, a component of the blade
+modifier_blade_of_incorporeality_aura_effect = class({})
+
+function modifier_blade_of_incorporeality_aura_effect:IsHidden()
+	return false
+end
+
+function modifier_blade_of_incorporeality_aura_effect:IsPurgable()
+	return false
+end
+
+function modifier_blade_of_incorporeality_aura_effect:DeclareFunctions()
+	return {
+		MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE_UNIQUE,
+		MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
+	}
+end
+
+function modifier_blade_of_incorporeality_aura_effect:OnCreated(kv)
+	self.aura_attack_speed = self:GetAbility():GetSpecialValueFor("aura_attack_speed")
+	self.aura_movement_speed = self:GetAbility():GetSpecialValueFor("aura_movement_speed")
+end
+
+-- The unique property does not add up with the Horn's own movement speed
+function modifier_blade_of_incorporeality_aura_effect:GetModifierMoveSpeedBonus_Percentage_Unique()
+	return self.aura_movement_speed
+end
+
+function modifier_blade_of_incorporeality_aura_effect:GetModifierAttackSpeedBonus_Constant()
+	return self.aura_attack_speed
+end
 
 -------------------------------------------------------------------------------
 
