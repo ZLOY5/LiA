@@ -1,0 +1,59 @@
+"DotaItems"
+{
+	"item_recipe_lia_arbiter_amulet"
+	{
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"BaseClass"						"item_datadriven"
+		"ItemCost"						"650"
+		"ItemShopTags"					"int;armor;hard_to_tag"
+		"ItemKillable"					"0"
+		"ItemRecipe"					"1"
+		"AbilityTextureName"			"recipe"
+		"ItemResult"					"item_lia_arbiter_amulet"
+		"ItemRequirements"
+		{
+			"01"						"item_lia_knight_shield;item_lia_staff;item_lia_staff;item_lia_staff;item_lia_amulet"
+		}
+	}
+
+	"item_lia_arbiter_amulet"
+	{
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_lia_arbiter_amulet"
+		"ItemCost"						"1935"
+		"ItemKillable"					"0"
+		"ItemDroppable"					"1"
+		"ItemSellable"					"1"
+		"ItemPurchasable"				"1"
+		"ItemQuality"					"epic"
+		"ItemAliases"					"амулет вершителя;ав;арбитр;arbiter amulet;arbiter;aa"
+		"AbilityTextureName"			"item_lotus_orb"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"12.0"
+		"AbilityManaCost"				"100"
+		"ItemRequiresCharges"			"0"
+		"ItemDisplayCharges"			"1"
+		"ItemInitialCharges"			"0"
+		"ItemStackable"					"0"
+		"ItemPermanent"					"1"
+
+		"precache"
+		{
+			"particle"	"particles/custom/items/arbiter_amulet_verdict.vpcf"
+			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_dark_willow.vsndevts"
+		}
+
+		"AbilityValues"
+		{
+			"bonus_intelligence"				"40"
+			"bonus_armor"						"8"
+			"bonus_health"						"325"
+			"damage_return"						"20"
+			"max_charges"						"10"
+			"verdict_duration"					"10"
+			"verdict_damage"					"150"
+			"verdict_damage_per_charge"			"100"
+		}
+	}
+}

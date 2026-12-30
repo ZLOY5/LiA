@@ -368,6 +368,7 @@ local DAMAGE_RETURN_ITEMS = {
 	"item_lia_knight_shield",
 	"item_lia_knight_cuirass",
 	"item_lia_dragon_shield",
+	"item_lia_arbiter_amulet",
 }
 
 function IsDamageReturnItem(itemName)
