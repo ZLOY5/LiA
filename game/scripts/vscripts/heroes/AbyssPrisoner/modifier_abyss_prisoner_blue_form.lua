@@ -16,7 +16,7 @@ end
 --------------------------------------------------------------------------------
 
 function modifier_abyss_prisoner_blue_form:GetTexture()
-	return "spectre_dispersion"
+	return "custom/abyss_prisoner_blue_form"
 end
 
 --------------------------------------------------------------------------------

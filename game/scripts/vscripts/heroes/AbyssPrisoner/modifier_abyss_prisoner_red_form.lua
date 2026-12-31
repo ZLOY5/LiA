@@ -16,7 +16,7 @@ end
 --------------------------------------------------------------------------------
 
 function modifier_abyss_prisoner_red_form:GetTexture()
-	return "bloodseeker_blood_mist"
+	return "custom/abyss_prisoner_red_form"
 end
 
 --------------------------------------------------------------------------------
