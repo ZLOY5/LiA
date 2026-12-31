@@ -262,6 +262,8 @@
 		"npc_dota_hero_tiny"	"Каменный Гигант"
 		"npc_dota_hero_lone_druid"	"Верховный Друид"
 		"npc_dota_hero_enigma"	"Манипулятор Энергии"
+		"npc_dota_hero_sven"	"Пленник Бездны"
+		"npc_dota_hero_primal_beast"	"Рыцарь Хаоса"
 		"npc_dota_hero_elder_titan"	"Вождь Минотавров"	
 		"npc_dota_hero_phantom_assassin"	"Валькирия"
 		"npc_dota_hero_axe"	"Вождь Орков"
@@ -329,6 +331,7 @@
 		"lia_hud_error_mana_potion_full_mana"	"Запас маны полон"
 		"lia_hud_error_cant_have_two_divine_armor" "Нельзя носить более одного экземпляра Доспехов Бога"
 		"lia_hud_error_item_no_charges"	"На предмете нет зарядов"
+		"lia_hud_error_knight_of_chaos_red_mist"	"«Красный Туман» не действует между раундами"
 		"error_must_target_mana_unit" "Нельзя применять на воинах без маны"
 		"lia_hud_error_target_at_full_health"	"Цель абсолютно здорова"
 
@@ -2788,6 +2791,77 @@
 		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_Description"	"Прерываемое. Манипулятор Энергии каждую секунду выпускает в указанном месте волну энергии, которая ранит всех врагов в радиусе %radius%. За каждую волну он платит маной и останавливается, когда её не хватает."
 		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_damage"	"УРОН ВОЛНЫ:"
 		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_radius"	"РАДИУС:"
+
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom"	"Притяжение Рока"
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom_Description"	"Создаёт тёмную зону радиусом %radius%. Через %delay% сек. она схлопывается и наносит урон врагам.<br><font color='#5b93ff'>Синяя форма:</font> враги стягиваются к центру зоны и оглушаются на %stun_duration% сек.<br><font color='#ff4c4c'>Красная форма:</font> враги притягиваются к герою и замедляются на %move_slow_percent%%% на %slow_duration% сек."
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom_damage"	"УРОН:"
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom_strength_damage"	"МНОЖИТЕЛЬ СИЛЫ:"
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_pull_of_doom_slow"	"Притяжение Рока"
+		"DOTA_Tooltip_modifier_abyss_prisoner_pull_of_doom_slow_Description"	"Скорость передвижения изменена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%."
+
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift"	"Переливание сущности"
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_Description"	"Рывок в указанную точку, который меняет форму героя.<br>При переходе в <font color='#ff4c4c'>красную форму:</font> рык в радиусе %roar_radius% отнимает часть максимального здоровья врагов и на %roar_duration% сек. снижает их урон на %damage_reduction%%%.<br>При переходе в <font color='#5b93ff'>синюю форму:</font> щит, который %shield_duration% сек. поглощает урон."
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_roar_health_percent"	"%УРОН ОТ МАКС. ЗДОРОВЬЯ:"
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_roar_max_damage"	"НЕ БОЛЬШЕ:"
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_shield_health_percent"	"%ЩИТ ОТ МАКС. ЗДОРОВЬЯ:"
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_roar"	"Устрашающий рык"
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_roar_Description"	"Наносимый урон изменён на %dMODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE%%%."
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_shield"	"Щит Пустоты"
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_shield_Description"	"Поглощает урон. Число показывает, сколько ещё осталось."
+
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence"	"Сущность Бездны"
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence_Description"	"<font color='#5b93ff'>Синяя форма:</font> увеличивает защиту, а удары врагов вызывают ответный взмах: удар героя или босса с шансом %return_chance%%%, остальных на каждый %return_hits%-й удар.<br><font color='#ff4c4c'>Красная форма:</font> даёт %crit_chance%%% шанс критического удара."
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence_bonus_armor"	"ЗАЩИТА (СИНЯЯ ФОРМА):"
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence_crit_damage"	"%КРИТИЧЕСКИЙ УРОН (КРАСНАЯ ФОРМА):"
+
+		"DOTA_Tooltip_ability_abyss_prisoner_blood_bond"	"Кровавая связь"
+		"DOTA_Tooltip_ability_abyss_prisoner_blood_bond_Description"	"Каждая применённая способность завершается круговым взмахом, который наносит врагам в радиусе %radius% урон, зависящий от силы.<br><font color='#5b93ff'>Синяя форма:</font> герой исцеляется на величину нанесённого урона.<br><font color='#ff4c4c'>Красная форма:</font> взмах повторяется дважды."
+		"DOTA_Tooltip_ability_abyss_prisoner_blood_bond_strength_damage"	"МНОЖИТЕЛЬ СИЛЫ:"
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_blue_form"	"Синяя форма"
+		"DOTA_Tooltip_modifier_abyss_prisoner_blue_form_Description"	"Защита и исцеление. «Переливание сущности» сменит форму на <font color='#ff4c4c'>красную</font>."
+		"DOTA_Tooltip_modifier_abyss_prisoner_red_form"	"Красная форма"
+		"DOTA_Tooltip_modifier_abyss_prisoner_red_form_Description"	"Критические удары и двойной взмах. «Переливание сущности» сменит форму на <font color='#5b93ff'>синюю</font>."
+
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos"	"Аватар Хаоса"
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos_Description"	"На %duration% сек. увеличивает силу и размер героя и даёт преимущества обеих форм «Сущности Бездны». Каждые %pulse_interval% сек. импульс притягивает врагов в радиусе %pulse_radius% и наносит им урон, зависящий от силы."
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos_bonus_strength"	"СИЛА:"
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos_pulse_damage"	"УРОН ИМПУЛЬСА:"
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_avatar_of_chaos"	"Аватар Хаоса"
+		"DOTA_Tooltip_modifier_abyss_prisoner_avatar_of_chaos_Description"	"Сила увеличена на %dMODIFIER_PROPERTY_STATS_STRENGTH_BONUS%. Действуют преимущества обеих форм."
+
+		"DOTA_Tooltip_ability_knight_of_chaos_energy"	"Энергия хаоса"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_Description"	"Сгусток энергии перескакивает между врагами. У первой цели и далее через одну появляется Фантазм Хаоса: он живёт %phantom_duration% сек., не получает урона и наносит часть урона героя. Пока герой неуязвим от «Первозданного хаоса», фантазмы ждут."
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_targets"	"ЦЕЛЕЙ:"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_strength_damage"	"МНОЖИТЕЛЬ СИЛЫ:"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_attack_damage_percent"	"%УРОН ОТ АТАКИ:"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_phantom_damage_percent"	"%УРОН ФАНТАЗМА:"
+
+		"DOTA_Tooltip_ability_knight_of_chaos_primal_chaos"	"Первозданный хаос"
+		"DOTA_Tooltip_ability_knight_of_chaos_primal_chaos_Description"	"Рыцарь Хаоса теряет %health_cost_percent%%% текущего здоровья, но на %duration% сек. становится неуязвимым, а его атаки возвращают ему %lifesteal_percent%%% нанесённого урона. Если в конце у него достаточно здоровья, появляется Фантазм Хаоса."
+		"DOTA_Tooltip_ability_knight_of_chaos_primal_chaos_phantom_health_percent"	"%ЗДОРОВЬЯ ДЛЯ ФАНТАЗМА:"
+
+		"DOTA_Tooltip_modifier_knight_of_chaos_primal_chaos"	"Первозданный хаос"
+		"DOTA_Tooltip_modifier_knight_of_chaos_primal_chaos_Description"	"Неуязвим. Атаки восстанавливают здоровье."
+
+		"DOTA_Tooltip_ability_knight_of_chaos_increment"	"Приращение"
+		"DOTA_Tooltip_ability_knight_of_chaos_increment_Description"	"Каждый живой Фантазм Хаоса увеличивает силу героя. Призвав достаточно фантазмов, он навсегда получает 1 силы."
+		"DOTA_Tooltip_ability_knight_of_chaos_increment_strength_per_phantom"	"СИЛА ЗА ФАНТАЗМА:"
+		"DOTA_Tooltip_ability_knight_of_chaos_increment_phantoms_for_strength"	"ФАНТАЗМОВ ДЛЯ ПОСТОЯННОЙ СИЛЫ:"
+
+		"DOTA_Tooltip_modifier_knight_of_chaos_increment"	"Приращение"
+		"DOTA_Tooltip_modifier_knight_of_chaos_increment_Description"	"Сила увеличена на %dMODIFIER_PROPERTY_STATS_STRENGTH_BONUS%."
+
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist"	"Красный Туман"
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist_Description"	"Все в радиусе %radius%, включая самого героя, теряются в тумане на %duration% сек. Когда он рассеется, выбирается случайная половина: враги умирают, а вражеские герои и мегабоссы получают урон, союзники лечатся. За каждого такого героя или мегабосса появляется Фантазм Хаоса. Между раундами не действует."
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist_damage"	"УРОН ИЛИ ЛЕЧЕНИЕ:"
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist_max_targets"	"МАКСИМУМ ЦЕЛЕЙ:"
+
+		"DOTA_Tooltip_modifier_knight_of_chaos_red_mist"	"Красный Туман"
+		"DOTA_Tooltip_modifier_knight_of_chaos_red_mist_Description"	"Потерян в тумане."
 
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"Гигантский Прыжок"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"Ледяной Гигант подпрыгивает и обрушивается на землю, нанося урон всем врагам в радиусе %radius% и отбрасывая их. Враг под «Морозной Меткой» взлетает вместе с ним и получает двойной урон."

@@ -45,6 +45,7 @@ LinkLuaModifier( "modifier_archmage_polymorph_lua", "heroes/Archmage/modifier_ar
 LinkLuaModifier( "modifier_ragnor_model", "heroes/Ragnor/modifier_ragnor_model.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_ragnor_voice", "heroes/Ragnor/modifier_ragnor_voice.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_skeleton_thief_model", "heroes/SkeletonThief/modifier_skeleton_thief_model.lua", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier( "modifier_knight_of_chaos_model", "heroes/KnightOfChaos/modifier_knight_of_chaos_model.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_item_shield_of_death_armor", "items/modifier_item_shield_of_death_armor.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier( "modifier_demonologist_riual_of_summoning_status_effect", "heroes/Demonologist/modifier_demonologist_riual_of_summoning_status_effect.lua", LUA_MODIFIER_MOTION_NONE)
 
@@ -275,6 +276,7 @@ end
 -- Innate abilities are not learned, the hero has them from the start
 local INNATE_ABILITIES = {
     npc_dota_hero_skywrath_mage = "keeper_of_secrets_arcane_orb",
+    npc_dota_hero_sven = "abyss_prisoner_blood_bond",
 }
 
 function LiA:OnNPCSpawned( event )
@@ -304,6 +306,10 @@ function LiA:OnNPCSpawned( event )
                 stripsLeft = stripsLeft - 1
                 if stripsLeft > 0 then return 0.5 end
             end)
+        end
+
+        if spawnedUnit:GetUnitName() == "npc_dota_hero_primal_beast" and not spawnedUnit:HasModifier("modifier_knight_of_chaos_model") then
+            spawnedUnit:AddNewModifier(spawnedUnit, nil, "modifier_knight_of_chaos_model", nil)
         end
 
         if spawnedUnit:GetUnitName() == "npc_dota_hero_skeleton_king" and not spawnedUnit:HasModifier("modifier_skeleton_thief_model") then

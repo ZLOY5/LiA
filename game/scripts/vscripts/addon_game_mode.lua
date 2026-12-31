@@ -82,6 +82,8 @@ function Precache( context )
 		PrecacheUnitByNameAsync("npc_lia_ragnor_preview", function(...) end)
 		--Thief King
 		PrecacheUnitByNameAsync("npc_lia_skeleton_thief_preview", function(...) end)
+		--Knight of Chaos
+		PrecacheUnitByNameAsync("npc_lia_knight_of_chaos_preview", function(...) end)
 		--Butcher
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_undying.vsndevts", context)
 

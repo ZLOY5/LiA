@@ -268,6 +268,8 @@
 		"npc_dota_hero_tiny"	"Stone Giant"
 		"npc_dota_hero_lone_druid"	"Arch Druid"
 		"npc_dota_hero_enigma"	"Energy Manipulator"
+		"npc_dota_hero_sven"	"Prisoner of the Abyss"
+		"npc_dota_hero_primal_beast"	"Chaos Knight"
 		"npc_dota_hero_elder_titan"	"Tauren Chieftain"	
 		"npc_dota_hero_phantom_assassin"	"Valkyrie"
 		"npc_dota_hero_axe"	"Orc Chieftain"
@@ -330,6 +332,7 @@
 		"lia_hud_error_mana_potion_full_mana"	"Already at full mana"
 		"lia_hud_error_cant_have_two_divine_armor" "You cannot carry more than one Divine Armor"
 		"lia_hud_error_item_no_charges"	"The item has no charges"
+		"lia_hud_error_knight_of_chaos_red_mist"	"Red Mist does not work between rounds"
 		"error_must_target_mana_unit" "Must target units with mana"
 		"lia_hud_error_target_at_full_health"	"The target has full health"
 
@@ -2808,6 +2811,77 @@
 		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_Description"	"Channeled. Every second Energy Manipulator releases a wave of energy at the chosen point that damages all enemies in a %radius% radius. He pays mana for each wave and stops when he runs out of it."
 		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_damage"	"WAVE DAMAGE:"
 		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_radius"	"RADIUS:"
+
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom"	"Pull of Doom"
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom_Description"	"Creates a dark zone with a %radius% radius. In %delay% sec. it collapses and damages enemies.<br><font color='#5b93ff'>Blue form:</font> enemies are pulled to the centre of the zone and stunned for %stun_duration% sec.<br><font color='#ff4c4c'>Red form:</font> enemies are pulled to the hero and slowed by %move_slow_percent%%% for %slow_duration% sec."
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom_damage"	"DAMAGE:"
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom_strength_damage"	"STRENGTH MULTIPLIER:"
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_pull_of_doom_slow"	"Pull of Doom"
+		"DOTA_Tooltip_modifier_abyss_prisoner_pull_of_doom_slow_Description"	"Movement speed is changed by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%."
+
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift"	"Essence Shift"
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_Description"	"A dash to the chosen point that changes the form of the hero.<br>Turning to the <font color='#ff4c4c'>red form:</font> a roar in a %roar_radius% radius takes a part of the maximum health of enemies and reduces their damage by %damage_reduction%%% for %roar_duration% sec.<br>Turning to the <font color='#5b93ff'>blue form:</font> a shield that absorbs damage for %shield_duration% sec."
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_roar_health_percent"	"%DAMAGE FROM MAX HEALTH:"
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_roar_max_damage"	"NO MORE THAN:"
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_shield_health_percent"	"%SHIELD FROM MAX HEALTH:"
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_roar"	"Frightening Roar"
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_roar_Description"	"Damage dealt is changed by %dMODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE%%%."
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_shield"	"Shield of the Void"
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_shield_Description"	"Absorbs damage. The number shows how much is left."
+
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence"	"Essence of the Abyss"
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence_Description"	"<font color='#5b93ff'>Blue form:</font> increases armor, and enemy hits cause a return swing: with a %return_chance%%% chance for heroes and bosses, on every %return_hits%th hit of the others.<br><font color='#ff4c4c'>Red form:</font> gives a %crit_chance%%% chance of a critical strike."
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence_bonus_armor"	"ARMOR (BLUE FORM):"
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence_crit_damage"	"%CRITICAL DAMAGE (RED FORM):"
+
+		"DOTA_Tooltip_ability_abyss_prisoner_blood_bond"	"Blood Bond"
+		"DOTA_Tooltip_ability_abyss_prisoner_blood_bond_Description"	"Every ability used ends with a circular swing that deals damage based on strength to enemies in a %radius% radius.<br><font color='#5b93ff'>Blue form:</font> the hero is healed for the damage dealt.<br><font color='#ff4c4c'>Red form:</font> there are two swings."
+		"DOTA_Tooltip_ability_abyss_prisoner_blood_bond_strength_damage"	"STRENGTH MULTIPLIER:"
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_blue_form"	"Blue Form"
+		"DOTA_Tooltip_modifier_abyss_prisoner_blue_form_Description"	"Armor and healing. Essence Shift will change the form to <font color='#ff4c4c'>red</font>."
+		"DOTA_Tooltip_modifier_abyss_prisoner_red_form"	"Red Form"
+		"DOTA_Tooltip_modifier_abyss_prisoner_red_form_Description"	"Critical strikes and a double swing. Essence Shift will change the form to <font color='#5b93ff'>blue</font>."
+
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos"	"Avatar of Chaos"
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos_Description"	"For %duration% sec. increases the strength and size of the hero and gives him the gifts of both forms of Essence of the Abyss. Every %pulse_interval% sec. a pulse pulls enemies in a %pulse_radius% radius and deals damage based on strength."
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos_bonus_strength"	"STRENGTH:"
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos_pulse_damage"	"PULSE DAMAGE:"
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_avatar_of_chaos"	"Avatar of Chaos"
+		"DOTA_Tooltip_modifier_abyss_prisoner_avatar_of_chaos_Description"	"Strength is increased by %dMODIFIER_PROPERTY_STATS_STRENGTH_BONUS%. Gifts of both forms are active."
+
+		"DOTA_Tooltip_ability_knight_of_chaos_energy"	"Energy of Chaos"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_Description"	"A bolt of energy jumps between enemies. A Phantom of Chaos appears next to the first target and then next to every other one: it lives for %phantom_duration% sec., takes no damage and deals a part of the hero's damage. While the hero is invulnerable from Primal Chaos, the phantoms wait."
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_targets"	"TARGETS:"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_strength_damage"	"STRENGTH MULTIPLIER:"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_attack_damage_percent"	"%DAMAGE FROM ATTACK:"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_phantom_damage_percent"	"%PHANTOM DAMAGE:"
+
+		"DOTA_Tooltip_ability_knight_of_chaos_primal_chaos"	"Primal Chaos"
+		"DOTA_Tooltip_ability_knight_of_chaos_primal_chaos_Description"	"Chaos Knight loses %health_cost_percent%%% of his current health, but becomes invulnerable for %duration% sec., and his attacks restore %lifesteal_percent%%% of the damage dealt. If he has enough health at the end, a Phantom of Chaos appears."
+		"DOTA_Tooltip_ability_knight_of_chaos_primal_chaos_phantom_health_percent"	"%HEALTH FOR A PHANTOM:"
+
+		"DOTA_Tooltip_modifier_knight_of_chaos_primal_chaos"	"Primal Chaos"
+		"DOTA_Tooltip_modifier_knight_of_chaos_primal_chaos_Description"	"Invulnerable. Attacks restore health."
+
+		"DOTA_Tooltip_ability_knight_of_chaos_increment"	"Increment"
+		"DOTA_Tooltip_ability_knight_of_chaos_increment_Description"	"Every living Phantom of Chaos increases the strength of the hero. After summoning enough phantoms he gains 1 strength permanently."
+		"DOTA_Tooltip_ability_knight_of_chaos_increment_strength_per_phantom"	"STRENGTH PER PHANTOM:"
+		"DOTA_Tooltip_ability_knight_of_chaos_increment_phantoms_for_strength"	"PHANTOMS FOR PERMANENT STRENGTH:"
+
+		"DOTA_Tooltip_modifier_knight_of_chaos_increment"	"Increment"
+		"DOTA_Tooltip_modifier_knight_of_chaos_increment_Description"	"Strength is increased by %dMODIFIER_PROPERTY_STATS_STRENGTH_BONUS%."
+
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist"	"Red Mist"
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist_Description"	"Everybody in a %radius% radius, including the hero himself, is lost in the mist for %duration% sec. When it clears, a random half of them is chosen: enemies die, enemy heroes and megabosses take damage instead, allies are healed. Every such hero or megaboss gives a Phantom of Chaos. Does not work between rounds."
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist_damage"	"DAMAGE OR HEALING:"
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist_max_targets"	"MAXIMUM TARGETS:"
+
+		"DOTA_Tooltip_modifier_knight_of_chaos_red_mist"	"Red Mist"
+		"DOTA_Tooltip_modifier_knight_of_chaos_red_mist_Description"	"Lost in the mist."
 
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"Giant Leap"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"Ice Giant leaps up and crashes down, damaging all enemies in a %radius% radius and knocking them back. An enemy under Frost Mark is tossed into the air with him and takes double damage."

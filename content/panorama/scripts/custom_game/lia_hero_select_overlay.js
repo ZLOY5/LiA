@@ -102,6 +102,7 @@ var PREVIEW_UNITS = {
 	npc_dota_hero_wisp: "npc_lia_golem_preview",
 	npc_dota_hero_pangolier: "npc_lia_ragnor_preview",
 	npc_dota_hero_skeleton_king: "npc_lia_skeleton_thief_preview",
+	npc_dota_hero_primal_beast: "npc_lia_knight_of_chaos_preview",
 };
 var PREVIEW_PANEL_ID = "LiaHeroPreview";
 
@@ -158,8 +159,15 @@ var PORTRAIT_MODELS = {
 		card: { width: 738, height: 803, left: -315, top: -286 },
 		tile: { width: 687, height: 747, left: -293, top: -269 },
 	},
+	npc_dota_hero_primal_beast: {
+		unit: "npc_lia_knight_of_chaos_preview",
+		background: "gradient( radial, 50% 33%, 0% 0%, 75% 75%, from( #7a2216 ), to( #160508 ) )",
+		card: { width: 700, height: 762, left: -295, top: -256 },
+		tile: { width: 652, height: 709, left: -275, top: -238 },
+	},
 };
 var PORTRAIT_MODEL_ID = "LiaPortraitModel";
+var PORTRAIT_BACKGROUND = "gradient( linear, 0% 0%, 0% 100%, from( #1d5a78 ), to( #04141c ) )";
 
 // stockPanels - Dota's picture and video that the model replaces
 function UpdatePortraitModel(container, hero, frameName, stockPanels) {
@@ -182,7 +190,7 @@ function UpdatePortraitModel(container, hero, frameName, stockPanels) {
 		scene.liaChecks = 0;
 		container.style.overflow = "clip";
 		// The scene background is transparent, so we set the color ourselves
-		container.style.backgroundColor = "gradient( linear, 0% 0%, 0% 100%, from( #1d5a78 ), to( #04141c ) )";
+		container.style.backgroundColor = model.background || PORTRAIT_BACKGROUND;
 	} else if (scene && (!model || scene.liaUnit !== model.unit)) {
 		// For another hero with a live model a new scene is created at the next check
 		scene.DeleteAsync(0);

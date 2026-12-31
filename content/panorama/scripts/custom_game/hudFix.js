@@ -54,6 +54,7 @@ function hidePanel(parent, id) {
 	$.Schedule(1, updateAghsStatus);
 	$.Schedule(0.1, updatePreGame);
 	$.Schedule(0.1, updateShop);
+	$.Schedule(0.1, updatePortraitGlow);
 
 	dotaHud.FindChildTraverse("PreGame").FindChildTraverse("HeaderCenter").style.marginLeft = "1150px";
 	hidePanel(dotaHud.FindChildTraverse("PreGame"), "TeamPurchasesStrategyControl");
@@ -218,6 +219,7 @@ var HEROES_WITHOUT_SETS = {
 	npc_dota_hero_wisp: true, // Golem
 	npc_dota_hero_pangolier: true, // Ice Giant
 	npc_dota_hero_skeleton_king: true, // Thief King
+	npc_dota_hero_primal_beast: true, // Knight of Chaos
 };
 
 function fixHeroSets(preGame, heroName) {
@@ -475,6 +477,47 @@ function updatePinnedItems() {
 		var slot = pinnedList.GetChild(k);
 		slot.FindChild("RemoveButton").visible = !!pinnedItems[k] && slot.BHasHoverStyle();
 	}
+}
+
+// The live portrait does not show status effects, so the form of the Prisoner of the Abyss is a glow
+// along the edge of the portrait. The picture itself keeps its colors
+var PORTRAIT_GLOWS = {
+	modifier_abyss_prisoner_blue_form: "#2f7dff",
+	modifier_abyss_prisoner_red_form: "#ff2a1a",
+};
+
+var portraitGlow = null;
+var portraitGlowColor = null;
+
+function getPortraitGlowColor(unit) {
+	if (Entities.GetUnitName(unit) !== "npc_dota_hero_sven") return null;
+	for (var i = 0; i < Entities.GetNumBuffs(unit); i++) {
+		var color = PORTRAIT_GLOWS[Buffs.GetName(unit, Entities.GetBuff(unit, i))];
+		if (color) return color;
+	}
+	return null;
+}
+
+function updatePortraitGlow() {
+	$.Schedule(0.1, updatePortraitGlow);
+
+	var color = getPortraitGlowColor(Players.GetLocalPlayerPortraitUnit());
+	if (color === portraitGlowColor) return;
+
+	if (!portraitGlow || !portraitGlow.IsValid()) {
+		var container = dotaHud.FindChildTraverse("PortraitContainer");
+		if (!container) return;
+		// The panel may be left from the previous load of this script
+		portraitGlow = container.FindChildTraverse("LiaPortraitGlow") || $.CreatePanel("Panel", container, "LiaPortraitGlow");
+		portraitGlow.hittest = false;
+		portraitGlow.style.width = "100%";
+		portraitGlow.style.height = "100%";
+	}
+	if (color)
+		portraitGlow.style.backgroundColor =
+			"gradient( radial, 50% 50%, 0% 0%, 75% 75%, from( " + color + "00 ), color-stop( 0.55, " + color + "00 ), to( " + color + "ff ) )";
+	portraitGlow.style.visibility = color ? "visible" : "collapse";
+	portraitGlowColor = color;
 }
 
 var shopPanel = null;

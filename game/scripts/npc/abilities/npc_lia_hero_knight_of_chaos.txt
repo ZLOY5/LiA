@@ -1,0 +1,126 @@
+"DotaAbilities"
+{
+	"knight_of_chaos_energy"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/KnightOfChaos/knight_of_chaos_energy.lua"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+		"AbilityTextureName"		"chaos_knight_chaos_bolt"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"1"
+		"LevelsBetweenUpgrades"		"2"
+		"AbilityCastRange"			"700"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_chaos_knight.vsndevts"
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_terrorblade.vsndevts"
+			"particle"					"particles/units/heroes/hero_chaos_knight/chaos_knight_chaos_bolt.vpcf"
+			"particle"					"particles/units/heroes/hero_chaos_knight/chaos_knight_chaos_bolt_explosion.vpcf"
+			"particle"					"particles/units/heroes/hero_bloodseeker/bloodseeker_scepter_blood_mist_activation.vpcf"
+			"particle"					"particles/status_fx/chaos_knight_armageddon_illusion_status_effect.vpcf"
+		}
+		"AbilityCooldown"			"13"
+		"AbilityManaCost"			"50 55 60"
+		"AbilityValues"
+		{
+			"targets"					"5 7 9"
+			"strength_damage"			"0.5 1 1.5"
+			"attack_damage_percent"		"30 40 50"
+			"bounce_radius"				"700"
+			"bolt_speed"				"500"
+			"phantom_damage_percent"	"30 40 50"
+			"phantom_duration"			"4.4"
+		}
+	}
+
+	"knight_of_chaos_primal_chaos"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/KnightOfChaos/knight_of_chaos_primal_chaos.lua"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityTextureName"		"custom/knight_of_chaos_primal_chaos"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+		"AbilityCastPoint"			"0.3"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_4"
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_chaos_knight.vsndevts"
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_terrorblade.vsndevts"
+			"particle"					"particles/units/heroes/hero_sven/sven_spell_gods_strength.vpcf"
+			"particle"					"particles/status_fx/status_effect_gods_strength.vpcf"
+			"particle"					"particles/generic_gameplay/generic_lifesteal.vpcf"
+			"particle"					"particles/units/heroes/hero_bloodseeker/bloodseeker_scepter_blood_mist_activation.vpcf"
+			"particle"					"particles/status_fx/chaos_knight_armageddon_illusion_status_effect.vpcf"
+		}
+		"AbilityCooldown"			"22 19 16"
+		"AbilityManaCost"			"55 60 65"
+		"AbilityValues"
+		{
+			"health_cost_percent"		"80"
+			"duration"					"6"
+			"lifesteal_percent"			"100"
+			"phantom_health_percent"	"45 40 35"
+		}
+	}
+
+	"knight_of_chaos_increment"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/KnightOfChaos/knight_of_chaos_increment.lua"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"		"custom/knight_of_chaos_increment"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+		"AbilityValues"
+		{
+			"strength_per_phantom"		"2 3 4"
+			"phantoms_for_strength"		"8 7 6"
+		}
+	}
+
+	"knight_of_chaos_red_mist"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/KnightOfChaos/knight_of_chaos_red_mist.lua"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityType"				"DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_PURE"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+		"AbilityTextureName"		"custom/knight_of_chaos_red_mist"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"5"
+		"LevelsBetweenUpgrades"		"4"
+		"AbilityCastPoint"			"0.4"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_6"
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_chaos_knight.vsndevts"
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_terrorblade.vsndevts"
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_bloodseeker.vsndevts"
+			"particle"					"particles/units/heroes/hero_bloodseeker/bloodseeker_scepter_blood_mist_aoe_projected.vpcf"
+			"particle"					"particles/units/heroes/hero_bloodseeker/bloodseeker_scepter_blood_mist_aoe_pulse.vpcf"
+			"particle"					"particles/units/heroes/hero_bloodseeker/bloodseeker_scepter_blood_mist_aoe_pulse_ring.vpcf"
+			"particle"					"particles/units/heroes/hero_chaos_knight/chaos_knight_chaos_bolt_explosion.vpcf"
+			"particle"					"particles/units/heroes/hero_bloodseeker/bloodseeker_scepter_blood_mist_activation.vpcf"
+			"particle"					"particles/status_fx/chaos_knight_armageddon_illusion_status_effect.vpcf"
+		}
+		"AbilityCooldown"			"90"
+		"AbilityManaCost"			"90 110 130"
+		"AbilityValues"
+		{
+			"radius"					"500"
+			"max_targets"				"20 24 28"
+			"damage"					"600 750 900"
+			"duration"					"4"
+		}
+	}
+}

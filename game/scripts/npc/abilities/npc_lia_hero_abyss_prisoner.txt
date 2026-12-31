@@ -1,0 +1,164 @@
+"DotaAbilities"
+{
+	"abyss_prisoner_pull_of_doom"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/AbyssPrisoner/abyss_prisoner_pull_of_doom.lua"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+		"AbilityTextureName"		"custom/abyss_prisoner_pull_of_doom"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"1"
+		"LevelsBetweenUpgrades"		"2"
+		"AbilityCastRange"			"500"
+		"AbilityCastPoint"			"0.1"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_abyssal_underlord.vsndevts"
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_marci.vsndevts"
+			"particle"					"particles/custom/abyss_prisoner/pitblue/underlord_pitofmalice.vpcf"
+			"particle"					"particles/custom/abyss_prisoner/pit_red/underlord_pitofmalice.vpcf"
+			"particle"					"particles/custom/abyss_prisoner/pulseblue/pull_finish.vpcf"
+			"particle"					"particles/custom/abyss_prisoner/pulse_red/pull_finish.vpcf"
+		}
+		"AbilityCooldown"			"14 12 10"
+		"AbilityManaCost"			"65 80 95"
+		"AbilityValues"
+		{
+			"damage"					"100 200 300"
+			"strength_damage"			"1 1.5 2"
+			"radius"					"275"
+			"delay"						"1.2"
+			"stun_duration"				"1"
+			"move_slow_percent"			"50"
+			"slow_duration"				"3"
+			"pull_distance"				"500"
+			"pull_duration"				"0.5"
+		}
+	}
+
+	"abyss_prisoner_essence_shift"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/AbyssPrisoner/abyss_prisoner_essence_shift.lua"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_PURE"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"custom/abyss_prisoner_essence_shift"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+		"AbilityCastRange"			"500"
+		"AbilityCastPoint"			"0.1"
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_sven.vsndevts"
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_phantom_lancer.vsndevts"
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_abaddon.vsndevts"
+			"particle"					"particles/units/heroes/hero_sven/sven_spell_warcry.vpcf"
+			"particle"					"particles/units/heroes/hero_sven/sven_spell_gods_strength.vpcf"
+			"particle"					"particles/units/heroes/hero_phantom_lancer/phantomlancer_edge_boost.vpcf"
+			"particle"					"particles/units/heroes/hero_abaddon/abaddon_aphotic_shield.vpcf"
+		}
+		"AbilityCooldown"			"12 9 6"
+		"AbilityManaCost"			"40 30 20"
+		"AbilityValues"
+		{
+			"distance"					"500"
+			"speed"						"1333"
+			"roar_radius"				"300"
+			"roar_health_percent"		"5 10 15"
+			"roar_max_damage"			"150 300 450"
+			"damage_reduction"			"30"
+			"roar_duration"				"5"
+			"shield_health_percent"		"10 15 20"
+			"shield_duration"			"5"
+		}
+	}
+
+	"abyss_prisoner_abyss_essence"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/AbyssPrisoner/abyss_prisoner_abyss_essence.lua"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"		"custom/abyss_prisoner_abyss_essence"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"2"
+		"LevelsBetweenUpgrades"		"2"
+		"AbilityValues"
+		{
+			"bonus_armor"				"5 10 15"
+			"return_chance"				"20"
+			"return_hits"				"20"
+			"return_strength_damage"	"0.15"
+			"crit_chance"				"15"
+			"crit_damage"				"200 250 300"
+		}
+	}
+
+	"abyss_prisoner_blood_bond"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/AbyssPrisoner/abyss_prisoner_blood_bond.lua"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityTextureName"		"custom/abyss_prisoner_blood_bond"
+		"MaxLevel"					"1"
+		"RequiredLevel"				"1"
+		"LevelsBetweenUpgrades"		"2"
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_sven.vsndevts"
+			"particle"					"particles/custom/abyss_prisoner/spin_blue.vpcf"
+			"particle"					"particles/custom/abyss_prisoner/spin_red.vpcf"
+			"particle"					"particles/generic_gameplay/generic_lifesteal.vpcf"
+			"particle"					"particles/custom/abyss_prisoner/status_effect_gods_strength_blue.vpcf"
+			"particle"					"particles/status_fx/status_effect_gods_strength.vpcf"
+			"particle"					"particles/units/heroes/hero_sven/sven_spell_gods_strength_ambient.vpcf"
+		}
+		"AbilityValues"
+		{
+			"strength_damage"			"0.75"
+			"radius"					"300"
+		}
+	}
+
+	"abyss_prisoner_avatar_of_chaos"
+	{
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/AbyssPrisoner/abyss_prisoner_avatar_of_chaos.lua"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityType"				"DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+		"AbilityTextureName"		"custom/abyss_prisoner_avatar_of_chaos"
+		"MaxLevel"					"3"
+		"RequiredLevel"				"5"
+		"LevelsBetweenUpgrades"		"4"
+		"AbilityCastPoint"			"0.1"
+		"AbilityCastAnimation"		"ACT_DOTA_OVERRIDE_ABILITY_4"
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_sven.vsndevts"
+			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_marci.vsndevts"
+			"particle"					"particles/custom/abyss_prisoner/pulseblue/pull_finish.vpcf"
+			"particle"					"particles/custom/abyss_prisoner/pulse_red/pull_finish.vpcf"
+		}
+		"AbilityCooldown"			"100 90 80"
+		"AbilityManaCost"			"90 110 130"
+		"AbilityValues"
+		{
+			"bonus_strength"			"20 40 60"
+			"duration"					"20"
+			"model_scale"				"75"
+			"pulse_interval"			"1.5"
+			"pulse_radius"				"275"
+			"pulse_damage"				"100"
+			"pulse_strength_damage"		"1"
+			"pulse_pull"				"25"
+		}
+	}
+}

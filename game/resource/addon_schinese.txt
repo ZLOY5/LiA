@@ -147,6 +147,8 @@
 		"npc_dota_hero_tiny"	"石巨人"
 		"npc_dota_hero_lone_druid"	"大德鲁伊"
 		"npc_dota_hero_enigma"	"能量操纵者"
+		"npc_dota_hero_sven"	"深渊囚徒"
+		"npc_dota_hero_primal_beast"	"混沌骑士"
 		"npc_dota_hero_lion"	"术士"
 		"npc_dota_hero_slark"	"科瑞特"
 		"npc_dota_hero_luna"	"女猎手"
@@ -166,6 +168,7 @@
 		"lia_hud_error_mana_potion_full_mana"	"魔法值已经是满的."
 		"lia_hud_error_cant_have_two_divine_armor" "你只能装备一个神圣装甲."
 		"lia_hud_error_item_no_charges"	"物品没有充能"
+		"lia_hud_error_knight_of_chaos_red_mist"	"猩红迷雾在回合之间无效"
 		
 		
 		"DOTA_Tooltip_ability_3_wave_evasion"  "闪避"
@@ -1639,6 +1642,77 @@
 		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_Description"	"持续施法。能量操纵者每秒在指定地点释放一道能量波，对%radius%范围内的所有敌人造成伤害。每道能量波都消耗魔法，魔法不足时停止。"
 		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_damage"	"每波伤害:"
 		"DOTA_Tooltip_ability_energy_manipulator_energy_burst_radius"	"范围:"
+
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom"	"厄运引力"
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom_Description"	"创造半径%radius%的黑暗区域，%delay%秒后坍缩并伤害敌人。<br><font color='#5b93ff'>蓝色形态：</font>敌人被拉向区域中心并眩晕%stun_duration%秒。<br><font color='#ff4c4c'>红色形态：</font>敌人被拉向英雄，减速%move_slow_percent%%%，持续%slow_duration%秒。"
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom_damage"	"伤害："
+		"DOTA_Tooltip_ability_abyss_prisoner_pull_of_doom_strength_damage"	"力量系数："
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_pull_of_doom_slow"	"厄运引力"
+		"DOTA_Tooltip_modifier_abyss_prisoner_pull_of_doom_slow_Description"	"移动速度改变%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%。"
+
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift"	"精华转换"
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_Description"	"冲向选定地点并改变英雄形态。<br>变为<font color='#ff4c4c'>红色形态：</font>%roar_radius%范围内的怒吼造成敌人最大生命值一定比例的伤害，并使其伤害降低%damage_reduction%%%，持续%roar_duration%秒。<br>变为<font color='#5b93ff'>蓝色形态：</font>获得吸收伤害的护盾，持续%shield_duration%秒。"
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_roar_health_percent"	"%最大生命值伤害："
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_roar_max_damage"	"上限："
+		"DOTA_Tooltip_ability_abyss_prisoner_essence_shift_shield_health_percent"	"%最大生命值护盾："
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_roar"	"惊骇怒吼"
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_roar_Description"	"造成的伤害改变%dMODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE%%%。"
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_shield"	"虚空之盾"
+		"DOTA_Tooltip_modifier_abyss_prisoner_essence_shift_shield_Description"	"吸收伤害。数字显示剩余量。"
+
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence"	"深渊精华"
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence_Description"	"<font color='#5b93ff'>蓝色形态：</font>提高护甲，且敌人的攻击会引发横扫反击：英雄和首领有%return_chance%%%几率，其他敌人每第%return_hits%次攻击触发。<br><font color='#ff4c4c'>红色形态：</font>有%crit_chance%%%几率暴击。"
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence_bonus_armor"	"护甲（蓝色）："
+		"DOTA_Tooltip_ability_abyss_prisoner_abyss_essence_crit_damage"	"%暴击伤害（红色）："
+
+		"DOTA_Tooltip_ability_abyss_prisoner_blood_bond"	"血之羁绊"
+		"DOTA_Tooltip_ability_abyss_prisoner_blood_bond_Description"	"每次使用技能后横扫四周，对%radius%范围内的敌人造成基于力量的伤害。<br><font color='#5b93ff'>蓝色形态：</font>英雄按造成的伤害回复生命。<br><font color='#ff4c4c'>红色形态：</font>横扫两次。"
+		"DOTA_Tooltip_ability_abyss_prisoner_blood_bond_strength_damage"	"力量系数："
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_blue_form"	"蓝色形态"
+		"DOTA_Tooltip_modifier_abyss_prisoner_blue_form_Description"	"护甲与治疗。精华转换会变为<font color='#ff4c4c'>红色形态</font>。"
+		"DOTA_Tooltip_modifier_abyss_prisoner_red_form"	"红色形态"
+		"DOTA_Tooltip_modifier_abyss_prisoner_red_form_Description"	"暴击与双重横扫。精华转换会变为<font color='#5b93ff'>蓝色形态</font>。"
+
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos"	"混沌化身"
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos_Description"	"%duration%秒内提高英雄的力量与体型，并同时获得深渊精华两种形态的加成。每%pulse_interval%秒的脉冲拉近%pulse_radius%范围内的敌人，并造成基于力量的伤害。"
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos_bonus_strength"	"力量："
+		"DOTA_Tooltip_ability_abyss_prisoner_avatar_of_chaos_pulse_damage"	"脉冲伤害："
+
+		"DOTA_Tooltip_modifier_abyss_prisoner_avatar_of_chaos"	"混沌化身"
+		"DOTA_Tooltip_modifier_abyss_prisoner_avatar_of_chaos_Description"	"力量提高%dMODIFIER_PROPERTY_STATS_STRENGTH_BONUS%。两种形态的加成同时生效。"
+
+		"DOTA_Tooltip_ability_knight_of_chaos_energy"	"混沌能量"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_Description"	"能量弹在敌人之间弹跳。第一个目标及之后每隔一个目标旁会出现混沌幻影：持续%phantom_duration%秒，不受伤害，造成英雄的部分伤害。英雄因原始混沌而无敌时，幻影会等待。"
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_targets"	"目标数："
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_strength_damage"	"力量系数："
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_attack_damage_percent"	"%攻击伤害："
+		"DOTA_Tooltip_ability_knight_of_chaos_energy_phantom_damage_percent"	"%幻影伤害："
+
+		"DOTA_Tooltip_ability_knight_of_chaos_primal_chaos"	"原始混沌"
+		"DOTA_Tooltip_ability_knight_of_chaos_primal_chaos_Description"	"混沌骑士失去%health_cost_percent%%%当前生命值，但在%duration%秒内无敌，且攻击回复所造成伤害的%lifesteal_percent%%%。结束时若生命值足够，则出现一个混沌幻影。"
+		"DOTA_Tooltip_ability_knight_of_chaos_primal_chaos_phantom_health_percent"	"%幻影所需生命值："
+
+		"DOTA_Tooltip_modifier_knight_of_chaos_primal_chaos"	"原始混沌"
+		"DOTA_Tooltip_modifier_knight_of_chaos_primal_chaos_Description"	"无敌。攻击回复生命值。"
+
+		"DOTA_Tooltip_ability_knight_of_chaos_increment"	"增幅"
+		"DOTA_Tooltip_ability_knight_of_chaos_increment_Description"	"每个存活的混沌幻影都会提高英雄的力量。召唤足够数量的幻影后，永久获得1点力量。"
+		"DOTA_Tooltip_ability_knight_of_chaos_increment_strength_per_phantom"	"每个幻影的力量："
+		"DOTA_Tooltip_ability_knight_of_chaos_increment_phantoms_for_strength"	"永久力量所需幻影："
+
+		"DOTA_Tooltip_modifier_knight_of_chaos_increment"	"增幅"
+		"DOTA_Tooltip_modifier_knight_of_chaos_increment_Description"	"力量提高%dMODIFIER_PROPERTY_STATS_STRENGTH_BONUS%。"
+
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist"	"猩红迷雾"
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist_Description"	"%radius%范围内的所有单位（包括英雄自己）迷失于迷雾中%duration%秒。迷雾散去时随机选中其中一半：敌人死亡，敌方英雄和超级首领改为受到伤害，友军得到治疗。每个被选中的英雄或超级首领会产生一个混沌幻影。回合之间无效。"
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist_damage"	"伤害或治疗："
+		"DOTA_Tooltip_ability_knight_of_chaos_red_mist_max_targets"	"最大目标数："
+
+		"DOTA_Tooltip_modifier_knight_of_chaos_red_mist"	"猩红迷雾"
+		"DOTA_Tooltip_modifier_knight_of_chaos_red_mist_Description"	"迷失于迷雾中。"
 
 		"DOTA_Tooltip_ability_ragnor_giant_leap"	"巨人之跃"
 		"DOTA_Tooltip_ability_ragnor_giant_leap_Description"	"寒冰巨人高高跃起后重重落地，对%radius%范围内的所有敌人造成伤害并将其击退。带有霜寒印记的敌人会随他一同被抛向空中，并受到双倍伤害。"
